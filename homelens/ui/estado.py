@@ -158,6 +158,7 @@ def limpiar_datos_cuestionario() -> None:
     st.session_state.cuestionario_orden_opciones = {}
     st.session_state.cuestionario_confirmado = False
     st.session_state.cuestionario_exploracion_id = None
+    st.session_state.cuestionario_foto_bytes = None
     st.session_state.cuestionario_finalizado = False
     st.session_state.cuestionario_intentos = {}
     st.session_state.cuestionario_intentos_guardados_ids = set()

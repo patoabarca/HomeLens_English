@@ -269,6 +269,11 @@ def renderizar_pantalla_cuestionarios(
     if st.session_state.get("cuestionario_exploracion_id") != exploracion.exploracion_id:
         limpiar_datos_cuestionario()
         st.session_state.cuestionario_exploracion_id = exploracion.exploracion_id
+        imagen = st.session_state.get("imagen_preparada")
+        if imagen is not None and st.session_state.get("imagen_asociada_id") == hash(imagen.contenido):
+            st.session_state.cuestionario_foto_bytes = (
+                st.session_state.get("imagen_cargada_bytes") or imagen.contenido
+            )
 
     total_actividades = len(actividades)
 
@@ -292,20 +297,49 @@ def renderizar_pantalla_cuestionarios(
         return
 
     actividad_actual = actividades[indice]
-    _renderizar_actividad_individual(
-        usuario=usuario,
-        actividad=actividad_actual,
-        actividades=actividades,
-        indice=indice,
-        total=total_actividades,
-        repositorio=repo,
-    )
+    # Las columnas se apilan en este orden en pantallas estrechas.
+    col_foto, col_pregunta = st.columns([1, 1.2], gap="medium")
+    with col_foto:
+        _renderizar_foto_cuestionario(st.session_state.get("cuestionario_foto_bytes"))
+    with col_pregunta:
+        _renderizar_actividad_individual(
+            usuario=usuario,
+            actividad=actividad_actual,
+            actividades=actividades,
+            indice=indice,
+            total=total_actividades,
+            repositorio=repo,
+        )
 
     _renderizar_repaso_intentos_cuestionario(
         usuario=usuario,
         repositorio=repo,
         exploracion_actual=exploracion,
     )
+
+
+@st.dialog("Foto de la exploración", width="large")
+def _ampliar_foto_cuestionario(foto: bytes) -> None:
+    st.image(foto, alt="Foto original de la exploración", width="stretch")
+    if st.button("Volver al cuestionario", key="cerrar_foto_cuestionario"):
+        st.rerun()
+
+
+def _renderizar_foto_cuestionario(foto: Optional[bytes]) -> None:
+    if not foto:
+        st.info("La foto de esta exploración ya no está disponible. Podés seguir respondiendo.")
+        return
+
+    # La altura acotada permite consultar también la pregunta en un teléfono.
+    st.markdown("""<style>
+        @media (max-width: 640px) {
+            .st-key-foto_cuestionario img { max-height: 220px; width: auto; object-fit: contain; }
+        }
+    </style>""", unsafe_allow_html=True)
+    with st.container(key="foto_cuestionario"):
+        st.image(foto, alt="Foto original de la exploración", width="stretch")
+    if st.button("🔍 Ampliar foto", key="ampliar_foto_cuestionario"):
+        _ampliar_foto_cuestionario(foto)
 
 
 def _renderizar_actividad_individual(
