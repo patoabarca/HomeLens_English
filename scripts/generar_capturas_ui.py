@@ -10,6 +10,7 @@ capturas de alta resolución de:
 """
 
 from __future__ import annotations
+import getpass
 import io
 import os
 import subprocess
@@ -21,8 +22,9 @@ from PIL import Image, ImageDraw
 
 from playwright.sync_api import sync_playwright
 
-DIR_SALIDA = Path(r"C:\Users\lucas\.gemini\antigravity\brain\b3c04bcd-234b-4278-9119-1f93de609bbd")
-DIR_SALIDA.mkdir(parents=True, exist_ok=True)
+# Cada persona obtiene su propia carpeta y su nombre según la cuenta con la que inició sesión
+USUARIO_SISTEMA = getpass.getuser()
+DIR_SALIDA = Path.home() / "HomeLens_capturas"
 
 # Crear imagen sintética realista para la captura de exploración
 def crear_imagen_entorno() -> bytes:
@@ -55,6 +57,7 @@ def crear_imagen_entorno() -> bytes:
 
 def generar_script_demo() -> Path:
     """Genera un script temporal de Streamlit precargado con datos para capturas inmediatas."""
+    DIR_SALIDA.mkdir(parents=True, exist_ok=True)
     img_bytes = crear_imagen_entorno()
     img_path = DIR_SALIDA / "foto_ejemplo_entorno.jpg"
     img_path.write_bytes(img_bytes)
@@ -102,8 +105,8 @@ else:
     usr = ContextoUsuario(
         user_id=UUID("aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee"),
         sesion_id="sesion_demo_capturas",
-        nombre="Lucas Centurión",
-        email="lucas@homelens.edu",
+        nombre={USUARIO_SISTEMA!r},
+        email={USUARIO_SISTEMA.replace(" ", ".") + "@homelens.local"!r},
         es_demo=True,
     )
     st.session_state.usuario = usr
@@ -118,9 +121,9 @@ else:
             with col_t:
                 st.button("🌙" if tema_actual == "claro" else "☀️", use_container_width=True)
             with col_p:
-                with st.popover("👤 Lucas Centurión", use_container_width=True):
-                    st.write("**Lucas Centurión**")
-                    st.caption("📧 lucas@homelens.edu")
+                with st.popover(f"👤 {{usr.nombre}}", use_container_width=True):
+                    st.write(f"**{{usr.nombre}}**")
+                    st.caption(f"📧 {{usr.email}}")
                     st.caption("🧪 Modo Demostración")
                     st.divider()
                     st.button("🚪 Cerrar sesión", use_container_width=True)

@@ -6,7 +6,8 @@ Distribución responsive:
 - Móvil: Tarjeta del objeto seleccionada ubicada debajo de la foto sin desborde.
 - Selección bidireccional desde marcadores y lista accesible.
 - Tarjeta educativa priorizando: palabra en inglés, traducción, pronunciación (audio),
-  frase de ejemplo, cambio de foto y acceso a cuestionarios («Practicar estas palabras»).
+  frase de ejemplo y acceso a cuestionarios («Practicar estas palabras»).
+- Acciones «Guardar» y «Cambiar foto» debajo de la fotografía.
 """
 
 from __future__ import annotations
@@ -453,16 +454,12 @@ def mostrar_exploracion(
             # Controles de audio bajo demanda con síntesis y selección de velocidad
             mostrar_controles_audio(exploracion, obj)
 
-            # Acciones directas de práctica y cambio de foto
-            st.markdown("<div style='height: 8px;'></div>", unsafe_allow_html=True)
+            # Acceso directo a la práctica
             if exploracion.actividades:
+                st.markdown("<div style='height: 8px;'></div>", unsafe_allow_html=True)
                 if st.button("🚀 Practicar estas palabras", type="primary", use_container_width=True, key=f"btn_practicar_tarjeta_{obj.objeto_id}"):
                     st.session_state.seccion_navegacion = "Practicar"
                     st.rerun()
-
-            if st.button("📷 Cambiar foto", key=f"btn_cambiar_foto_tarjeta_{obj.objeto_id}", use_container_width=True):
-                descartar_imagen_actual()
-                st.rerun()
 
         # 4. Expander accesible con los demás objetos para preservar foco rápido y tests de audio
         if total_objetos > 1:
