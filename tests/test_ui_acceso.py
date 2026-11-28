@@ -40,7 +40,7 @@ class TestUIAcceso(unittest.TestCase):
         # La navegación solo ofrece 'Acceso / Ingreso'
         self.assertEqual(len(at.radio), 1)
         self.assertIn("Acceso / Ingreso", at.radio[0].options)
-        self.assertNotIn("Exploración Visual", at.radio[0].options)
+        self.assertFalse(any("Explora" in o for o in at.radio[0].options))
 
     def test_app_usuario_autenticado_muestra_navegacion_y_boton_cerrar_sesion(self) -> None:
         """Verifica que con usuario autenticado se desbloqueen las secciones y aparezca Cerrar sesión."""
@@ -62,7 +62,7 @@ class TestUIAcceso(unittest.TestCase):
             # Comprobar que se habilitó la navegación completa a las rutas protegidas
             self.assertEqual(len(at.radio), 1)
             opciones = at.radio[0].options
-            self.assertTrue(any("Exploraci" in o for o in opciones), "No se encontró Exploración Visual")
+            self.assertTrue(any("Explora" in o for o in opciones), "No se encontró Explorar")
             self.assertTrue(any("Inicio" in o for o in opciones), "No se encontró Inicio")
 
             # Comprobar que existe el botón de Cerrar sesión en la barra lateral

@@ -47,8 +47,10 @@ def inicializar_estado_sesion() -> None:
         st.session_state.error_auth = None
     if "mensaje_auth" not in st.session_state:
         st.session_state.mensaje_auth = None
+    if "tema" not in st.session_state:
+        st.session_state.tema = "claro"
     if "seccion_navegacion" not in st.session_state:
-        st.session_state.seccion_navegacion = "Inicio / Estado"
+        st.session_state.seccion_navegacion = "Inicio"
     # Estado del historial de exploraciones (M7 - Tarea 7)
     if "exploraciones_guardadas_ids" not in st.session_state:
         st.session_state.exploraciones_guardadas_ids = set()
@@ -235,6 +237,14 @@ def descartar_imagen_actual() -> None:
 def limpiar_estado_sesion() -> None:
     """Limpia todos los datos temporales de la sesión actual."""
     descartar_imagen_actual()
+
+
+def cambiar_tema(nuevo_tema: Optional[str] = None) -> None:
+    """Alterna o establece el tema visual activo ('claro' u 'oscuro')."""
+    if nuevo_tema in ("claro", "oscuro"):
+        st.session_state.tema = nuevo_tema
+    else:
+        st.session_state.tema = "oscuro" if st.session_state.get("tema") == "claro" else "claro"
 
 
 def cerrar_sesion_usuario(config: Optional[Any] = None) -> None:

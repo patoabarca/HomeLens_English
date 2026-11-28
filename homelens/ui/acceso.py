@@ -1,7 +1,8 @@
-"""Componente de interfaz para el acceso de usuarios (M1).
+"""Componente de interfaz para la pantalla de Ingreso (M1).
 
-Presenta la pantalla de bienvenida, el inicio de sesión mediante Google (Supabase Auth),
-el modo demostración controlado para desarrollo local y el manejo de mensajes de error y expiración.
+Presenta el logotipo vectorial de HomeLens English, el lema educativo,
+el botón principal «Continuar con Google», el manejo pedagógico de errores
+con opción de reintento y el modo demostración local para desarrollo.
 """
 
 from __future__ import annotations
@@ -9,50 +10,59 @@ import streamlit as st
 
 from homelens.config import Configuracion
 from homelens.acceso import iniciar_acceso, iniciar_acceso_demo
+from homelens.ui.tema import obtener_logo_svg
 
 
 def renderizar_pantalla_acceso(config: Configuracion) -> None:
-    """Renderiza la pantalla de ingreso y autenticación con Google.
+    """Renderiza la pantalla de ingreso con la nueva identidad visual y voseo natural."""
+    tema = st.session_state.get("tema", "claro")
 
-    Args:
-        config: Objeto de configuración activa del sistema.
-    """
-    # 1. Mensajes informativos de estado (cierre de sesión, expiración o retorno)
+    # Mensajes de estado (cierre de sesión o información)
     if st.session_state.get("mensaje_auth"):
         st.info(f"ℹ️ {st.session_state.mensaje_auth}")
         st.session_state.mensaje_auth = None
 
+    # Manejo amigable de fallos de acceso con opción clara de reintento
     if st.session_state.get("error_auth"):
-        st.error(f"❌ {st.session_state.error_auth}")
-        st.session_state.error_auth = None
+        with st.container(border=True, key="tarjeta_error_acceso"):
+            st.error("❌ **No pudimos iniciar sesión. Volvé a intentarlo.**")
+            col_err_txt, col_err_btn = st.columns([3, 1])
+            with col_err_txt:
+                st.caption(
+                    "Ocurrió un problema al validar tu cuenta con el proveedor. "
+                    "Hacé clic en reintentar para generar una nueva autorización."
+                )
+            with col_err_btn:
+                if st.button("🔄 Reintentar", key="btn_reintentar_acceso", use_container_width=True):
+                    st.session_state.error_auth = None
+                    st.rerun()
 
-    # 2. Encabezado de bienvenida y propuesta pedagógica
-    st.markdown(
-        """
-        <div style="text-align: center; margin-bottom: 25px;">
-            <h1 style="margin-bottom: 5px;">🔍 HomeLens English</h1>
-            <p style="font-size: 1.15em; color: #4B5563;">
-                Aprende inglés explorando los objetos cotidianos de tu hogar con Inteligencia Artificial.
-            </p>
-        </div>
-        """,
-        unsafe_allow_html=True,
-    )
+    # Contenedor centralizado para la tarjeta de bienvenida
+    _, col_centro, _ = st.columns([1, 2, 1])
 
-    col_izq, col_centro, col_der = st.columns([1, 2, 1])
     with col_centro:
-        with st.container(border=True):
-            st.subheader("🔐 Accede a tu Espacio Personal")
+        with st.container(border=True, key="tarjeta_ingreso"):
+            # 1. Logotipo y Lema Principal
             st.markdown(
-                """
-                Inicia sesión para descubrir objetos en tus fotografías, interactuar con tarjetas
-                educativas y llevar un seguimiento de tu aprendizaje.
-                """
+                f"""
+                <div style="text-align: center; padding: 1.5rem 0 1rem 0;">
+                    <div style="display: inline-block; margin-bottom: 0.75rem;">
+                        {obtener_logo_svg(tema=tema, ancho=260, alto=58)}
+                    </div>
+                    <h2 style="font-size: 1.45rem; font-weight: 700; margin: 0.5rem 0 0.25rem 0;">
+                        Aprendé inglés con fotos de tu casa
+                    </h2>
+                    <p style="font-size: 0.98rem; opacity: 0.85; margin: 0 auto; max-width: 440px;">
+                        Transformá los rincones y objetos de tu día a día en una experiencia interactiva de aprendizaje.
+                    </p>
+                </div>
+                """,
+                unsafe_allow_html=True,
             )
 
             st.divider()
 
-            # Opción principal: Autenticación con Google a través de Supabase Auth
+            # 2. Botón Principal: Continuar con Google vía Supabase Auth
             if config.tiene_supabase:
                 res_acceso = iniciar_acceso(
                     retorno_permitido=config.auth_redirect_url,
@@ -63,46 +73,40 @@ def renderizar_pantalla_acceso(config: Configuracion) -> None:
                     st.session_state.auth_state = res_acceso.valor.state
                     url_google = res_acceso.valor.url_autorizacion
                     st.link_button(
-                        "🔑 Ingresar con Google",
+                        "🌐 Continuar con Google",
                         url=url_google,
                         type="primary",
                         use_container_width=True,
-                        help="Inicia sesión de forma segura a través de Google y Supabase Auth",
+                        help="Ingresá de forma segura con tu cuenta de Google",
                     )
-                    st.caption("🔒 Autenticación delegada segura mediante OAuth 2.0 y PKCE. No guardamos contraseñas.")
+                    st.caption("🔒 Acceso seguro con Google. No almacenamos tus contraseñas.")
                 else:
-                    error_msg = res_acceso.error.mensaje_usuario if res_acceso.error else "Error al iniciar OAuth."
+                    error_msg = res_acceso.error.mensaje_usuario if res_acceso.error else "Error al iniciar conexión segura."
                     st.error(f"⚠️ {error_msg}")
             else:
-                st.warning("⚠️ **Autenticación con Google pendiente de configuración**")
-                st.markdown(
-                    """
-                    Para habilitar el ingreso con Google, se deben configurar las variables
-                    `SUPABASE_URL` y `SUPABASE_ANON_KEY` en el archivo `.env`.
-                    """
-                )
+                st.warning("⚠️ **Ingreso con Google pendiente de configuración en .env**")
+                st.caption("Se requiere configurar `SUPABASE_URL` y `SUPABASE_ANON_KEY` para OAuth.")
 
-            # Opción secundaria: Modo demostración local (exclusivo para desarrollo)
+            # 3. Modo Demostración Local (para desarrollo y pruebas)
             if config.permitir_demo_local:
-                st.divider()
-                st.caption("🧪 **Acceso de evaluación para desarrollo local:**")
-                if st.button("👤 Ingresar en Modo Demo", use_container_width=True, help="Prueba las funcionalidades sin cuenta de Google"):
+                st.markdown("<div style='height: 10px;'></div>", unsafe_allow_html=True)
+                st.caption("🧪 **Acceso de evaluación para desarrollo:**")
+                if st.button("👤 Ingresar en Modo Demo", use_container_width=True, help="Probá la app sin requerir cuenta Google"):
                     res_demo = iniciar_acceso_demo(config=config)
                     if res_demo.ok and res_demo.valor:
                         st.session_state.usuario = res_demo.valor
-                        st.session_state.mensaje_auth = "Sesión de demostración local iniciada."
+                        st.session_state.mensaje_auth = "¡Bienvenido/a a la sesión de demostración!"
                         st.rerun()
                     else:
-                        st.error(res_demo.error.mensaje_usuario if res_demo.error else "Error en modo demo.")
+                        st.error(res_demo.error.mensaje_usuario if res_demo.error else "Error al iniciar demo.")
 
-    # 3. Avisos sobre privacidad y tratamiento seguro
+    # 4. Privacidad y Seguridad accesible
     st.markdown("<br>", unsafe_allow_html=True)
-    with st.expander("🔒 Privacidad, Seguridad y Protección de Datos", expanded=False):
+    with st.expander("🔒 Privacidad, seguridad y tratamiento de tus fotos", expanded=False):
         st.markdown(
             """
-            - **Identidad Estable:** Tu cuenta de Google se asocia a un identificador seguro único mediante Supabase Auth.
-            - **Protección de Credenciales:** La aplicación no almacena contraseñas ni expone claves secretas en el navegador.
-            - **Tratamiento Temporal de Imágenes:** Tus fotografías se procesan exclusivamente en memoria volátil de sesión y **nunca** se guardan en la base de datos ni en el servidor.
-            - **Cierre Seguro:** Al cerrar tu sesión, todos los datos temporales, selecciones y fotografías en memoria se descartan de inmediato.
+            - **Tratamiento temporal:** Tus fotografías se analizan en la memoria volátil de tu sesión y **nunca** se guardan en el servidor.
+            - **Identidad protegida:** El acceso con Google solo verifica tu identidad de manera segura.
+            - **Control total:** Al cerrar sesión o salir de la aplicación, todas las imágenes y datos temporales se descartan por completo.
             """
         )

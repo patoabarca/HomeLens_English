@@ -143,12 +143,24 @@ def renderizar_pantalla_progreso(
     resumen: ResumenProgreso = resultado.valor
     datos = resumen.resultados_por_tipo
 
-    # Estilos adaptables para escritorio y pantallas móviles estrechas
+    # Estilos adaptables para modo claro y modo oscuro en escritorio y pantallas móviles
+    es_oscuro = st.session_state.get("tema", "claro") == "oscuro"
+    card_bg = "#1B1926" if es_oscuro else "#FFFFFF"
+    card_border = "#322E47" if es_oscuro else "#E8E2D8"
+    en_color = "#F9FAFB" if es_oscuro else "#1E1B4B"
+    es_color = "#D1D5DB" if es_oscuro else "#374151"
+    sep_color = "#6B7280" if es_oscuro else "#9CA3AF"
+    fecha_color = "#9CA3AF" if es_oscuro else "#6B7280"
+    badge_pract_bg = "rgba(34, 197, 94, 0.22)" if es_oscuro else "#DCFCE7"
+    badge_pract_color = "#86EFAC" if es_oscuro else "#166534"
+    badge_expl_bg = "rgba(56, 189, 248, 0.22)" if es_oscuro else "#E0F2FE"
+    badge_expl_color = "#BAE6FD" if es_oscuro else "#075985"
+
     st.markdown(
-        """
+        f"""
         <style>
-        .hl-vocab-card {
-            border: 1px solid rgba(148, 163, 184, 0.35);
+        .hl-vocab-card {{
+            border: 1px solid {card_border};
             border-radius: 10px;
             padding: 12px 14px;
             margin-bottom: 10px;
@@ -157,30 +169,31 @@ def renderizar_pantalla_progreso(
             align-items: center;
             justify-content: space-between;
             gap: 8px 14px;
-            background-color: rgba(248, 250, 252, 0.65);
-        }
-        .hl-vocab-main {
+            background-color: {card_bg};
+        }}
+        .hl-vocab-main {{
             display: flex;
             flex-wrap: wrap;
             align-items: center;
             gap: 6px;
             min-width: 0;
             word-break: break-word;
-        }
-        .hl-vocab-en {
+        }}
+        .hl-vocab-en {{
             font-size: 1.08rem;
             font-weight: 700;
-            color: #0f172a;
-        }
-        .hl-vocab-es {
+            color: {en_color};
+        }}
+        .hl-vocab-es {{
             font-size: 1.0rem;
-            color: #334155;
-        }
-        .hl-vocab-sep {
-            color: #94a3b8;
+            font-weight: 500;
+            color: {es_color};
+        }}
+        .hl-vocab-sep {{
+            color: {sep_color};
             margin: 0 2px;
-        }
-        .hl-lang-tag {
+        }}
+        .hl-lang-tag {{
             font-size: 0.68rem;
             font-weight: 700;
             padding: 2px 6px;
@@ -188,40 +201,40 @@ def renderizar_pantalla_progreso(
             color: #ffffff;
             letter-spacing: 0.04em;
             display: inline-block;
-        }
-        .hl-lang-en { background-color: #1d4ed8; }
-        .hl-lang-es { background-color: #475569; }
-        .hl-vocab-meta {
+        }}
+        .hl-lang-en {{ background-color: #1d4ed8; }}
+        .hl-lang-es {{ background-color: #475569; }}
+        .hl-vocab-meta {{
             display: flex;
             flex-wrap: wrap;
             align-items: center;
             gap: 8px;
-        }
-        .hl-progreso-badge {
+        }}
+        .hl-progreso-badge {{
             font-size: 0.78rem;
             font-weight: 600;
             padding: 3px 9px;
             border-radius: 999px;
             display: inline-block;
-        }
-        .hl-badge-practicada {
-            background-color: #dcfce7;
-            color: #166534;
-        }
-        .hl-badge-explorada {
-            background-color: #e0f2fe;
-            color: #075985;
-        }
-        .hl-progreso-fecha {
+        }}
+        .hl-badge-practicada {{
+            background-color: {badge_pract_bg};
+            color: {badge_pract_color};
+        }}
+        .hl-badge-explorada {{
+            background-color: {badge_expl_bg};
+            color: {badge_expl_color};
+        }}
+        .hl-progreso-fecha {{
             font-size: 0.82rem;
-            color: #64748b;
-        }
-        @media (max-width: 640px) {
-            .hl-vocab-card {
+            color: {fecha_color};
+        }}
+        @media (max-width: 640px) {{
+            .hl-vocab-card {{
                 flex-direction: column;
                 align-items: flex-start;
-            }
-        }
+            }}
+        }}
         </style>
         """,
         unsafe_allow_html=True,
@@ -270,7 +283,7 @@ def renderizar_pantalla_progreso(
     col_cuest, col_find = st.columns(2)
 
     with col_cuest:
-        with st.container(border=True):
+        with st.container(border=True, key="tarjeta_resultado_cuestionarios"):
             st.markdown("#### 📝 Cuestionarios")
             c_corr = int(datos.get("cuestionarios_correctos", 0))
             c_inc = int(datos.get("cuestionarios_incorrectos", 0))
@@ -286,7 +299,7 @@ def renderizar_pantalla_progreso(
             st.metric("Porcentaje de aciertos (Cuestionarios)", c_pct)
 
     with col_find:
-        with st.container(border=True):
+        with st.container(border=True, key="tarjeta_resultado_find_it"):
             st.markdown("#### 🔎 Desafíos Find It")
             f_enc = int(datos.get("find_it_encontrados", 0))
             f_no_enc = int(datos.get("find_it_no_encontrados", 0))

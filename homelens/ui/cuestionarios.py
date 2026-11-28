@@ -174,7 +174,7 @@ def _renderizar_repaso_intentos_cuestionario(
         f"📖 Ver historial de intentos de cuestionarios ({len(intentos_cuestionario)})",
         expanded=True,
     ):
-        for it in intentos_cuestionario:
+        for n, it in enumerate(intentos_cuestionario):
             es_correcto = it.resultado == ResultadoIntento.CORRECTO
             icono = "✅" if es_correcto else "❌"
             etiqueta_res = "Correcto" if es_correcto else "Incorrecto"
@@ -186,7 +186,7 @@ def _renderizar_repaso_intentos_cuestionario(
             ]
             vocab_str = ", ".join(nombres_obj) if nombres_obj else "Vocabulario practicado"
 
-            with st.container(border=True):
+            with st.container(border=True, key=f"tarjeta_intento_cuestionario_{n}"):
                 st.markdown(f"{icono} **{etiqueta_res}** · 📅 `{fecha_str}`")
                 if act_conocida is not None:
                     st.markdown(f"**Pregunta:** {act_conocida.pregunta}")
@@ -497,7 +497,7 @@ def _renderizar_resumen_final(
         f"""
         <div style='background-color: rgba(22, 163, 74, 0.05); border: 2px solid {color_borde}; padding: 24px; border-radius: 12px; text-align: center; margin-bottom: 24px;'>
             <h2 style='margin: 0 0 10px 0;'>🏁 ¡Cuestionario Completado!</h2>
-            <p style='font-size: 1.15em; color: #4B5563; margin-bottom: 12px;'>Has respondido todas las actividades de esta exploración.</p>
+            <p style='font-size: 1.15em; opacity: 0.85; margin-bottom: 12px;'>Has respondido todas las actividades de esta exploración.</p>
             <div style='font-size: 2.5em; font-weight: bold; color: {color_borde}; margin-bottom: 8px;'>
                 {total_correctas} / {total}
             </div>
