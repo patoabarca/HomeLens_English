@@ -226,13 +226,13 @@ def renderizar_pantalla_find_it(
     # 2. Consigna del desafío
     st.markdown(
         f"""
-        <div style='background-color: rgba(2, 132, 199, 0.08); border-left: 4px solid #0284C7; padding: 14px 18px; border-radius: 8px; margin: 10px 0 16px 0;'>
-            <div style='font-size: 0.85em; font-weight: 600; color: #0369A1; text-transform: uppercase;'>Consigna del desafío</div>
+        <div class="hl-tutor-box">
+            <div class="hl-tutor-tag">Consigna del desafío</div>
             <div style='font-size: 1.25em; font-weight: 700; margin-top: 4px;'>
                 Find: <span style='color: #0284C7;'>{desafio_seleccionado.nombre_en}</span>
-                <span style='font-size: 0.85em; font-weight: 500; color: #475569;'>({desafio_seleccionado.nombre_es})</span>
+                <span style='font-size: 0.85em; font-weight: 500; opacity: 0.85;'>({desafio_seleccionado.nombre_es})</span>
             </div>
-            <div style='font-size: 0.95em; margin-top: 6px;'>
+            <div style='font-size: 0.95em; margin-top: 6px; opacity: 0.9;'>
                 Busca este objeto a tu alrededor, toma o sube una fotografía clara y presiona <strong>Verificar Desafío</strong>.
             </div>
         </div>

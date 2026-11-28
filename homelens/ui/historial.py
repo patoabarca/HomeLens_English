@@ -117,9 +117,7 @@ def renderizar_pantalla_historial(config: Configuracion) -> None:
                 st.markdown(f"**📅 Fecha:** `{fecha_str}` &bull; **Objetos:** `{exp.cantidad_objetos}`")
                 if titulos:
                     tags_html = " ".join(
-                        f"<span style='background-color: rgba(124, 58, 237, 0.1); color: #7C3AED; "
-                        f"font-weight: 600; font-size: 0.85rem; padding: 2px 8px; border-radius: 6px; "
-                        f"margin-right: 4px; display: inline-block;'>{t}</span>"
+                        f"<span class='hl-tag-violet'>{t}</span>"
                         for t in titulos
                     )
                     st.markdown(tags_html, unsafe_allow_html=True)

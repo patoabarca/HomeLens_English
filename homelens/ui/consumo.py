@@ -623,14 +623,14 @@ def renderizar_pantalla_consumo(
             st.markdown(
                 f"""
                 <div class="tarjeta-vista-individual">
-                    <h4 style="margin: 0 0 10px 0; color: #1E293B; font-size: 1.05rem;">👤 Vista Individual: {seleccion_integrante}</h4>
-                    <p style="margin: 0 0 6px 0; color: #475569; font-size: 0.95rem;">
-                        Costo acumulado filtrado: <strong style="color: #0F172A;">US$ {costo_filtrado:.6f}</strong>
+                    <h4 style="margin: 0 0 10px 0; font-size: 1.05rem;">👤 Vista Individual: {seleccion_integrante}</h4>
+                    <p style="margin: 0 0 6px 0; opacity: 0.9; font-size: 0.95rem;">
+                        Costo acumulado filtrado: <strong>US$ {costo_filtrado:.6f}</strong>
                     </p>
-                    <p style="margin: 0 0 14px 0; color: #475569; font-size: 0.95rem;">
-                        Operaciones registradas: <strong style="color: #0F172A;">{ops_filtradas}</strong> ({ops_ok} exitosas, {ops_err} con error)
+                    <p style="margin: 0 0 14px 0; opacity: 0.9; font-size: 0.95rem;">
+                        Operaciones registradas: <strong>{ops_filtradas}</strong> ({ops_ok} exitosas, {ops_err} con error)
                     </p>
-                    <span style="color: #64748B; font-size: 0.85rem; font-style: italic;">
+                    <span style="opacity: 0.8; font-size: 0.85rem; font-style: italic;">
                         💡 La comparativa visual entre todos los integrantes está disponible seleccionando <strong>"Todos los integrantes"</strong> en los filtros superiores.
                     </span>
                 </div>

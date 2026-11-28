@@ -79,9 +79,7 @@ def renderizar_pantalla_inicio(config: Configuracion) -> None:
                 st.caption(f"📅 Realizada el **{fecha_str}**")
                 if ultima_exp.titulos_objetos:
                     palabras_html = " ".join(
-                        f"<span style='background-color: rgba(124, 58, 237, 0.12); color: #7C3AED; "
-                        f"font-weight: 600; padding: 4px 10px; border-radius: 9999px; margin-right: 6px; "
-                        f"font-size: 0.88rem; display: inline-block;'>{palabra}</span>"
+                        f"<span class='hl-tag-violet'>{palabra}</span>"
                         for palabra in ultima_exp.titulos_objetos[:5]
                     )
                     st.markdown(f"**Palabras encontradas:**<br>{palabras_html}", unsafe_allow_html=True)

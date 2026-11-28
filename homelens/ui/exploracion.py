@@ -165,7 +165,40 @@ def mostrar_exploracion(
     elif key_widget not in st.session_state:
         st.session_state[key_widget] = opcion_sincronizada
 
-    # 4. Distribución en 2 Columnas (Izquierda: Foto, Derecha: Tarjeta Educativa)
+    # 4. Selector de Objeto Accesible Superior (Ancho completo con wrap para no cortarse)
+    st.markdown("#### Selección de objeto:")
+    if hasattr(st, "segmented_control"):
+        st.segmented_control(
+            "Selecciona un objeto para enfocarlo:",
+            options=opciones_seleccion,
+            key=key_widget,
+            on_change=_cb_cambio_selector_superior,
+            args=(key_widget, mapa_opcion_a_id),
+            label_visibility="collapsed",
+        )
+    elif hasattr(st, "pills"):
+        st.pills(
+            "Selecciona un objeto para enfocarlo:",
+            options=opciones_seleccion,
+            key=key_widget,
+            on_change=_cb_cambio_selector_superior,
+            args=(key_widget, mapa_opcion_a_id),
+            label_visibility="collapsed",
+        )
+    else:
+        st.radio(
+            "Selecciona un objeto para enfocarlo:",
+            options=opciones_seleccion,
+            key=key_widget,
+            horizontal=True,
+            on_change=_cb_cambio_selector_superior,
+            args=(key_widget, mapa_opcion_a_id),
+            label_visibility="collapsed",
+        )
+
+    st.markdown("<div style='height: 12px;'></div>", unsafe_allow_html=True)
+
+    # 5. Distribución en 2 Columnas (Izquierda: Foto, Derecha: Tarjeta Educativa)
     col_foto, col_tarjeta = st.columns([1.1, 1], gap="medium")
 
     # COLUMNA IZQUIERDA: FOTOGRAFÍA CON MARCADORES NORMALIZADOS + LISTA ACCESIBLE
@@ -298,36 +331,6 @@ def mostrar_exploracion(
         else:
             st.info("ℹ️ **Foto no disponible en memoria:** Visualizando vocabulario de la exploración.")
 
-        st.markdown("#### Selección de objeto:")
-        if hasattr(st, "segmented_control"):
-            st.segmented_control(
-                "Selecciona un objeto para enfocarlo:",
-                options=opciones_seleccion,
-                key=key_widget,
-                on_change=_cb_cambio_selector_superior,
-                args=(key_widget, mapa_opcion_a_id),
-                label_visibility="collapsed",
-            )
-        elif hasattr(st, "pills"):
-            st.pills(
-                "Selecciona un objeto para enfocarlo:",
-                options=opciones_seleccion,
-                key=key_widget,
-                on_change=_cb_cambio_selector_superior,
-                args=(key_widget, mapa_opcion_a_id),
-                label_visibility="collapsed",
-            )
-        else:
-            st.radio(
-                "Selecciona un objeto para enfocarlo:",
-                options=opciones_seleccion,
-                key=key_widget,
-                horizontal=True,
-                on_change=_cb_cambio_selector_superior,
-                args=(key_widget, mapa_opcion_a_id),
-                label_visibility="collapsed",
-            )
-
     # COLUMNA DERECHA: TARJETA(S) EDUCATIVA(S)
     with col_tarjeta:
         st.markdown("### 📚 Tarjetas Educativas")
@@ -356,20 +359,20 @@ def mostrar_exploracion(
                 col_titulo, col_accion = st.columns([3, 1])
                 with col_titulo:
                     badge_enfocado = (
-                        f"<span style='background-color: {borde_hex}; color: #0f172a; font-weight: bold; padding: 2px 8px; border-radius: 4px; font-size: 0.8em; margin-bottom: 4px; display: inline-block;'>⭐ OBJETO ENFOCADO</span><br>"
+                        f"<span class='hl-badge-enfocado'>⭐ OBJETO ENFOCADO</span><br>"
                         if es_activo
                         else ""
                     )
                     st.markdown(
                         f"<div style='border-left: 5px solid {borde_hex}; padding-left: 10px; margin-bottom: 6px;'>"
                         f"{badge_enfocado}"
-                        f"<span style='font-size: 0.85em; color: gray;'>OBJETO #{numero_original}</span><br>"
-                        f"<span style='font-size: 1.45em; font-weight: bold;'>"
-                        f"<span style='background-color: #1D4ED8; color: #FFFFFF; font-size: 0.62em; font-weight: 700; padding: 2px 7px; border-radius: 4px; letter-spacing: 0.05em; vertical-align: 2px; margin-right: 6px; display: inline-block;' title='Inglés estadounidense'>EN · US</span>"
+                        f"<span class='hl-card-num'>OBJETO #{numero_original}</span><br>"
+                        f"<span class='hl-card-word'>"
+                        f"<span class='hl-badge-en' title='Inglés estadounidense'>EN · US</span>"
                         f"{nombre_en_esc}</span> "
-                        f"<span style='font-size: 1.15em; color: #4B5563;'>"
-                        f"<span style='margin: 0 4px; color: #9CA3AF;'>/</span>"
-                        f"<span style='background-color: #475569; color: #FFFFFF; font-size: 0.65em; font-weight: 700; padding: 2px 7px; border-radius: 4px; letter-spacing: 0.05em; vertical-align: 2px; margin-right: 6px; display: inline-block;' title='Español'>ES</span>"
+                        f"<span class='hl-card-trans'>"
+                        f"<span class='hl-card-sep'>/</span>"
+                        f"<span class='hl-badge-es' title='Español'>ES</span>"
                         f"{nombre_es_esc}</span>"
                         f"</div>",
                         unsafe_allow_html=True,
@@ -426,7 +429,12 @@ def mostrar_exploracion(
                     num_otro = exploracion.objetos.index(obj_otro) + 1
                     co1, co2 = st.columns([3, 1], vertical_alignment="center")
                     with co1:
-                        st.markdown(f"**#{num_otro} — {obj_otro.nombre_en}** / {obj_otro.nombre_es}")
+                        st.markdown(
+                            f"<span class='hl-card-word' style='font-size: 1.05rem;'>#{num_otro} — {obj_otro.nombre_en}</span> "
+                            f"<span class='hl-card-sep'>/</span> "
+                            f"<span class='hl-card-trans' style='font-size: 0.95rem;'>{obj_otro.nombre_es}</span>",
+                            unsafe_allow_html=True,
+                        )
                         mostrar_controles_audio(exploracion, obj_otro)
                     with co2:
                         etiqueta_otro = mapa_id_a_opcion.get(str(obj_otro.objeto_id), "👁️ Ver todos")

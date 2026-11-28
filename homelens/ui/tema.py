@@ -1,8 +1,9 @@
 """Sistema de diseño, paleta de colores y componentes visuales para HomeLens English.
 
 Proporciona soporte completo para modo claro y modo oscuro,
-inyección de CSS para navegación superior, tipografía legible,
-fondos cálidos y acentos violeta, además de logotipos vectoriales adaptables.
+inyección de CSS para navegación superior, tipografía legible con contraste
+accesible garantizado (WCAG AA), fondos cálidos y acentos violeta, además
+de logotipos vectoriales adaptables y selectores que no se cortan.
 """
 
 from __future__ import annotations
@@ -21,10 +22,10 @@ def obtener_logo_svg(tema: str = "claro", ancho: int = 210, alto: int = 48) -> s
         Cadena con el SVG optimizado.
     """
     es_oscuro = tema == "oscuro"
-    color_texto_principal = "#F3F4F6" if es_oscuro else "#1E1B4B"
+    color_texto_principal = "#F9FAFB" if es_oscuro else "#1E1B4B"
     color_violeta = "#A78BFA" if es_oscuro else "#7C3AED"
     color_violeta_sec = "#8B5CF6" if es_oscuro else "#6D28D9"
-    color_subtexto = "#9CA3AF" if es_oscuro else "#6B7280"
+    color_subtexto = "#D1D5DB" if es_oscuro else "#6B7280"
     color_anillo = "#C4B5FD" if es_oscuro else "#DDD6FE"
 
     return f"""<svg width="{ancho}" height="{alto}" viewBox="0 0 240 52" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="HomeLens English Logo">
@@ -69,42 +70,99 @@ def inyectar_estilos(tema: str = "claro") -> None:
     """Inyecta reglas CSS globales para el tema claro u oscuro, navegación y componentes."""
     es_oscuro = tema == "oscuro"
 
-    # Paleta de variables CSS
+    # Paleta de variables CSS con contraste WCAG AA verificado
     if es_oscuro:
         bg_app = "#12111A"
         bg_card = "#1B1926"
         bg_card_sec = "#232032"
         border_color = "#322E47"
-        text_primary = "#F3F4F6"
-        text_secondary = "#9CA3AF"
+        border_subtle = "#3E3A57"
+        text_primary = "#F9FAFB"    # Blanco puro brillante (legible sobre fondo oscuro)
+        text_secondary = "#D1D5DB"  # Gris claro legible
+        text_muted = "#9CA3AF"      # Gris medio con buen contraste
         violet_primary = "#8B5CF6"
-        violet_hover = "#7C3AED"
-        violet_light = "rgba(139, 92, 246, 0.18)"
+        violet_hover = "#A78BFA"
+        violet_light = "rgba(139, 92, 246, 0.22)"
         tag_bg = "rgba(139, 92, 246, 0.25)"
-        shadow_card = "0 4px 16px rgba(0, 0, 0, 0.4)"
+        tag_text = "#C4B5FD"
+        shadow_card = "0 4px 16px rgba(0, 0, 0, 0.5)"
+        blue_box_bg = "rgba(59, 130, 246, 0.15)"
+        blue_box_border = "#60A5FA"
+        blue_box_tag = "#93C5FD"
     else:
-        bg_app = "#FBF9F5"  # Fondo cálido
+        bg_app = "#FBF9F5"          # Fondo cálido
         bg_card = "#FFFFFF"
         bg_card_sec = "#F6F3EE"
         border_color = "#E8E2D8"
-        text_primary = "#1E1B4B"  # Índigo oscuro legible
-        text_secondary = "#4B5563"
+        border_subtle = "#DDD6FE"
+        text_primary = "#1E1B4B"    # Índigo muy oscuro (alto contraste sobre fondos claros)
+        text_secondary = "#374151"  # Gris carbón oscuro
+        text_muted = "#6B7280"      # Gris legible
         violet_primary = "#7C3AED"  # Acento violeta
         violet_hover = "#6D28D9"
         violet_light = "rgba(124, 58, 237, 0.08)"
         tag_bg = "rgba(124, 58, 237, 0.12)"
+        tag_text = "#6D28D9"
         shadow_card = "0 4px 20px rgba(124, 58, 237, 0.06), 0 1px 3px rgba(0, 0, 0, 0.04)"
+        blue_box_bg = "rgba(37, 99, 235, 0.07)"
+        blue_box_border = "#2563EB"
+        blue_box_tag = "#1D4ED8"
 
     css = f"""
     <style>
-    /* 1. Fondo de la aplicación y tipografía */
+    /* =========================================================
+       1. Fondo General y Contraste de Textos
+       ========================================================= */
     .stApp {{
         background-color: {bg_app} !important;
         color: {text_primary} !important;
         font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Inter', sans-serif !important;
     }}
 
-    /* Ocultar elementos innecesarios de la interfaz de Streamlit */
+    /* Forzar texto con alto contraste en todo el árbol de Streamlit */
+    .stApp p,
+    .stApp span,
+    .stApp label,
+    .stApp li,
+    .stApp div[data-testid="stMarkdownContainer"] p,
+    .stApp div[data-testid="stMarkdownContainer"] span,
+    .stApp div[data-testid="stMarkdownContainer"] li {{
+        color: {text_primary} !important;
+    }}
+
+    .stApp h1, .stApp h2, .stApp h3, .stApp h4, .stApp h5, .stApp h6,
+    .stApp div[data-testid="stMarkdownContainer"] h1,
+    .stApp div[data-testid="stMarkdownContainer"] h2,
+    .stApp div[data-testid="stMarkdownContainer"] h3,
+    .stApp div[data-testid="stMarkdownContainer"] h4 {{
+        color: {text_primary} !important;
+    }}
+
+    .stApp small,
+    .stApp .stCaption,
+    .stApp div[data-testid="stCaptionContainer"],
+    .stApp div[data-testid="stCaptionContainer"] p,
+    .stApp div[data-testid="stCaptionContainer"] span {{
+        color: {text_secondary} !important;
+    }}
+
+    /* Frases de ejemplo y citas blockquote */
+    .stApp blockquote,
+    .stApp div[data-testid="stMarkdownContainer"] blockquote {{
+        background-color: {bg_card_sec} !important;
+        border-left: 4px solid {violet_primary} !important;
+        padding: 10px 16px !important;
+        border-radius: 8px !important;
+        margin: 8px 0 !important;
+    }}
+    .stApp blockquote p,
+    .stApp blockquote em,
+    .stApp div[data-testid="stMarkdownContainer"] blockquote p,
+    .stApp div[data-testid="stMarkdownContainer"] blockquote em {{
+        color: {text_primary} !important;
+    }}
+
+    /* Ocultar elementos innecesarios de Streamlit */
     #MainMenu, footer, header {{
         visibility: hidden !important;
         height: 0 !important;
@@ -116,29 +174,15 @@ def inyectar_estilos(tema: str = "claro") -> None:
         display: none !important;
     }}
 
-    /* Estilo del contenedor principal */
     .block-container {{
         padding-top: 1rem !important;
         padding-bottom: 3rem !important;
         max-width: 1200px !important;
     }}
 
-    /* 2. Barra de Navegación Superior */
-    .homelens-topbar {{
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        padding: 0.75rem 1.25rem;
-        background-color: {bg_card};
-        border: 1px solid {border_color};
-        border-radius: 16px;
-        box-shadow: {shadow_card};
-        margin-bottom: 1.5rem;
-        gap: 1rem;
-        flex-wrap: wrap;
-    }}
-
-    /* Ocultar el selector de estado en pantalla de ingreso para vista limpia */
+    /* =========================================================
+       2. Barra de Navegación Superior (Píldoras)
+       ========================================================= */
     div[data-testid="stRadio"]:has(input[value="Acceso / Ingreso"]) {{
         position: absolute !important;
         opacity: 0 !important;
@@ -147,12 +191,11 @@ def inyectar_estilos(tema: str = "claro") -> None:
         overflow: hidden !important;
     }}
 
-    /* Selector de navegación horizontal transformado en píldoras */
     div[data-testid="stRadio"] > div[role="radiogroup"] {{
         display: flex !important;
         flex-direction: row !important;
         flex-wrap: wrap !important;
-        gap: 0.5rem !important;
+        gap: 0.4rem !important;
         align-items: center !important;
         justify-content: center !important;
         background-color: {bg_card_sec} !important;
@@ -174,20 +217,22 @@ def inyectar_estilos(tema: str = "claro") -> None:
         border: none !important;
     }}
 
-    /* Ocultar el círculo del radio button */
-    div[data-testid="stRadio"] > div[role="radiogroup"] label div[data-testid="stRadioButtonCustomDot"] {{
-        display: none !important;
-    }}
+    div[data-testid="stRadio"] > div[role="radiogroup"] label div[data-testid="stRadioButtonCustomDot"],
     div[data-testid="stRadio"] > div[role="radiogroup"] label input[type="radio"] {{
         display: none !important;
     }}
 
-    /* Estado seleccionado de la píldora */
     div[data-testid="stRadio"] > div[role="radiogroup"] label:has(input:checked),
     div[data-testid="stRadio"] > div[role="radiogroup"] label[data-checked="true"] {{
         background-color: {violet_primary} !important;
         color: #FFFFFF !important;
         box-shadow: 0 2px 8px rgba(124, 58, 237, 0.35) !important;
+    }}
+    div[data-testid="stRadio"] > div[role="radiogroup"] label:has(input:checked) p,
+    div[data-testid="stRadio"] > div[role="radiogroup"] label[data-checked="true"] p,
+    div[data-testid="stRadio"] > div[role="radiogroup"] label:has(input:checked) span,
+    div[data-testid="stRadio"] > div[role="radiogroup"] label[data-checked="true"] span {{
+        color: #FFFFFF !important;
     }}
 
     div[data-testid="stRadio"] > div[role="radiogroup"] label:hover:not(:has(input:checked)) {{
@@ -195,7 +240,88 @@ def inyectar_estilos(tema: str = "claro") -> None:
         background-color: {violet_light} !important;
     }}
 
-    /* 3. Tarjetas Educativas y Contenedores */
+    /* =========================================================
+       3. Selector de Objetos y Controles Segmentados (NO se cortan)
+       ========================================================= */
+    div[data-testid="stSegmentedControl"],
+    div[data-testid="stPills"] {{
+        width: 100% !important;
+        max-width: 100% !important;
+        overflow: visible !important;
+    }}
+
+    div[data-testid="stSegmentedControl"] > div,
+    div[data-testid="stPills"] > div {{
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: wrap !important;
+        gap: 6px !important;
+        background-color: {bg_card_sec} !important;
+        border: 1px solid {border_color} !important;
+        border-radius: 12px !important;
+        padding: 5px !important;
+        overflow: visible !important;
+        width: 100% !important;
+    }}
+
+    div[data-testid="stSegmentedControl"] button,
+    div[data-testid="stPills"] button {{
+        white-space: normal !important;
+        height: auto !important;
+        min-height: 38px !important;
+        padding: 6px 14px !important;
+        border-radius: 8px !important;
+        background-color: {bg_card} !important;
+        border: 1px solid {border_color} !important;
+        color: {text_primary} !important;
+        font-weight: 600 !important;
+        font-size: 0.9rem !important;
+        line-height: 1.35 !important;
+        transition: all 0.18s ease !important;
+        margin: 2px !important;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05) !important;
+    }}
+
+    div[data-testid="stSegmentedControl"] button p,
+    div[data-testid="stSegmentedControl"] button span,
+    div[data-testid="stPills"] button p,
+    div[data-testid="stPills"] button span {{
+        color: {text_primary} !important;
+    }}
+
+    div[data-testid="stSegmentedControl"] button:hover,
+    div[data-testid="stPills"] button:hover {{
+        background-color: {violet_light} !important;
+        border-color: {violet_primary} !important;
+        color: {violet_primary} !important;
+    }}
+    div[data-testid="stSegmentedControl"] button:hover p,
+    div[data-testid="stPills"] button:hover p {{
+        color: {violet_primary} !important;
+    }}
+
+    div[data-testid="stSegmentedControl"] button[aria-selected="true"],
+    div[data-testid="stSegmentedControl"] button[data-checked="true"],
+    div[data-testid="stPills"] button[aria-selected="true"],
+    div[data-testid="stPills"] button[data-checked="true"] {{
+        background-color: {violet_primary} !important;
+        border-color: {violet_primary} !important;
+        color: #FFFFFF !important;
+        font-weight: 700 !important;
+        box-shadow: 0 2px 8px rgba(124, 58, 237, 0.35) !important;
+    }}
+    div[data-testid="stSegmentedControl"] button[aria-selected="true"] p,
+    div[data-testid="stSegmentedControl"] button[data-checked="true"] p,
+    div[data-testid="stSegmentedControl"] button[aria-selected="true"] span,
+    div[data-testid="stSegmentedControl"] button[data-checked="true"] span,
+    div[data-testid="stPills"] button[aria-selected="true"] p,
+    div[data-testid="stPills"] button[data-checked="true"] p {{
+        color: #FFFFFF !important;
+    }}
+
+    /* =========================================================
+       4. Tarjetas Educativas, Contenedores y Métricas
+       ========================================================= */
     div[data-testid="stVerticalBlock"] > div:has(> div[data-testid="stVerticalBlockBorderWrapper"]),
     div[data-testid="stVerticalBlockBorderWrapper"] {{
         border-radius: 16px !important;
@@ -205,7 +331,66 @@ def inyectar_estilos(tema: str = "claro") -> None:
         transition: transform 0.2s ease, box-shadow 0.2s ease !important;
     }}
 
-    /* 4. Botones Principales y Secundarios */
+    div[data-testid="stMetric"] {{
+        background-color: {bg_card} !important;
+        border: 1px solid {border_color} !important;
+        border-radius: 12px !important;
+        padding: 12px 16px !important;
+    }}
+    div[data-testid="stMetricLabel"] p,
+    div[data-testid="stMetricLabel"] span {{
+        color: {text_secondary} !important;
+        font-weight: 600 !important;
+    }}
+    div[data-testid="stMetricValue"] div {{
+        color: {violet_primary} !important;
+        font-weight: 800 !important;
+    }}
+
+    /* Pestañas (Tabs) */
+    div[data-testid="stTabs"] button[role="tab"] {{
+        color: {text_secondary} !important;
+        font-weight: 600 !important;
+        border-bottom: 2px solid transparent !important;
+        background: transparent !important;
+        padding: 8px 16px !important;
+    }}
+    div[data-testid="stTabs"] button[role="tab"] p {{
+        color: inherit !important;
+    }}
+    div[data-testid="stTabs"] button[role="tab"][aria-selected="true"] {{
+        color: {violet_primary} !important;
+        border-bottom: 2px solid {violet_primary} !important;
+        font-weight: 700 !important;
+    }}
+    div[data-testid="stTabs"] button[role="tab"][aria-selected="true"] p {{
+        color: {violet_primary} !important;
+    }}
+
+    /* Expanders */
+    details[data-testid="stExpander"] {{
+        background-color: {bg_card} !important;
+        border: 1px solid {border_color} !important;
+        border-radius: 12px !important;
+    }}
+    details[data-testid="stExpander"] summary {{
+        color: {text_primary} !important;
+        font-weight: 600 !important;
+    }}
+    details[data-testid="stExpander"] summary p,
+    details[data-testid="stExpander"] summary span {{
+        color: {text_primary} !important;
+    }}
+    details[data-testid="stExpander"] summary:hover {{
+        color: {violet_primary} !important;
+    }}
+    details[data-testid="stExpander"] div[data-testid="stExpanderDetails"] {{
+        color: {text_primary} !important;
+    }}
+
+    /* =========================================================
+       5. Botones Principales y Secundarios
+       ========================================================= */
     button[kind="primary"] {{
         background-color: {violet_primary} !important;
         border-color: {violet_primary} !important;
@@ -215,6 +400,10 @@ def inyectar_estilos(tema: str = "claro") -> None:
         padding: 0.55rem 1.25rem !important;
         box-shadow: 0 3px 10px rgba(124, 58, 237, 0.25) !important;
         transition: all 0.2s ease !important;
+    }}
+    button[kind="primary"] p,
+    button[kind="primary"] span {{
+        color: #FFFFFF !important;
     }}
 
     button[kind="primary"]:hover {{
@@ -226,11 +415,15 @@ def inyectar_estilos(tema: str = "claro") -> None:
 
     button[kind="secondary"] {{
         border-radius: 12px !important;
-        border-color: {border_color} !important;
+        border: 1px solid {border_color} !important;
         color: {text_primary} !important;
-        font-weight: 500 !important;
+        font-weight: 600 !important;
         background-color: {bg_card} !important;
         transition: all 0.2s ease !important;
+    }}
+    button[kind="secondary"] p,
+    button[kind="secondary"] span {{
+        color: {text_primary} !important;
     }}
 
     button[kind="secondary"]:hover {{
@@ -238,8 +431,151 @@ def inyectar_estilos(tema: str = "claro") -> None:
         color: {violet_primary} !important;
         background-color: {violet_light} !important;
     }}
+    button[kind="secondary"]:hover p,
+    button[kind="secondary"]:hover span {{
+        color: {violet_primary} !important;
+    }}
 
-    /* 5. Uploader y límite 10 MB */
+    /* =========================================================
+       6. Componentes Custom: Tarjetas, Badges, Tutor y Progreso
+       ========================================================= */
+    .hl-badge-enfocado {{
+        background-color: {violet_light} !important;
+        color: {violet_primary} !important;
+        font-weight: 700 !important;
+        border: 1px solid {violet_primary} !important;
+        padding: 3px 9px !important;
+        border-radius: 6px !important;
+        font-size: 0.8rem !important;
+        display: inline-block !important;
+        margin-bottom: 6px !important;
+        letter-spacing: 0.04em !important;
+    }}
+
+    .hl-card-num {{
+        color: {text_muted} !important;
+        font-size: 0.85em !important;
+        font-weight: 700 !important;
+        letter-spacing: 0.05em !important;
+        text-transform: uppercase !important;
+    }}
+
+    .hl-card-word {{
+        color: {text_primary} !important;
+        font-size: 1.4em !important;
+        font-weight: 800 !important;
+    }}
+
+    .hl-card-trans {{
+        color: {text_secondary} !important;
+        font-size: 1.15em !important;
+        font-weight: 600 !important;
+    }}
+
+    .hl-card-sep {{
+        color: {border_color} !important;
+        margin: 0 6px !important;
+        font-weight: 400 !important;
+    }}
+
+    .hl-badge-en {{
+        background-color: #1D4ED8 !important;
+        color: #FFFFFF !important;
+        font-size: 0.65em !important;
+        font-weight: 700 !important;
+        padding: 2px 7px !important;
+        border-radius: 4px !important;
+        letter-spacing: 0.05em !important;
+        vertical-align: 2px !important;
+        margin-right: 6px !important;
+        display: inline-block !important;
+    }}
+
+    .hl-badge-es {{
+        background-color: #475569 !important;
+        color: #FFFFFF !important;
+        font-size: 0.65em !important;
+        font-weight: 700 !important;
+        padding: 2px 7px !important;
+        border-radius: 4px !important;
+        letter-spacing: 0.05em !important;
+        vertical-align: 2px !important;
+        margin-right: 6px !important;
+        display: inline-block !important;
+    }}
+
+    .hl-tag-violet {{
+        background-color: {tag_bg} !important;
+        color: {tag_text} !important;
+        font-weight: 600 !important;
+        padding: 4px 10px !important;
+        border-radius: 9999px !important;
+        margin-right: 6px !important;
+        font-size: 0.88rem !important;
+        display: inline-block !important;
+        border: 1px solid {violet_light} !important;
+    }}
+
+    /* Cuadro de Agente Tutor */
+    .hl-tutor-box {{
+        background-color: {blue_box_bg} !important;
+        border-left: 4px solid {blue_box_border} !important;
+        padding: 12px 16px !important;
+        border-radius: 8px !important;
+        margin: 8px 0 12px 0 !important;
+    }}
+    .hl-tutor-tag {{
+        font-size: 0.82rem !important;
+        font-weight: 700 !important;
+        color: {blue_box_tag} !important;
+        text-transform: uppercase !important;
+        letter-spacing: 0.04em !important;
+    }}
+    .hl-tutor-consigna {{
+        font-size: 1.08rem !important;
+        font-weight: 600 !important;
+        color: {text_primary} !important;
+        margin-top: 4px !important;
+    }}
+
+    /* Tarjetas de vocabulario en pantalla Progreso */
+    .hl-vocab-card {{
+        border: 1px solid {border_color} !important;
+        border-radius: 10px !important;
+        padding: 12px 14px !important;
+        margin-bottom: 10px !important;
+        display: flex !important;
+        flex-wrap: wrap !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        gap: 8px 14px !important;
+        background-color: {bg_card} !important;
+    }}
+    .hl-vocab-en {{
+        font-size: 1.08rem !important;
+        font-weight: 700 !important;
+        color: {text_primary} !important;
+    }}
+    .hl-vocab-es {{
+        font-size: 1.0rem !important;
+        color: {text_secondary} !important;
+    }}
+    .hl-badge-practicada {{
+        background-color: {"#DCFCE7" if not es_oscuro else "rgba(34, 197, 94, 0.22)"} !important;
+        color: {"#166534" if not es_oscuro else "#86EFAC"} !important;
+    }}
+    .hl-badge-explorada {{
+        background-color: {"#E0F2FE" if not es_oscuro else "rgba(56, 189, 248, 0.22)"} !important;
+        color: {"#075985" if not es_oscuro else "#BAE6FD"} !important;
+    }}
+    .hl-progreso-fecha {{
+        font-size: 0.82rem !important;
+        color: {text_muted} !important;
+    }}
+
+    /* =========================================================
+       7. Uploader y Menú Popover
+       ========================================================= */
     div[data-testid="stFileUploader"] {{
         border-radius: 16px !important;
         border: 2px dashed {border_color} !important;
@@ -247,12 +583,14 @@ def inyectar_estilos(tema: str = "claro") -> None:
         background-color: {bg_card_sec} !important;
         text-align: center !important;
     }}
-    /* Ocultar el texto por defecto de 200MB de Streamlit para no confundir al usuario */
     div[data-testid="stFileUploader"] small {{
         display: none !important;
     }}
+    div[data-testid="stFileUploader"] p,
+    div[data-testid="stFileUploader"] span {{
+        color: {text_primary} !important;
+    }}
 
-    /* 6. Menú desplegable Popover */
     div[data-testid="stPopoverBody"] {{
         background-color: {bg_card} !important;
         border: 1px solid {border_color} !important;
@@ -261,7 +599,9 @@ def inyectar_estilos(tema: str = "claro") -> None:
         padding: 1rem !important;
     }}
 
-    /* 7. Adaptaciones para Dispositivos Móviles */
+    /* =========================================================
+       8. Adaptaciones para Dispositivos Móviles
+       ========================================================= */
     @media (max-width: 768px) {{
         .block-container {{
             padding-left: 0.75rem !important;

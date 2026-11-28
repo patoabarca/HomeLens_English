@@ -225,9 +225,9 @@ def renderizar_seccion_tutor_en_exploracion(
             etiqueta_tipo = "🔁 Consigna de refuerzo" if vista_publica["es_refuerzo"] else "📝 Consigna actual"
             st.markdown(
                 f"""
-                <div style='background-color: rgba(37, 99, 235, 0.07); border-left: 4px solid #2563EB; padding: 12px 16px; border-radius: 8px; margin: 8px 0 12px 0;'>
-                    <div style='font-size: 0.82rem; font-weight: 700; color: #1D4ED8; text-transform: uppercase;'>{etiqueta_tipo}</div>
-                    <div style='font-size: 1.08rem; font-weight: 600; color: #0F172A; margin-top: 4px;'>{vista_publica["consigna"]}</div>
+                <div class="hl-tutor-box">
+                    <div class="hl-tutor-tag">{etiqueta_tipo}</div>
+                    <div class="hl-tutor-consigna">{vista_publica["consigna"]}</div>
                 </div>
                 """,
                 unsafe_allow_html=True,
