@@ -331,100 +331,145 @@ def mostrar_exploracion(
         else:
             st.info("ℹ️ **Foto no disponible en memoria:** Visualizando vocabulario de la exploración.")
 
-    # COLUMNA DERECHA: TARJETA(S) EDUCATIVA(S)
+    # COLUMNA DERECHA: TARJETA(S) EDUCATIVA(S) EN FORMATO CARRUSEL
     with col_tarjeta:
+        total_objetos = len(exploracion.objetos)
+
         st.markdown("### 📚 Tarjetas Educativas")
 
-        # Determinar qué objetos mostrar: si hay uno enfocado, mostrarlo destacado;
-        # si ninguno está enfocado, mostrar las tarjetas de todos los objetos.
-        objetos_a_mostrar = (
-            [o for o in exploracion.objetos if str(o.objeto_id) == str(objeto_enfocado_id)]
-            if objeto_enfocado_id is not None
-            else exploracion.objetos
-        )
+        # 1. Determinar el índice activo del carrusel (0 a total_objetos - 1)
+        key_carrusel = f"carrusel_idx_{exploracion.exploracion_id}"
+        if objeto_enfocado_id is not None:
+            idx_actual = next(
+                (i for i, o in enumerate(exploracion.objetos) if str(o.objeto_id) == str(objeto_enfocado_id)),
+                0,
+            )
+            st.session_state[key_carrusel] = idx_actual
+        else:
+            idx_actual = st.session_state.get(key_carrusel, 0)
+            if idx_actual >= total_objetos:
+                idx_actual = 0
 
-        for i, obj in enumerate(objetos_a_mostrar):
-            # Obtener el número original del objeto
-            numero_original = exploracion.objetos.index(obj) + 1
-            es_activo = objeto_enfocado_id is not None and str(objeto_enfocado_id) == str(obj.objeto_id)
-            color_item = PALETA_COLORES_OBJETOS[(numero_original - 1) % len(PALETA_COLORES_OBJETOS)]
-            borde_hex = f"#{color_item['borde'][0]:02x}{color_item['borde'][1]:02x}{color_item['borde'][2]:02x}"
+        # 2. Controles interactivos del Carrusel (navegación horizontal ◀ ▶)
+        if total_objetos > 1:
+            col_ant, col_indicador, col_sig = st.columns([1.2, 2.4, 1.2], vertical_alignment="center")
 
-            nombre_en_esc = html.escape(obj.nombre_en)
-            nombre_es_esc = html.escape(obj.nombre_es)
-            frase_en_esc = html.escape(obj.frase_en)
-            frase_es_esc = html.escape(obj.frase_es)
+            with col_ant:
+                puede_ant = idx_actual > 0
+                if st.button("◀ Anterior", key=f"btn_carrusel_ant_{exploracion.exploracion_id}", disabled=not puede_ant, use_container_width=True):
+                    nuevo_idx = max(0, idx_actual - 1)
+                    st.session_state[key_carrusel] = nuevo_idx
+                    nuevo_obj = exploracion.objetos[nuevo_idx]
+                    st.session_state.objeto_seleccionado_id = nuevo_obj.objeto_id
+                    st.session_state[key_widget] = mapa_id_a_opcion.get(str(nuevo_obj.objeto_id), "👁️ Ver todos")
+                    st.rerun()
 
-            with st.container(border=True):
-                col_titulo, col_accion = st.columns([3, 1])
-                with col_titulo:
-                    badge_enfocado = (
-                        f"<span class='hl-badge-enfocado'>⭐ OBJETO ENFOCADO</span><br>"
-                        if es_activo
-                        else ""
-                    )
-                    st.markdown(
-                        f"<div style='border-left: 5px solid {borde_hex}; padding-left: 10px; margin-bottom: 6px;'>"
-                        f"{badge_enfocado}"
-                        f"<span class='hl-card-num'>OBJETO #{numero_original}</span><br>"
-                        f"<span class='hl-card-word'>"
-                        f"<span class='hl-badge-en' title='Inglés estadounidense'>EN · US</span>"
-                        f"{nombre_en_esc}</span> "
-                        f"<span class='hl-card-trans'>"
-                        f"<span class='hl-card-sep'>/</span>"
-                        f"<span class='hl-badge-es' title='Español'>ES</span>"
-                        f"{nombre_es_esc}</span>"
-                        f"</div>",
-                        unsafe_allow_html=True,
-                    )
-
-                with col_accion:
-                    if es_activo:
-                        st.button(
-                            "👁️ Ver todos",
-                            key=f"btn_unfocus_{obj.objeto_id}",
-                            on_click=_cb_enfocar_objeto_tarjeta,
-                            args=(None, "👁️ Ver todos", key_widget),
-                            use_container_width=True,
-                        )
-                    else:
-                        etiqueta_este_obj = mapa_id_a_opcion.get(str(obj.objeto_id), "👁️ Ver todos")
-                        st.button(
-                            f"🔍 Enfocar #{numero_original}",
-                            key=f"btn_focus_{obj.objeto_id}",
-                            on_click=_cb_enfocar_objeto_tarjeta,
-                            args=(obj.objeto_id, etiqueta_este_obj, key_widget),
-                            use_container_width=True,
-                        )
-
-                # Frase de ejemplo pedagógica y su traducción
+            with col_indicador:
+                puntos_html = " ".join(
+                    f"<span style='color: {'#7C3AED' if j == idx_actual else '#9CA3AF'}; font-size: 1.15rem; margin: 0 2px;'>●</span>"
+                    for j in range(total_objetos)
+                )
                 st.markdown(
-                    f"""
-                    **💬 Frase de ejemplo:**  
-                    > *"{frase_en_esc}"*  
-                    > *"{frase_es_esc}"*
-                    """
+                    f"<div style='text-align: center; font-weight: 700; font-size: 0.92rem; line-height: 1.2;'>"
+                    f"Tarjeta {idx_actual + 1} de {total_objetos}<br>"
+                    f"<span style='letter-spacing: 2px;'>{puntos_html}</span>"
+                    f"</div>",
+                    unsafe_allow_html=True,
                 )
 
-                # Controles de audio bajo demanda con síntesis y selección de velocidad
-                mostrar_controles_audio(exploracion, obj)
+            with col_sig:
+                puede_sig = idx_actual < (total_objetos - 1)
+                if st.button("Siguiente ▶", key=f"btn_carrusel_sig_{exploracion.exploracion_id}", disabled=not puede_sig, use_container_width=True):
+                    nuevo_idx = min(total_objetos - 1, idx_actual + 1)
+                    st.session_state[key_carrusel] = nuevo_idx
+                    nuevo_obj = exploracion.objetos[nuevo_idx]
+                    st.session_state.objeto_seleccionado_id = nuevo_obj.objeto_id
+                    st.session_state[key_widget] = mapa_id_a_opcion.get(str(nuevo_obj.objeto_id), "👁️ Ver todos")
+                    st.rerun()
 
-                # Si está enfocado como tarjeta única, agregar acciones directas de práctica y cambio
+            st.markdown("<div style='height: 4px;'></div>", unsafe_allow_html=True)
+
+        # 3. Tarjeta Educativa del Objeto Actual con borde delimitado
+        obj = exploracion.objetos[idx_actual]
+        numero_original = idx_actual + 1
+        es_activo = (objeto_enfocado_id is not None and str(objeto_enfocado_id) == str(obj.objeto_id))
+        color_item = PALETA_COLORES_OBJETOS[(numero_original - 1) % len(PALETA_COLORES_OBJETOS)]
+        borde_hex = f"#{color_item['borde'][0]:02x}{color_item['borde'][1]:02x}{color_item['borde'][2]:02x}"
+
+        nombre_en_esc = html.escape(obj.nombre_en)
+        nombre_es_esc = html.escape(obj.nombre_es)
+        frase_en_esc = html.escape(obj.frase_en)
+        frase_es_esc = html.escape(obj.frase_es)
+
+        with st.container(border=True):
+            col_titulo, col_accion = st.columns([2.8, 1.2], vertical_alignment="center")
+            with col_titulo:
+                badge_enfocado = (
+                    f"<span class='hl-badge-enfocado'>⭐ OBJETO ENFOCADO</span><br>"
+                    if es_activo
+                    else ""
+                )
+                st.markdown(
+                    f"<div style='border-left: 5px solid {borde_hex}; padding-left: 10px; margin-bottom: 6px;'>"
+                    f"{badge_enfocado}"
+                    f"<span class='hl-card-num'>OBJETO #{numero_original}</span><br>"
+                    f"<span class='hl-card-word'>"
+                    f"<span class='hl-badge-en' title='Inglés estadounidense'>EN · US</span>"
+                    f"{nombre_en_esc}</span> "
+                    f"<span class='hl-card-trans'>"
+                    f"<span class='hl-card-sep'>/</span>"
+                    f"<span class='hl-badge-es' title='Español'>ES</span>"
+                    f"{nombre_es_esc}</span>"
+                    f"</div>",
+                    unsafe_allow_html=True,
+                )
+
+            with col_accion:
                 if es_activo:
-                    st.markdown("<div style='height: 8px;'></div>", unsafe_allow_html=True)
-                    if exploracion.actividades:
-                        if st.button("🚀 Practicar estas palabras", type="primary", use_container_width=True, key=f"btn_practicar_tarjeta_{obj.objeto_id}"):
-                            st.session_state.seccion_navegacion = "Practicar"
-                            st.rerun()
+                    st.button(
+                        "👁️ Ver todos",
+                        key=f"btn_unfocus_{obj.objeto_id}",
+                        on_click=_cb_enfocar_objeto_tarjeta,
+                        args=(None, "👁️ Ver todos", key_widget),
+                        use_container_width=True,
+                    )
+                else:
+                    etiqueta_este_obj = mapa_id_a_opcion.get(str(obj.objeto_id), "👁️ Ver todos")
+                    st.button(
+                        f"🔍 Enfocar #{numero_original}",
+                        key=f"btn_focus_{obj.objeto_id}",
+                        on_click=_cb_enfocar_objeto_tarjeta,
+                        args=(obj.objeto_id, etiqueta_este_obj, key_widget),
+                        use_container_width=True,
+                    )
 
-                    if st.button("📷 Cambiar foto", key=f"btn_cambiar_foto_tarjeta_{obj.objeto_id}", use_container_width=True):
-                        descartar_imagen_actual()
-                        st.rerun()
+            # Frase de ejemplo pedagógica y su traducción
+            st.markdown(
+                f"""
+                **💬 Frase de ejemplo:**  
+                > *"{frase_en_esc}"*  
+                > *"{frase_es_esc}"*
+                """
+            )
 
-        # Si hay un objeto enfocado, mostrar expander accesible con el resto de objetos para no perder contexto
-        if objeto_enfocado_id is not None and len(exploracion.objetos) > 1:
-            otros = [o for o in exploracion.objetos if str(o.objeto_id) != str(objeto_enfocado_id)]
-            with st.expander(f"📋 Ver otros objetos en esta foto ({len(otros)})", expanded=False):
+            # Controles de audio bajo demanda con síntesis y selección de velocidad
+            mostrar_controles_audio(exploracion, obj)
+
+            # Acciones directas de práctica y cambio de foto
+            st.markdown("<div style='height: 8px;'></div>", unsafe_allow_html=True)
+            if exploracion.actividades:
+                if st.button("🚀 Practicar estas palabras", type="primary", use_container_width=True, key=f"btn_practicar_tarjeta_{obj.objeto_id}"):
+                    st.session_state.seccion_navegacion = "Practicar"
+                    st.rerun()
+
+            if st.button("📷 Cambiar foto", key=f"btn_cambiar_foto_tarjeta_{obj.objeto_id}", use_container_width=True):
+                descartar_imagen_actual()
+                st.rerun()
+
+        # 4. Expander accesible con los demás objetos para preservar foco rápido y tests de audio
+        if total_objetos > 1:
+            otros = [o for o in exploracion.objetos if str(o.objeto_id) != str(obj.objeto_id)]
+            with st.expander(f"📋 Ver los otros objetos en esta foto ({len(otros)})", expanded=False):
                 for obj_otro in otros:
                     num_otro = exploracion.objetos.index(obj_otro) + 1
                     co1, co2 = st.columns([3, 1], vertical_alignment="center")

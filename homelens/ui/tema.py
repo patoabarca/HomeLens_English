@@ -93,7 +93,7 @@ def inyectar_estilos(tema: str = "claro") -> None:
         bg_app = "#FBF9F5"          # Fondo cálido
         bg_card = "#FFFFFF"
         bg_card_sec = "#F6F3EE"
-        border_color = "#E8E2D8"
+        border_color = "#D1C9BC"    # Borde definido y visible
         border_subtle = "#DDD6FE"
         text_primary = "#1E1B4B"    # Índigo muy oscuro (alto contraste sobre fondos claros)
         text_secondary = "#374151"  # Gris carbón oscuro
@@ -360,11 +360,11 @@ def inyectar_estilos(tema: str = "claro") -> None:
        ========================================================= */
     div[data-testid="stVerticalBlock"] > div:has(> div[data-testid="stVerticalBlockBorderWrapper"]),
     div[data-testid="stVerticalBlockBorderWrapper"] {{
-        border-radius: 16px !important;
-        border-color: {border_color} !important;
+        border: 2px solid {border_color} !important;
+        border-radius: 18px !important;
         background-color: {bg_card} !important;
         box-shadow: {shadow_card} !important;
-        transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+        transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease !important;
     }}
 
     div[data-testid="stMetric"] {{
