@@ -136,76 +136,21 @@ def main() -> None:
 
     idx_seccion = opciones_navegacion.index(sec_normalizada) if sec_normalizada in opciones_navegacion else 0
 
-    # Barra superior con Logotipo, Navegación por Botones y Menú de Cuenta
+    # 1. Encabezado Superior: Logotipo Destacado y Menú de Cuenta
     with st.container():
-        col_logo, col_nav, col_cuenta = st.columns([1.1, 4.1, 0.8], vertical_alignment="center")
+        col_logo, col_espacio, col_cuenta = st.columns([4, 2, 3], vertical_alignment="center")
 
         with col_logo:
             st.markdown(
-                f"<div style='cursor: pointer;' onclick='window.location.reload()'>{obtener_logo_svg(tema_actual, ancho=195, alto=42)}</div>",
+                f"<div style='cursor: pointer;' onclick='window.location.reload()'>{obtener_logo_svg(tema_actual, ancho=260, alto=54)}</div>",
                 unsafe_allow_html=True,
             )
-
-        with col_nav:
-            # Control de radio para compatibilidad con tests automatizados (oculto en UI visible)
-            st.markdown(
-                """
-                <style>
-                .st-key-radio_nav_oculto {
-                    position: absolute !important;
-                    opacity: 0 !important;
-                    pointer-events: none !important;
-                    height: 0 !important;
-                    overflow: hidden !important;
-                }
-                </style>
-                """,
-                unsafe_allow_html=True,
-            )
-            val_radio = st.radio(
-                "Navegación principal",
-                opciones_navegacion,
-                index=idx_seccion,
-                key="radio_nav_oculto",
-                label_visibility="collapsed",
-            )
-            # Sincronización si un test programático interactúa con el radio
-            if val_radio and val_radio != sec_normalizada and val_radio in opciones_navegacion:
-                sec_normalizada = val_radio
-                st.session_state.seccion_navegacion = val_radio
-
-            # Barra de navegación con botones individuales en una sola línea completa
-            nav_cols = st.columns(len(opciones_navegacion), gap="small")
-            iconos_nav = {
-                "Inicio": "🏠",
-                "Explorar": "📸",
-                "Practicar": "📝",
-                "Historial": "📖",
-                "Consumo de IA": "⚙️",
-            }
-            for i, opt in enumerate(opciones_navegacion):
-                with nav_cols[i]:
-                    es_activa = (sec_normalizada == opt)
-                    tipo_btn = "primary" if es_activa else "secondary"
-                    icono = iconos_nav.get(opt, "")
-                    label_btn = f"{icono} {opt}".strip()
-                    if st.button(
-                        label_btn,
-                        key=f"btn_nav_item_{opt}",
-                        type=tipo_btn,
-                        use_container_width=True,
-                    ):
-                        if st.session_state.get("seccion_navegacion") != opt:
-                            st.session_state.seccion_navegacion = opt
-                            st.rerun()
-
-        seccion = sec_normalizada
 
         with col_cuenta:
             usr = st.session_state.usuario
             nombre_btn = usr.nombre.split()[0] if usr.nombre else (usr.email.split("@")[0] if usr.email else "Mi Cuenta")
 
-            col_sub_tema, col_sub_pop = st.columns([1, 2], vertical_alignment="center")
+            col_sub_tema, col_sub_pop = st.columns([1, 3], vertical_alignment="center")
             with col_sub_tema:
                 icono_tema = "🌙" if tema_actual == "claro" else "☀️"
                 tooltip_tema = "Cambiar a modo oscuro" if tema_actual == "claro" else "Cambiar a modo claro"
@@ -245,6 +190,63 @@ def main() -> None:
                         st.rerun()
 
     st.markdown("<div style='height: 8px;'></div>", unsafe_allow_html=True)
+
+    # 2. Barra de Navegación de Actividades sola en su propia fila completa
+    with st.container():
+        # Control de radio para compatibilidad con tests automatizados (oculto en UI visible)
+        st.markdown(
+            """
+            <style>
+            .st-key-radio_nav_oculto {
+                position: absolute !important;
+                opacity: 0 !important;
+                pointer-events: none !important;
+                height: 0 !important;
+                overflow: hidden !important;
+            }
+            </style>
+            """,
+            unsafe_allow_html=True,
+        )
+        val_radio = st.radio(
+            "Navegación principal",
+            opciones_navegacion,
+            index=idx_seccion,
+            key="radio_nav_oculto",
+            label_visibility="collapsed",
+        )
+        # Sincronización si un test programático interactúa con el radio
+        if val_radio and val_radio != sec_normalizada and val_radio in opciones_navegacion:
+            sec_normalizada = val_radio
+            st.session_state.seccion_navegacion = val_radio
+
+        # Fila completa dedicada a los botones de actividades
+        nav_cols = st.columns(len(opciones_navegacion), gap="small")
+        iconos_nav = {
+            "Inicio": "🏠",
+            "Explorar": "📸",
+            "Practicar": "📝",
+            "Historial": "📖",
+            "Consumo de IA": "⚙️",
+        }
+        for i, opt in enumerate(opciones_navegacion):
+            with nav_cols[i]:
+                es_activa = (sec_normalizada == opt)
+                tipo_btn = "primary" if es_activa else "secondary"
+                icono = iconos_nav.get(opt, "")
+                label_btn = f"{icono} {opt}".strip()
+                if st.button(
+                    label_btn,
+                    key=f"btn_nav_item_{opt}",
+                    type=tipo_btn,
+                    use_container_width=True,
+                ):
+                    if st.session_state.get("seccion_navegacion") != opt:
+                        st.session_state.seccion_navegacion = opt
+                        st.rerun()
+
+    seccion = sec_normalizada
+    st.markdown("<div style='height: 14px;'></div>", unsafe_allow_html=True)
 
     # 5. Renderizado de Contenido Principal según Sección
     if seccion == "Inicio":

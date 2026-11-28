@@ -82,9 +82,6 @@ from homelens.ui.exploracion import mostrar_exploracion
 st.set_page_config(page_title="HomeLens English", page_icon="🔍", layout="wide", initial_sidebar_state="collapsed")
 inicializar_estado_sesion()
 
-tema_actual = st.session_state.get("tema", "claro")
-inyectar_estilos(tema_actual)
-
 res_config = cargar_configuracion()
 config = res_config.valor
 
@@ -93,6 +90,8 @@ params = st.query_params
 vista = params.get("vista", "ingreso")
 tema_param = params.get("tema", "claro")
 st.session_state.tema = tema_param
+tema_actual = tema_param
+inyectar_estilos(tema_actual)
 
 if vista == "ingreso":
     st.session_state.usuario = None
@@ -109,20 +108,17 @@ else:
     )
     st.session_state.usuario = usr
 
-    # Topbar
+    # 1. Encabezado Superior: Logotipo Destacado y Menú de Cuenta
     with st.container():
-        col_logo, col_nav, col_cuenta = st.columns([1.6, 3.2, 1.2], vertical_alignment="center")
+        col_logo, col_espacio, col_cuenta = st.columns([4, 2, 3], vertical_alignment="center")
         with col_logo:
-            st.markdown(f"<div>{{obtener_logo_svg(tema_actual, ancho=200, alto=44)}}</div>", unsafe_allow_html=True)
-        with col_nav:
-            seccion_activa = "Inicio" if vista == "inicio" else "Explorar"
-            st.radio("Navegación", ["Inicio", "Explorar", "Practicar", "Historial"], index=0 if vista == "inicio" else 1, horizontal=True, label_visibility="collapsed")
+            st.markdown(f"<div>{{obtener_logo_svg(tema_actual, ancho=260, alto=54)}}</div>", unsafe_allow_html=True)
         with col_cuenta:
-            col_t, col_p = st.columns([1, 2], vertical_alignment="center")
+            col_t, col_p = st.columns([1, 3], vertical_alignment="center")
             with col_t:
                 st.button("🌙" if tema_actual == "claro" else "☀️", use_container_width=True)
             with col_p:
-                with st.popover("👤 Lucas", use_container_width=True):
+                with st.popover("👤 Lucas Centurión", use_container_width=True):
                     st.write("**Lucas Centurión**")
                     st.caption("📧 lucas@homelens.edu")
                     st.caption("🧪 Modo Demostración")
@@ -130,6 +126,33 @@ else:
                     st.button("🚪 Cerrar sesión", use_container_width=True)
 
     st.markdown("<div style='height: 8px;'></div>", unsafe_allow_html=True)
+
+    # 2. Barra de Navegación de Actividades sola en su propia fila completa
+    with st.container():
+        opciones_nav = ["Inicio", "Explorar", "Practicar", "Historial", "Consumo de IA"]
+        nav_cols = st.columns(len(opciones_nav), gap="small")
+        iconos_nav = {{
+            "Inicio": "🏠",
+            "Explorar": "📸",
+            "Practicar": "📝",
+            "Historial": "📖",
+            "Consumo de IA": "⚙️",
+        }}
+        seccion_activa = "Inicio" if vista == "inicio" else "Explorar"
+        for i, opt in enumerate(opciones_nav):
+            with nav_cols[i]:
+                es_activa = (seccion_activa == opt)
+                tipo_btn = "primary" if es_activa else "secondary"
+                icono = iconos_nav.get(opt, "")
+                label_btn = f"{{icono}} {{opt}}".strip()
+                st.button(
+                    label_btn,
+                    key=f"btn_demo_nav_{{opt}}",
+                    type=tipo_btn,
+                    use_container_width=True,
+                )
+
+    st.markdown("<div style='height: 14px;'></div>", unsafe_allow_html=True)
 
     if vista == "inicio":
         renderizar_pantalla_inicio(config)

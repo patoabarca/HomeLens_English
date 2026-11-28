@@ -258,6 +258,7 @@ def inyectar_estilos(tema: str = "claro") -> None:
     /* =========================================================
        3. Selector de Objetos y Controles Segmentados (NO se cortan)
        ========================================================= */
+    div[data-testid="stButtonGroup"],
     div[data-testid="stSegmentedControl"],
     div[data-testid="stPills"] {{
         width: 100% !important;
@@ -265,6 +266,8 @@ def inyectar_estilos(tema: str = "claro") -> None:
         overflow: visible !important;
     }}
 
+    div[data-testid="stButtonGroup"] > div,
+    div[data-baseweb="button-group"],
     div[data-testid="stSegmentedControl"] > div,
     div[data-testid="stPills"] > div {{
         display: flex !important;
@@ -279,6 +282,9 @@ def inyectar_estilos(tema: str = "claro") -> None:
         width: 100% !important;
     }}
 
+    div[data-testid="stButtonGroup"] button,
+    button[data-testid="stBaseButton-segmented_control"],
+    button[data-testid="stBaseButton-segmented_controlActive"],
     div[data-testid="stSegmentedControl"] button,
     div[data-testid="stPills"] button {{
         white-space: normal !important;
@@ -297,6 +303,10 @@ def inyectar_estilos(tema: str = "claro") -> None:
         box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05) !important;
     }}
 
+    div[data-testid="stButtonGroup"] button p,
+    div[data-testid="stButtonGroup"] button span,
+    button[data-testid="stBaseButton-segmented_control"] p,
+    button[data-testid="stBaseButton-segmented_control"] span,
     div[data-testid="stSegmentedControl"] button p,
     div[data-testid="stSegmentedControl"] button span,
     div[data-testid="stPills"] button p,
@@ -304,17 +314,24 @@ def inyectar_estilos(tema: str = "claro") -> None:
         color: {text_primary} !important;
     }}
 
+    div[data-testid="stButtonGroup"] button:hover,
+    button[data-testid="stBaseButton-segmented_control"]:hover,
     div[data-testid="stSegmentedControl"] button:hover,
     div[data-testid="stPills"] button:hover {{
         background-color: {violet_light} !important;
         border-color: {violet_primary} !important;
         color: {violet_primary} !important;
     }}
+    div[data-testid="stButtonGroup"] button:hover p,
+    button[data-testid="stBaseButton-segmented_control"]:hover p,
     div[data-testid="stSegmentedControl"] button:hover p,
     div[data-testid="stPills"] button:hover p {{
         color: {violet_primary} !important;
     }}
 
+    div[data-testid="stButtonGroup"] button[aria-selected="true"],
+    div[data-testid="stButtonGroup"] button[data-checked="true"],
+    button[data-testid="stBaseButton-segmented_controlActive"],
     div[data-testid="stSegmentedControl"] button[aria-selected="true"],
     div[data-testid="stSegmentedControl"] button[data-checked="true"],
     div[data-testid="stPills"] button[aria-selected="true"],
@@ -325,6 +342,12 @@ def inyectar_estilos(tema: str = "claro") -> None:
         font-weight: 700 !important;
         box-shadow: 0 2px 8px rgba(124, 58, 237, 0.35) !important;
     }}
+    div[data-testid="stButtonGroup"] button[aria-selected="true"] p,
+    div[data-testid="stButtonGroup"] button[data-checked="true"] p,
+    div[data-testid="stButtonGroup"] button[aria-selected="true"] span,
+    div[data-testid="stButtonGroup"] button[data-checked="true"] span,
+    button[data-testid="stBaseButton-segmented_controlActive"] p,
+    button[data-testid="stBaseButton-segmented_controlActive"] span,
     div[data-testid="stSegmentedControl"] button[aria-selected="true"] p,
     div[data-testid="stSegmentedControl"] button[data-checked="true"] p,
     div[data-testid="stSegmentedControl"] button[aria-selected="true"] span,
