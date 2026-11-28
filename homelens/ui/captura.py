@@ -19,6 +19,36 @@ from homelens.ui.estado import (
 from homelens.ui.exploracion import mostrar_exploracion
 
 
+def _analizar_foto_preparada() -> None:
+    """Analiza la imagen preparada y deja en la sesión el resultado o el error."""
+    with st.spinner("Analizando tu foto... Esto puede demorar unos segundos."):
+        st.session_state.exploracion_actual = None
+        st.session_state.error_analisis = None
+        st.session_state.objeto_seleccionado_id = None
+
+        res_analisis = analizar_exploracion(
+            usuario=st.session_state.usuario,
+            imagen=st.session_state.imagen_preparada,
+            operacion_id=uuid4(),
+        )
+
+        if res_analisis.ok and res_analisis.valor is not None:
+            st.session_state.exploracion_actual = res_analisis.valor
+            st.session_state.error_analisis = None
+            st.session_state.objeto_seleccionado_id = None
+            st.session_state.imagen_asociada_id = hash(st.session_state.imagen_preparada.contenido)
+            st.rerun()
+        else:
+            st.session_state.exploracion_actual = None
+            st.session_state.imagen_asociada_id = None
+            st.session_state.error_analisis = (
+                res_analisis.error.mensaje_usuario
+                if res_analisis.error
+                else "No pudimos analizar la foto. Verificá tu conexión o probá con otra imagen más nítida."
+            )
+            st.rerun()
+
+
 def renderizar_pantalla_captura(config: Configuracion) -> None:
     """Renderiza la pantalla de captura, carga y exploración educativa."""
     # Si ya hay una exploración activa y terminada, mostrarla directamente
@@ -163,32 +193,7 @@ def renderizar_pantalla_captura(config: Configuracion) -> None:
                     st.markdown("<div style='height: 10px;'></div>", unsafe_allow_html=True)
 
                     if st.button("🔍 Analizar foto con IA", type="primary", use_container_width=True, key="btn_iniciar_analisis"):
-                        with st.spinner("Analizando tu foto... Esto puede demorar unos segundos."):
-                            st.session_state.exploracion_actual = None
-                            st.session_state.error_analisis = None
-                            st.session_state.objeto_seleccionado_id = None
-
-                            res_analisis = analizar_exploracion(
-                                usuario=st.session_state.usuario,
-                                imagen=st.session_state.imagen_preparada,
-                                operacion_id=uuid4(),
-                            )
-
-                            if res_analisis.ok and res_analisis.valor is not None:
-                                st.session_state.exploracion_actual = res_analisis.valor
-                                st.session_state.error_analisis = None
-                                st.session_state.objeto_seleccionado_id = None
-                                st.session_state.imagen_asociada_id = hash(st.session_state.imagen_preparada.contenido)
-                                st.rerun()
-                            else:
-                                st.session_state.exploracion_actual = None
-                                st.session_state.imagen_asociada_id = None
-                                st.session_state.error_analisis = (
-                                    res_analisis.error.mensaje_usuario
-                                    if res_analisis.error
-                                    else "No pudimos analizar la foto. Verificá tu conexión o probá con otra imagen más nítida."
-                                )
-                                st.rerun()
+                        _analizar_foto_preparada()
 
                     if st.button("🗑️ Elegir otra foto", use_container_width=True, key="btn_descartar_antes_analisis"):
                         descartar_imagen_actual()
@@ -208,8 +213,7 @@ def renderizar_pantalla_captura(config: Configuracion) -> None:
                 col_btn_reint, col_btn_otra = st.columns(2)
                 with col_btn_reint:
                     if st.button("🔄 Reintentar análisis", type="primary", use_container_width=True, key="btn_reintentar_analisis"):
-                        st.session_state.error_analisis = None
-                        st.rerun()
+                        _analizar_foto_preparada()
                 with col_btn_otra:
                     if st.button("📷 Cambiar foto", use_container_width=True, key="btn_cambiar_foto_tras_error"):
                         descartar_imagen_actual()

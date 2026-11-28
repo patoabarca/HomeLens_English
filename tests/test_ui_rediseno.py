@@ -181,5 +181,50 @@ class TestUIRediseno(unittest.TestCase):
             self.assertNotIn("gemini-2.0-flash", texto_visible)
 
 
+    def test_07_reintentar_analisis_vuelve_a_analizar(self) -> None:
+        """«Reintentar análisis» ejecuta de nuevo el análisis con la misma foto."""
+        foto = ImagenPreparada(b"foto-de-prueba", "image/jpeg", 10, 10)
+        exp_id = uuid4()
+        exploracion = Exploracion(
+            exploracion_id=exp_id,
+            user_id=self.uuid_estudiante,
+            creada_en=datetime.now(timezone.utc),
+            estado=EstadoAnalisis.SIN_OBJETOS_CLAROS,
+            objetos=[],
+            actividades=[],
+        )
+        fallo = Resultado.fallo(
+            codigo="ERROR_PRUEBA",
+            mensaje_usuario="Sigue sin respuesta.",
+            reintentable=True,
+        )
+
+        casos = [("éxito", Resultado.exito(exploracion)), ("nuevo fallo", fallo)]
+        for nombre, resultado in casos:
+            with self.subTest(caso=nombre), patch(
+                "homelens.acceso.obtener_usuario_actual", return_value=Resultado.exito(self.usuario_valido)
+            ), patch("homelens.ui.captura.analizar_exploracion", return_value=resultado) as analizar, patch(
+                "streamlit.image"
+            ):
+                at = AppTest.from_file(RUTA_APP, default_timeout=15)
+                at.session_state.usuario = self.usuario_valido
+                at.session_state.seccion_navegacion = "Explorar"
+                at.session_state.imagen_cargada_bytes = foto.contenido
+                at.session_state.imagen_preparada = foto
+                at.session_state.error_analisis = "Fallo anterior."
+                at.run()
+
+                at.button(key="btn_reintentar_analisis").click().run()
+
+                self.assertEqual(len(at.exception), 0)
+                analizar.assert_called_once()
+                self.assertEqual(analizar.call_args.kwargs["imagen"].contenido, foto.contenido)
+                if resultado.ok:
+                    self.assertEqual(at.session_state.exploracion_actual.exploracion_id, exp_id)
+                    self.assertIsNone(at.session_state.error_analisis)
+                else:
+                    self.assertIsNone(at.session_state.exploracion_actual)
+                    self.assertEqual(at.session_state.error_analisis, "Sigue sin respuesta.")
+
 if __name__ == "__main__":
     unittest.main()
