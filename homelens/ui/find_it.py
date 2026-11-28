@@ -146,7 +146,7 @@ def _renderizar_repaso_intentos_find_it(
         f"📖 Ver historial de intentos de Find It ({len(intentos_find_it)})",
         expanded=True,
     ):
-        for it in intentos_find_it:
+        for n, it in enumerate(intentos_find_it):
             if it.resultado == ResultadoIntento.CORRECTO:
                 icono = "🎉"
                 etiqueta_res = "Encontrado"
@@ -168,7 +168,7 @@ def _renderizar_repaso_intentos_find_it(
                         break
 
             titulo_desafio = nombre_obj or "Desafío Find It"
-            with st.container(border=True):
+            with st.container(border=True, key=f"tarjeta_intento_find_it_{n}"):
                 st.markdown(f"{icono} **{etiqueta_res}** — *{titulo_desafio}* · 📅 `{fecha_str}`")
 
 

@@ -348,8 +348,8 @@ class TestEstadoUI(unittest.TestCase):
         self.assertEqual(len(at.exception), 0, "Excepción al pulsar Ver todos")
         self.assertIsNone(at.session_state.objeto_seleccionado_id)
 
-    def test_visor_responsivo_orientaciones_y_ampliacion_opcional(self):
-        """Comprueba que el visor responsivo soporte imágenes horizontales, verticales y cuadradas, y permita ampliar."""
+    def test_visor_responsivo_orientaciones(self):
+        """Comprueba que el visor responsivo soporte imágenes horizontales, verticales y cuadradas."""
         from streamlit.testing.v1 import AppTest
 
         orientaciones = [
@@ -424,16 +424,8 @@ mostrar_exploracion(exp, prep)
                 self.assertIn("max-width: 100%", markdown_unido)
                 self.assertIn("@media (max-width: 640px)", markdown_unido)
 
-                # Verificar existencia del toggle opcional de ampliación (desactivado por defecto)
-                toggles = [t for t in at.toggle if "toggle_ampliar_foto_" in (t.key or "")]
-                self.assertEqual(len(toggles), 1, "Debe existir un toggle opcional para ampliar la imagen")
-                self.assertFalse(toggles[0].value)
-
-                # Activar ampliación y verificar transición limpia sin límite de altura
-                toggles[0].set_value(True).run()
-                self.assertEqual(len(at.exception), 0, f"Error al ampliar orientación {etiqueta}")
-                markdown_ampliado = "\n".join(m.value for m in at.markdown)
-                self.assertNotIn("max-height: min(68vh, 640px)", markdown_ampliado)
+                # El visor ya no ofrece el selector de ampliación
+                self.assertFalse([t for t in at.toggle if "toggle_ampliar_foto_" in (t.key or "")])
 
 
 if __name__ == "__main__":

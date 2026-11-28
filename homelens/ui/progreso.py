@@ -283,7 +283,7 @@ def renderizar_pantalla_progreso(
     col_cuest, col_find = st.columns(2)
 
     with col_cuest:
-        with st.container(border=True):
+        with st.container(border=True, key="tarjeta_resultado_cuestionarios"):
             st.markdown("#### 📝 Cuestionarios")
             c_corr = int(datos.get("cuestionarios_correctos", 0))
             c_inc = int(datos.get("cuestionarios_incorrectos", 0))
@@ -299,7 +299,7 @@ def renderizar_pantalla_progreso(
             st.metric("Porcentaje de aciertos (Cuestionarios)", c_pct)
 
     with col_find:
-        with st.container(border=True):
+        with st.container(border=True, key="tarjeta_resultado_find_it"):
             st.markdown("#### 🔎 Desafíos Find It")
             f_enc = int(datos.get("find_it_encontrados", 0))
             f_no_enc = int(datos.get("find_it_no_encontrados", 0))

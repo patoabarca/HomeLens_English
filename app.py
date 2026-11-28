@@ -27,6 +27,16 @@ from homelens.ui.find_it import renderizar_pantalla_find_it
 from homelens.ui.progreso import renderizar_pantalla_progreso
 
 
+def _ir_a_seccion(seccion: str) -> None:
+    """Callback de los botones de la barra superior."""
+    st.session_state.seccion_navegacion = seccion
+
+
+def _sincronizar_desde_radio() -> None:
+    """Callback del radio oculto: solo actúa cuando su valor cambia."""
+    st.session_state.seccion_navegacion = st.session_state.radio_nav_oculto
+
+
 def main() -> None:
     st.set_page_config(
         page_title="HomeLens English",
@@ -107,7 +117,7 @@ def main() -> None:
     # 4. Navegación e Interfaz
     if not usuario_autenticado:
         # Selector de estado no autenticado para compatibilidad de pruebas de acceso
-        st.radio("Navegación", ["Acceso / Ingreso"], index=0, label_visibility="collapsed")
+        st.radio("Navegación", ["Acceso / Ingreso"], index=0, key="radio_acceso", label_visibility="collapsed")
         renderizar_pantalla_acceso(config)
         return
 
@@ -134,7 +144,8 @@ def main() -> None:
     else:
         sec_normalizada = "Inicio"
 
-    idx_seccion = opciones_navegacion.index(sec_normalizada) if sec_normalizada in opciones_navegacion else 0
+    if sec_normalizada not in opciones_navegacion:
+        sec_normalizada = "Inicio"
 
     # 1. Encabezado Superior: Logotipo Destacado y Menú de Cuenta
     with st.container():
@@ -142,7 +153,7 @@ def main() -> None:
 
         with col_logo:
             st.markdown(
-                f"<div style='cursor: pointer;' onclick='window.location.reload()'>{obtener_logo_svg(tema_actual, ancho=260, alto=54)}</div>",
+                f"<div>{obtener_logo_svg(tema_actual, ancho=260, alto=54)}</div>",
                 unsafe_allow_html=True,
             )
 
@@ -208,17 +219,16 @@ def main() -> None:
             """,
             unsafe_allow_html=True,
         )
-        val_radio = st.radio(
+        # La sección activa manda: el radio se alinea con ella antes de crearse,
+        # para que un valor anterior del widget no deshaga la navegación.
+        st.session_state.radio_nav_oculto = sec_normalizada
+        st.radio(
             "Navegación principal",
             opciones_navegacion,
-            index=idx_seccion,
             key="radio_nav_oculto",
             label_visibility="collapsed",
+            on_change=_sincronizar_desde_radio,
         )
-        # Sincronización si un test programático interactúa con el radio
-        if val_radio and val_radio != sec_normalizada and val_radio in opciones_navegacion:
-            sec_normalizada = val_radio
-            st.session_state.seccion_navegacion = val_radio
 
         # Fila completa dedicada a los botones de actividades
         nav_cols = st.columns(len(opciones_navegacion), gap="small")
@@ -235,15 +245,14 @@ def main() -> None:
                 tipo_btn = "primary" if es_activa else "secondary"
                 icono = iconos_nav.get(opt, "")
                 label_btn = f"{icono} {opt}".strip()
-                if st.button(
+                st.button(
                     label_btn,
                     key=f"btn_nav_item_{opt}",
                     type=tipo_btn,
                     use_container_width=True,
-                ):
-                    if st.session_state.get("seccion_navegacion") != opt:
-                        st.session_state.seccion_navegacion = opt
-                        st.rerun()
+                    on_click=_ir_a_seccion,
+                    args=(opt,),
+                )
 
     seccion = sec_normalizada
     st.markdown("<div style='height: 14px;'></div>", unsafe_allow_html=True)

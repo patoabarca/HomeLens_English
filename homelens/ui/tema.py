@@ -108,6 +108,44 @@ def inyectar_estilos(tema: str = "claro") -> None:
         blue_box_border = "#2563EB"
         blue_box_tag = "#1D4ED8"
 
+    # El tema base de Streamlit es claro: en modo oscuro hay que repintar sus widgets nativos
+    css_widgets_oscuros = ""
+    if es_oscuro:
+        css_widgets_oscuros = f"""
+    section[data-testid="stFileUploaderDropzone"],
+    div[data-testid="stSelectbox"] div[role="group"],
+    div[data-testid="stDateInput"] div[role="group"],
+    div[data-testid="stTextInputRootElement"],
+    div[data-testid="stTextInputRootElement"] input,
+    div:has(> div[data-testid="stSelectboxVirtualDropdown"]),
+    div[data-testid="stSelectboxVirtualDropdown"],
+    div[data-testid="stSelectboxVirtualDropdown"] div[role="listbox"] {{
+        background-color: {bg_card_sec} !important;
+        border-color: {border_subtle} !important;
+    }}
+    section[data-testid="stFileUploaderDropzone"] span,
+    div[data-testid="stSelectbox"] input,
+    div[data-testid="stSelectbox"] button,
+    div[data-testid="stDateInput"] div[role="group"] *,
+    div[data-testid="stTextInputRootElement"] input,
+    div[data-testid="stSelectboxVirtualDropdown"] [role="option"],
+    div[data-testid="stSelectboxVirtualDropdown"] [role="option"] * {{
+        color: {text_primary} !important;
+        -webkit-text-fill-color: {text_primary} !important;
+    }}
+    div[data-testid="stTextInputRootElement"] input::placeholder {{
+        color: {text_muted} !important;
+        -webkit-text-fill-color: {text_muted} !important;
+    }}
+    div[data-testid="stSelectboxVirtualDropdown"] [role="option"]:hover,
+    div[data-testid="stSelectboxVirtualDropdown"] [role="option"][data-focused="true"] {{
+        background-color: {violet_light} !important;
+    }}
+"""
+
+    # En oscuro el borde base casi no se distingue del fondo de la tarjeta
+    borde_tarjeta = "#4A4568" if es_oscuro else border_color
+
     css = f"""
     <style>
     /* =========================================================
@@ -119,14 +157,9 @@ def inyectar_estilos(tema: str = "claro") -> None:
         font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Inter', sans-serif !important;
     }}
 
-    /* Forzar texto con alto contraste en todo el árbol de Streamlit */
-    .stApp p,
-    .stApp span,
-    .stApp label,
-    .stApp li,
-    .stApp div[data-testid="stMarkdownContainer"] p,
-    .stApp div[data-testid="stMarkdownContainer"] span,
-    .stApp div[data-testid="stMarkdownContainer"] li {{
+    /* Texto base con alto contraste. :where() mantiene baja la prioridad para que
+       botones, etiquetas propias (hl-*) y colores en línea puedan imponerse. */
+    .stApp :where(p, label, li, span:not([class^="hl-"]):not([style*="color"])) {{
         color: {text_primary} !important;
     }}
 
@@ -154,6 +187,7 @@ def inyectar_estilos(tema: str = "claro") -> None:
         padding: 10px 16px !important;
         border-radius: 8px !important;
         margin: 8px 0 !important;
+        opacity: 1 !important;
     }}
     .stApp blockquote p,
     .stApp blockquote em,
@@ -183,12 +217,8 @@ def inyectar_estilos(tema: str = "claro") -> None:
     /* =========================================================
        2. Barra de Navegación Superior (Píldoras)
        ========================================================= */
-    div[data-testid="stRadio"]:has(input[value="Acceso / Ingreso"]) {{
-        position: absolute !important;
-        opacity: 0 !important;
-        pointer-events: none !important;
-        height: 0 !important;
-        overflow: hidden !important;
+    .st-key-radio_acceso {{
+        display: none !important;
     }}
 
     div[data-testid="stRadio"] > div[role="radiogroup"] {{
@@ -241,12 +271,15 @@ def inyectar_estilos(tema: str = "claro") -> None:
     }}
 
     /* Botones de navegación superior (una sola línea, estilo píldora uniforme) */
-    div[data-testid="stHorizontalBlock"]:has(button[key*="btn_nav_item_"]) {{
+    div[data-testid="stHorizontalBlock"]:has([class*="st-key-btn_nav_item_"]) {{
         flex-wrap: nowrap !important;
         gap: 6px !important;
         align-items: center !important;
     }}
-    button[key*="btn_nav_item_"] {{
+    div[data-testid="stHorizontalBlock"]:has([class*="st-key-btn_nav_item_"]) > div[data-testid="stColumn"] {{
+        min-width: 0 !important;
+    }}
+    .stApp [class*="st-key-btn_nav_item_"] button {{
         border-radius: 9999px !important;
         padding: 8px 12px !important;
         font-weight: 700 !important;
@@ -357,7 +390,7 @@ def inyectar_estilos(tema: str = "claro") -> None:
         color: #FFFFFF !important;
     }}
 
-    /* Toggles (Interruptores como Ampliar imagen) con texto completo y legible */
+    /* Toggles (interruptores) con texto completo y legible */
     div[data-testid="stToggle"] {{
         width: fit-content !important;
         max-width: 100% !important;
@@ -381,9 +414,9 @@ def inyectar_estilos(tema: str = "claro") -> None:
     /* =========================================================
        4. Tarjetas Educativas, Contenedores y Métricas
        ========================================================= */
-    div[data-testid="stVerticalBlock"] > div:has(> div[data-testid="stVerticalBlockBorderWrapper"]),
-    div[data-testid="stVerticalBlockBorderWrapper"] {{
-        border: 2px solid {border_color} !important;
+    /* Las tarjetas se identifican por su key (st.container(key="tarjeta_...")) */
+    div[class*="st-key-tarjeta_"] {{
+        border: 2px solid {borde_tarjeta} !important;
         border-radius: 18px !important;
         background-color: {bg_card} !important;
         box-shadow: {shadow_card} !important;
@@ -495,6 +528,29 @@ def inyectar_estilos(tema: str = "claro") -> None:
         color: {violet_primary} !important;
     }}
 
+    /* Botones primarios y enlaces primarios: texto blanco sobre violeta (WCAG AA) */
+    .stApp button[kind="primary"],
+    .stApp a[kind="primary"] {{
+        background-color: #7C3AED !important;
+        border-color: #7C3AED !important;
+    }}
+    .stApp button[kind="primary"]:hover,
+    .stApp a[kind="primary"]:hover {{
+        background-color: #6D28D9 !important;
+        border-color: #6D28D9 !important;
+    }}
+    .stApp a[kind="primary"],
+    .stApp a[kind="primary"] p,
+    .stApp a[kind="primary"] span {{
+        color: #FFFFFF !important;
+    }}
+    .stApp button:disabled {{
+        opacity: 0.45 !important;
+        cursor: not-allowed !important;
+        box-shadow: none !important;
+        transform: none !important;
+    }}
+{css_widgets_oscuros}
     /* =========================================================
        6. Componentes Custom: Tarjetas, Badges, Tutor y Progreso
        ========================================================= */
@@ -658,6 +714,20 @@ def inyectar_estilos(tema: str = "claro") -> None:
         padding: 1rem !important;
     }}
 
+    /* El menú emergente se dibuja fuera de .stApp: necesita su propio color de texto */
+    div[data-testid="stPopoverBody"] :where(p, span, strong, li, a) {{
+        color: {text_primary} !important;
+    }}
+
+    /* En dos columnas, ambas cabeceras miden lo mismo para alinear foto y tarjeta */
+    @media (min-width: 641px) {{
+        .st-key-cabecera_foto,
+        .st-key-cabecera_tarjetas {{
+            min-height: 128px !important;
+            justify-content: flex-end !important;
+        }}
+    }}
+
     /* =========================================================
        8. Adaptaciones para Dispositivos Móviles
        ========================================================= */
@@ -665,6 +735,21 @@ def inyectar_estilos(tema: str = "claro") -> None:
         .block-container {{
             padding-left: 0.75rem !important;
             padding-right: 0.75rem !important;
+        }}
+        .stApp [class*="st-key-btn_nav_item_"] button {{
+            padding: 6px 2px !important;
+            line-height: 1.2 !important;
+            min-height: 64px !important;
+            border-radius: 16px !important;
+        }}
+        .stApp [class*="st-key-btn_nav_item_"] button * {{
+            white-space: normal !important;
+            overflow: visible !important;
+            text-overflow: clip !important;
+            text-align: center !important;
+        }}
+        .stApp [class*="st-key-btn_nav_item_"] button p {{
+            font-size: 0.72rem !important;
         }}
         .homelens-topbar {{
             padding: 0.5rem 0.75rem !important;

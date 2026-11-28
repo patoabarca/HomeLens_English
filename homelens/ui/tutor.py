@@ -147,7 +147,7 @@ def renderizar_seccion_tutor_en_exploracion(
     pol = st.session_state.get("_tutor_policy_override") or cargar_politica_tutor()
     limites = pol.get("limits") or {}
 
-    with st.container(border=True):
+    with st.container(border=True, key="tarjeta_tutor"):
         col_cab, col_salir = st.columns([3, 1], vertical_alignment="center")
         with col_cab:
             st.markdown("### 🎓 Agente Tutor de Vocabulario")

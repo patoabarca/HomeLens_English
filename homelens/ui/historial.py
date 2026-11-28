@@ -80,7 +80,7 @@ def renderizar_pantalla_historial(config: Configuracion) -> None:
 
     # Estado vacío educativo y motivador
     if not exploraciones:
-        with st.container(border=True):
+        with st.container(border=True, key="tarjeta_historial_vacio"):
             st.markdown(
                 """
                 <div style="text-align: center; padding: 2rem 1rem;">
@@ -110,7 +110,7 @@ def renderizar_pantalla_historial(config: Configuracion) -> None:
         fecha_str = formatear_fecha_local(exp.creada_en)
         titulos = exp.titulos_objetos or []
 
-        with st.container(border=True):
+        with st.container(border=True, key=f"tarjeta_historial_{exp.exploracion_id}"):
             col_info, col_accion = st.columns([2.5, 1.2], vertical_alignment="center")
 
             with col_info:

@@ -29,8 +29,17 @@ def renderizar_pantalla_practicar(config: Configuracion) -> None:
         unsafe_allow_html=True,
     )
 
+    pestanas = ["📝 Cuestionarios", "🎯 Desafíos Find It", "📊 Mi Progreso"]
+
+    # Un botón pidió abrir Find It: seleccionar la pestaña antes de crearla
+    if st.session_state.get("seccion_navegacion") == "Desafíos Find It":
+        st.session_state.tabs_practicar = pestanas[1]
+        st.session_state.seccion_navegacion = "Practicar"
+
     tab_cuestionario, tab_find_it, tab_progreso = st.tabs(
-        ["📝 Cuestionarios", "🎯 Desafíos Find It", "📊 Mi Progreso"]
+        pestanas,
+        key="tabs_practicar",
+        on_change="rerun",
     )
 
     with tab_cuestionario:

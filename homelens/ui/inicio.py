@@ -32,7 +32,7 @@ def renderizar_pantalla_inicio(config: Configuracion) -> None:
     nombre_mostrar = usuario.nombre if usuario and usuario.nombre else "estudiante"
 
     # 1. Encabezado de Bienvenida y Hero Card
-    with st.container(border=True):
+    with st.container(border=True, key="tarjeta_bienvenida"):
         st.markdown(
             f"""
             <div style="padding: 0.5rem 0.25rem;">
@@ -70,7 +70,7 @@ def renderizar_pantalla_inicio(config: Configuracion) -> None:
             ultima_exp = res_listado.valor[0]
 
     if ultima_exp is not None:
-        with st.container(border=True):
+        with st.container(border=True, key="tarjeta_ultima_exploracion"):
             st.markdown("### 📌 Tu última exploración")
             col_info_exp, col_btn_abrir = st.columns([3, 1], vertical_alignment="center")
 
@@ -110,7 +110,7 @@ def renderizar_pantalla_inicio(config: Configuracion) -> None:
     col_prac, col_hist = st.columns(2)
 
     with col_prac:
-        with st.container(border=True):
+        with st.container(border=True, key="tarjeta_practicar"):
             st.markdown(
                 """
                 ### 📝 Practicar
@@ -122,7 +122,7 @@ def renderizar_pantalla_inicio(config: Configuracion) -> None:
                 st.rerun()
 
     with col_hist:
-        with st.container(border=True):
+        with st.container(border=True, key="tarjeta_historial_inicio"):
             st.markdown(
                 """
                 ### 📚 Historial

@@ -34,6 +34,16 @@ def _cb_enfocar_objeto_tarjeta(
     st.session_state.scroll_hacia_foto = True
 
 
+def _cb_mover_carrusel(
+    objeto_id: UUID,
+    opcion_widget: str,
+    key_widget: str,
+) -> None:
+    """Callback de Anterior/Siguiente: cambia de tarjeta sin desplazar la página."""
+    st.session_state.objeto_seleccionado_id = objeto_id
+    st.session_state[key_widget] = opcion_widget
+
+
 def _cb_cambio_selector_superior(
     key_widget: str,
     mapa_opcion_a_id: dict[str, Optional[UUID]],
@@ -55,7 +65,7 @@ def mostrar_exploracion(
 
     # 1. Estados no utilizables (mensajes exactos requeridos por las pruebas del dominio)
     if exploracion.estado == EstadoAnalisis.SIN_OBJETOS_CLAROS:
-        with st.container(border=True):
+        with st.container(border=True, key="tarjeta_sin_objetos"):
             st.warning("🔍 **Sin objetos cotidianos claros identificados**")
             st.write(
                 "No pudimos identificar con suficiente claridad objetos cotidianos en esta fotografía.\n\n"
@@ -87,53 +97,20 @@ def mostrar_exploracion(
         st.info("ℹ️ No hay objetos registrados para mostrar en esta exploración.")
         return
 
-    # 2. Barra de acciones rápidas superior: Guardar y Cambiar Foto
-    col_titulo_top, col_acciones_top = st.columns([2, 1.2], vertical_alignment="center")
-    with col_titulo_top:
-        st.markdown(
-            f"""
-            <div style="margin-bottom: 0.5rem;">
-                <h2 style="font-size: 1.5rem; font-weight: 800; margin: 0;">
-                    🔍 Exploración Visual
-                </h2>
-                <span style="font-size: 0.9rem; opacity: 0.85;">
-                    {len(exploracion.objetos)} objetos encontrados en tu foto
-                </span>
-            </div>
-            """,
-            unsafe_allow_html=True,
-        )
-
-    with col_acciones_top:
-        col_g, col_c = st.columns(2)
-        with col_g:
-            usuario_actual = st.session_state.get("usuario")
-            guardadas = st.session_state.get("exploraciones_guardadas_ids", set())
-            es_guardada = exploracion.exploracion_id in guardadas
-            if es_guardada:
-                st.button("✅ Guardada", disabled=True, use_container_width=True, key="btn_exp_guardada_ok")
-            else:
-                if st.button("💾 Guardar", key=f"btn_guardar_{exploracion.exploracion_id}", use_container_width=True, help="Guardá esta exploración en tu colección"):
-                    from homelens.datos.supabase import RepositorioSupabase
-                    from homelens.config import cargar_configuracion
-                    cfg = cargar_configuracion().valor
-                    repo = RepositorioSupabase(
-                        supabase_url=cfg.supabase_url if cfg else None,
-                        anon_key=cfg.supabase_anon_key if cfg else None,
-                        almacen_demo=st.session_state.get("_exploraciones_demo"),
-                    )
-                    res_g = repo.guardar_exploracion(usuario_actual, exploracion)
-                    if res_g.ok:
-                        guardadas.add(exploracion.exploracion_id)
-                        st.session_state.exploraciones_guardadas_ids = guardadas
-                        st.toast("✅ ¡Exploración guardada en tu historial!")
-                        st.rerun()
-                    else:
-                        st.error(res_g.error.mensaje_usuario if res_g.error else "Error al guardar.")
-        with col_c:
-            if st.button("📷 Cambiar foto", key="btn_cambiar_foto_top", use_container_width=True):
-                descartar_imagen_actual()
-                st.rerun()
+    # 2. Título de la exploración
+    st.markdown(
+        f"""
+        <div style="margin-bottom: 0.5rem;">
+            <h2 style="font-size: 1.5rem; font-weight: 800; margin: 0;">
+                🔍 Exploración Visual
+            </h2>
+            <span style="font-size: 0.9rem; opacity: 0.85;">
+                {len(exploracion.objetos)} objetos encontrados en tu foto
+            </span>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
 
     # 3. Determinación de objeto enfocado y selector accesible
     objeto_enfocado_id = st.session_state.get("objeto_seleccionado_id")
@@ -203,28 +180,28 @@ def mostrar_exploracion(
 
     # COLUMNA IZQUIERDA: FOTOGRAFÍA CON MARCADORES NORMALIZADOS + LISTA ACCESIBLE
     with col_foto:
-        st.markdown('<div id="visor-fotografia"></div>', unsafe_allow_html=True)
+        # Cabecera con la misma altura que la de las tarjetas: así la foto y la tarjeta quedan alineadas
+        with st.container(key="cabecera_foto"):
+            st.markdown('<div id="visor-fotografia"></div>', unsafe_allow_html=True)
 
-        if st.session_state.get("scroll_hacia_foto"):
-            st.session_state.scroll_hacia_foto = False
-            components.html(
-                """
-                <script>
-                    setTimeout(function() {
-                        const doc = window.parent.document;
-                        const target = doc.getElementById("visor-fotografia");
-                        if (target) {
-                            target.scrollIntoView({behavior: "smooth", block: "start"});
-                        }
-                    }, 100);
-                </script>
-                """,
-                height=0,
-                width=0,
-            )
+            if st.session_state.get("scroll_hacia_foto"):
+                st.session_state.scroll_hacia_foto = False
+                components.html(
+                    """
+                    <script>
+                        setTimeout(function() {
+                            const doc = window.parent.document;
+                            const target = doc.getElementById("visor-fotografia");
+                            if (target) {
+                                target.scrollIntoView({behavior: "smooth", block: "start"});
+                            }
+                        }, 100);
+                    </script>
+                    """,
+                    height=0,
+                    width=0,
+                )
 
-        col_estado_foto, col_ampliar_foto = st.columns([1.5, 1.2], vertical_alignment="center")
-        with col_estado_foto:
             if objeto_enfocado_id is not None:
                 info_enfocado = next(
                     ((i + 1, o) for i, o in enumerate(exploracion.objetos) if str(o.objeto_id) == str(objeto_enfocado_id)),
@@ -238,35 +215,9 @@ def mostrar_exploracion(
             else:
                 st.info("👁️ Mostrando todos los objetos.")
 
-        with col_ampliar_foto:
-            ampliar_imagen = st.toggle(
-                "🔍 Ampliar imagen",
-                value=False,
-                key=f"toggle_ampliar_foto_{exploracion.exploracion_id}",
-                help="Muestra la fotografía a ancho completo",
-            )
-
-        if imagen is not None and imagen.contenido:
-            bytes_anotados = dibujar_recuadros(
-                imagen=imagen,
-                objetos=exploracion.objetos,
-                objeto_seleccionado_id=objeto_enfocado_id,
-            )
-            subtitulo_foto = (
-                "Mostrando todos los objetos reconocidos"
-                if objeto_enfocado_id is None
-                else "Objeto seleccionado destacado con foco exclusivo"
-            )
-
-            if ampliar_imagen:
-                with st.container(key="visor_foto_exploracion_ampliada"):
-                    st.image(
-                        bytes_anotados,
-                        caption=f"Fotografía activa (vista ampliada) — {subtitulo_foto}",
-                        width="stretch",
-                    )
-            else:
-                # Reglas CSS exactas verificadas por test_visor_responsivo_orientaciones_y_ampliacion_opcional
+            # Va dentro de la cabecera para que no agregue espacio sobre la foto
+            if imagen is not None and imagen.contenido:
+                # Reglas CSS exactas verificadas por test_visor_responsivo_orientaciones
                 st.markdown(
                     """
                     <style>
@@ -322,20 +273,62 @@ def mostrar_exploracion(
                     """,
                     unsafe_allow_html=True,
                 )
-                with st.container(key="visor_foto_exploracion", horizontal_alignment="center"):
-                    st.image(
-                        bytes_anotados,
-                        caption=f"Fotografía activa — {subtitulo_foto}",
-                        width="content",
-                    )
+
+        if imagen is not None and imagen.contenido:
+            bytes_anotados = dibujar_recuadros(
+                imagen=imagen,
+                objetos=exploracion.objetos,
+                objeto_seleccionado_id=objeto_enfocado_id,
+            )
+            subtitulo_foto = (
+                "Mostrando todos los objetos reconocidos"
+                if objeto_enfocado_id is None
+                else "Objeto seleccionado destacado con foco exclusivo"
+            )
+
+            with st.container(key="visor_foto_exploracion", horizontal_alignment="center"):
+                st.image(
+                    bytes_anotados,
+                    caption=f"Fotografía activa — {subtitulo_foto}",
+                    width="content",
+                )
         else:
             st.info("ℹ️ **Foto no disponible en memoria:** Visualizando vocabulario de la exploración.")
+
+        # Acciones sobre la exploración, debajo de la foto
+        col_g, col_c = st.columns(2)
+        with col_g:
+            usuario_actual = st.session_state.get("usuario")
+            guardadas = st.session_state.get("exploraciones_guardadas_ids", set())
+            es_guardada = exploracion.exploracion_id in guardadas
+            if es_guardada:
+                st.button("✅ Guardada", disabled=True, use_container_width=True, key="btn_exp_guardada_ok")
+            else:
+                if st.button("💾 Guardar", key=f"btn_guardar_{exploracion.exploracion_id}", use_container_width=True, help="Guardá esta exploración en tu colección"):
+                    from homelens.datos.supabase import RepositorioSupabase
+                    from homelens.config import cargar_configuracion
+                    cfg = cargar_configuracion().valor
+                    repo = RepositorioSupabase(
+                        supabase_url=cfg.supabase_url if cfg else None,
+                        anon_key=cfg.supabase_anon_key if cfg else None,
+                        almacen_demo=st.session_state.get("_exploraciones_demo"),
+                    )
+                    res_g = repo.guardar_exploracion(usuario_actual, exploracion)
+                    if res_g.ok:
+                        guardadas.add(exploracion.exploracion_id)
+                        st.session_state.exploraciones_guardadas_ids = guardadas
+                        st.toast("✅ ¡Exploración guardada en tu historial!")
+                        st.rerun()
+                    else:
+                        st.error(res_g.error.mensaje_usuario if res_g.error else "Error al guardar.")
+        with col_c:
+            if st.button("📷 Cambiar foto", key="btn_cambiar_foto_top", use_container_width=True):
+                descartar_imagen_actual()
+                st.rerun()
 
     # COLUMNA DERECHA: TARJETA(S) EDUCATIVA(S) EN FORMATO CARRUSEL
     with col_tarjeta:
         total_objetos = len(exploracion.objetos)
-
-        st.markdown("### 📚 Tarjetas Educativas")
 
         # 1. Determinar el índice activo del carrusel (0 a total_objetos - 1)
         key_carrusel = f"carrusel_idx_{exploracion.exploracion_id}"
@@ -350,44 +343,49 @@ def mostrar_exploracion(
             if idx_actual >= total_objetos:
                 idx_actual = 0
 
-        # 2. Controles interactivos del Carrusel (navegación horizontal ◀ ▶)
-        if total_objetos > 1:
-            col_ant, col_indicador, col_sig = st.columns([1.2, 2.4, 1.2], vertical_alignment="center")
+        with st.container(key="cabecera_tarjetas"):
+            st.markdown("### 📚 Tarjetas Educativas")
 
-            with col_ant:
-                puede_ant = idx_actual > 0
-                if st.button("◀ Anterior", key=f"btn_carrusel_ant_{exploracion.exploracion_id}", disabled=not puede_ant, use_container_width=True):
-                    nuevo_idx = max(0, idx_actual - 1)
-                    st.session_state[key_carrusel] = nuevo_idx
-                    nuevo_obj = exploracion.objetos[nuevo_idx]
-                    st.session_state.objeto_seleccionado_id = nuevo_obj.objeto_id
-                    st.session_state[key_widget] = mapa_id_a_opcion.get(str(nuevo_obj.objeto_id), "👁️ Ver todos")
-                    st.rerun()
+            # 2. Controles interactivos del Carrusel (navegación horizontal ◀ ▶)
+            if total_objetos > 1:
+                col_ant, col_indicador, col_sig = st.columns([1.2, 2.4, 1.2], vertical_alignment="center")
 
-            with col_indicador:
-                puntos_html = " ".join(
-                    f"<span style='color: {'#7C3AED' if j == idx_actual else '#9CA3AF'}; font-size: 1.15rem; margin: 0 2px;'>●</span>"
-                    for j in range(total_objetos)
-                )
-                st.markdown(
-                    f"<div style='text-align: center; font-weight: 700; font-size: 0.92rem; line-height: 1.2;'>"
-                    f"Tarjeta {idx_actual + 1} de {total_objetos}<br>"
-                    f"<span style='letter-spacing: 2px;'>{puntos_html}</span>"
-                    f"</div>",
-                    unsafe_allow_html=True,
-                )
+                with col_ant:
+                    puede_ant = idx_actual > 0
+                    obj_ant = exploracion.objetos[max(0, idx_actual - 1)]
+                    st.button(
+                        "◀ Anterior",
+                        key=f"btn_carrusel_ant_{exploracion.exploracion_id}",
+                        disabled=not puede_ant,
+                        use_container_width=True,
+                        on_click=_cb_mover_carrusel,
+                        args=(obj_ant.objeto_id, mapa_id_a_opcion[str(obj_ant.objeto_id)], key_widget),
+                    )
 
-            with col_sig:
-                puede_sig = idx_actual < (total_objetos - 1)
-                if st.button("Siguiente ▶", key=f"btn_carrusel_sig_{exploracion.exploracion_id}", disabled=not puede_sig, use_container_width=True):
-                    nuevo_idx = min(total_objetos - 1, idx_actual + 1)
-                    st.session_state[key_carrusel] = nuevo_idx
-                    nuevo_obj = exploracion.objetos[nuevo_idx]
-                    st.session_state.objeto_seleccionado_id = nuevo_obj.objeto_id
-                    st.session_state[key_widget] = mapa_id_a_opcion.get(str(nuevo_obj.objeto_id), "👁️ Ver todos")
-                    st.rerun()
+                with col_indicador:
+                    puntos_html = " ".join(
+                        f"<span style='color: {'#7C3AED' if j == idx_actual else '#9CA3AF'}; font-size: 1.15rem; margin: 0 2px;'>●</span>"
+                        for j in range(total_objetos)
+                    )
+                    st.markdown(
+                        f"<div style='text-align: center; font-weight: 700; font-size: 0.92rem; line-height: 1.2;'>"
+                        f"Tarjeta {idx_actual + 1} de {total_objetos}<br>"
+                        f"<span style='letter-spacing: 2px;'>{puntos_html}</span>"
+                        f"</div>",
+                        unsafe_allow_html=True,
+                    )
 
-            st.markdown("<div style='height: 4px;'></div>", unsafe_allow_html=True)
+                with col_sig:
+                    puede_sig = idx_actual < (total_objetos - 1)
+                    obj_sig = exploracion.objetos[min(total_objetos - 1, idx_actual + 1)]
+                    st.button(
+                        "Siguiente ▶",
+                        key=f"btn_carrusel_sig_{exploracion.exploracion_id}",
+                        disabled=not puede_sig,
+                        use_container_width=True,
+                        on_click=_cb_mover_carrusel,
+                        args=(obj_sig.objeto_id, mapa_id_a_opcion[str(obj_sig.objeto_id)], key_widget),
+                    )
 
         # 3. Tarjeta Educativa del Objeto Actual con borde delimitado
         obj = exploracion.objetos[idx_actual]
@@ -401,7 +399,7 @@ def mostrar_exploracion(
         frase_en_esc = html.escape(obj.frase_en)
         frase_es_esc = html.escape(obj.frase_es)
 
-        with st.container(border=True):
+        with st.container(border=True, key=f"tarjeta_educativa_{obj.objeto_id}"):
             col_titulo, col_accion = st.columns([2.8, 1.2], vertical_alignment="center")
             with col_titulo:
                 badge_enfocado = (

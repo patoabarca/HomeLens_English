@@ -24,7 +24,7 @@ def renderizar_pantalla_acceso(config: Configuracion) -> None:
 
     # Manejo amigable de fallos de acceso con opción clara de reintento
     if st.session_state.get("error_auth"):
-        with st.container(border=True):
+        with st.container(border=True, key="tarjeta_error_acceso"):
             st.error("❌ **No pudimos iniciar sesión. Volvé a intentarlo.**")
             col_err_txt, col_err_btn = st.columns([3, 1])
             with col_err_txt:
@@ -41,7 +41,7 @@ def renderizar_pantalla_acceso(config: Configuracion) -> None:
     _, col_centro, _ = st.columns([1, 2, 1])
 
     with col_centro:
-        with st.container(border=True):
+        with st.container(border=True, key="tarjeta_ingreso"):
             # 1. Logotipo y Lema Principal
             st.markdown(
                 f"""

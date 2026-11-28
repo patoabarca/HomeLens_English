@@ -134,7 +134,7 @@ def renderizar_pantalla_captura(config: Configuracion) -> None:
 
         # Mostrar error de preparación si ocurrió (por ejemplo, límite de 10 MB superado)
         if st.session_state.get("error_preparacion"):
-            with st.container(border=True):
+            with st.container(border=True, key="tarjeta_error_preparacion"):
                 st.error(f"❌ {st.session_state.error_preparacion}")
                 if st.button("🔄 Probar con otra foto", key="btn_error_prep_otra"):
                     descartar_imagen_actual()
@@ -143,7 +143,7 @@ def renderizar_pantalla_captura(config: Configuracion) -> None:
 
         # Vista previa y acción de análisis
         if st.session_state.imagen_preparada is not None:
-            with st.container(border=True):
+            with st.container(border=True, key="tarjeta_vista_previa"):
                 col_prev_img, col_prev_accion = st.columns([1.2, 1], vertical_alignment="center")
 
                 with col_prev_img:
@@ -196,7 +196,7 @@ def renderizar_pantalla_captura(config: Configuracion) -> None:
 
         # Error en el análisis con recuperación pedagógica
         if st.session_state.get("error_analisis"):
-            with st.container(border=True):
+            with st.container(border=True, key="tarjeta_error_analisis"):
                 st.error("❌ **No pudimos analizar la foto.**")
                 st.write(
                     f"{st.session_state.error_analisis}\n\n"
