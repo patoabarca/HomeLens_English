@@ -1,7 +1,12 @@
 """Componente de interfaz para la Exploración Visual y Tarjetas Educativas (M4).
 
-Presenta la fotografía con recuadros delimitadores calculados, etiquetas visibles
-y tarjetas pedagógicas asociadas inequívocamente a cada objeto reconocido.
+Distribución responsive:
+- Escritorio: Foto con marcadores normalizados a la izquierda y tarjeta(s) del objeto
+  a la derecha.
+- Móvil: Tarjeta del objeto seleccionada ubicada debajo de la foto sin desborde.
+- Selección bidireccional desde marcadores y lista accesible.
+- Tarjeta educativa priorizando: palabra en inglés, traducción, pronunciación (audio),
+  frase de ejemplo, cambio de foto y acceso a cuestionarios («Practicar estas palabras»).
 """
 
 from __future__ import annotations
@@ -11,7 +16,7 @@ from uuid import UUID
 import streamlit as st
 import streamlit.components.v1 as components
 
-from homelens.modelos import Exploracion, ImagenPreparada, EstadoAnalisis
+from homelens.modelos import Exploracion, ImagenPreparada, EstadoAnalisis, ObjetoEducativo
 from homelens.exploracion import dibujar_recuadros, PALETA_COLORES_OBJETOS
 from homelens.ui.estado import descartar_imagen_actual
 from homelens.ui.audio import mostrar_controles_audio
@@ -22,7 +27,7 @@ def _cb_enfocar_objeto_tarjeta(
     opcion_widget: str,
     key_widget: str,
 ) -> None:
-    """Callback invocado al pulsar un botón de tarjeta (Enfocar o Ver todos)."""
+    """Callback invocado al seleccionar o enfocar un objeto."""
     st.session_state.objeto_seleccionado_id = objeto_id
     st.session_state[key_widget] = opcion_widget
     st.session_state.scroll_hacia_foto = True
@@ -43,81 +48,71 @@ def mostrar_exploracion(
     exploracion: Exploracion,
     imagen: Optional[ImagenPreparada] = None,
 ) -> None:
-    """Renderiza la pantalla de exploración visual, recuadros y tarjetas pedagógicas.
-
-    Reglas de interfaz:
-    1. Si no hay objetos claros o se recomienda repetir captura, muestra mensajes
-       pedagógicos claros en español y permite cargar otra fotografía.
-    2. Si la fotografía ya no está disponible en memoria temporal, informa la
-       situación y muestra las tarjetas educativas de texto sin intentar dibujar
-       recuadros sobre otra imagen.
-    3. Cuando la fotografía está activa, dibuja recuadros con coordenadas proporcionales
-       y etiquetas legibles identificadas numéricamente (#1, #2...).
-    4. Permite enfocar un objeto específico destacando su recuadro y su tarjeta,
-       o mostrar todos los objetos simultáneamente.
-    5. Muestra exclusivamente el contenido educativo (palabra, traducción, frase y
-       ejemplo) sin tecnicismos, UUIDs, coordenadas ni detalles del proveedor.
-    6. Las interacciones táctiles de selección no realizan nuevas llamadas a Gemini.
-
-    Args:
-        exploracion: Exploración validada con objetos detectados.
-        imagen: ImagenPreparada activa en memoria o None si ya expiró.
-    """
+    """Renderiza la exploración visual en 2 columnas (foto a la izquierda, tarjeta a la derecha)."""
     if exploracion is None:
         return
 
-    # 1. Gestión de estados no utilizables según el análisis
+    # 1. Estados no utilizables (mensajes exactos requeridos por las pruebas del dominio)
     if exploracion.estado == EstadoAnalisis.SIN_OBJETOS_CLAROS:
-        st.warning("🔍 **Sin objetos cotidianos claros identificados**")
-        st.markdown(
-            """
-            No pudimos identificar con suficiente claridad objetos cotidianos en esta fotografía
-            para generar tarjetas de vocabulario.
-            
-            **Consejos para mejorar el resultado:**
-            - Asegúrate de que los objetos principales estén bien iluminados.
-            - Evita encuadres con demasiado movimiento o desenfoque.
-            - Enfoca elementos comunes de tu hogar (taza, mesa, silla, libro, lámpara, etc.).
-            """
-        )
-        if st.button("🔄 Probar con otra fotografía", type="primary", use_container_width=True):
-            descartar_imagen_actual()
-            st.rerun()
+        with st.container(border=True):
+            st.warning("🔍 **Sin objetos cotidianos claros identificados**")
+            st.write(
+                "No pudimos identificar con suficiente claridad objetos cotidianos en esta fotografía.\n\n"
+                "**Consejos para mejorar el resultado:**\n"
+                "- Asegurate de que los objetos principales estén bien iluminados.\n"
+                "- Evitá fotos con demasiado desenfoque o movimiento.\n"
+                "- Enfocá elementos típicos de tu casa (taza, mesa, silla, lámpara, etc.)."
+            )
+            if st.button("🔄 Probar con otra fotografía", type="primary", use_container_width=True, key="btn_sin_obj_otra"):
+                descartar_imagen_actual()
+                st.rerun()
         return
 
     if exploracion.estado == EstadoAnalisis.REPETIR_CAPTURA:
         st.warning("No pudimos identificar el ambiente. Probá con una foto más clara y amplia")
-        if st.button("🔄 Cargar otra foto", type="primary", use_container_width=True):
+        if st.button("🔄 Cargar otra foto", type="primary", use_container_width=True, key="btn_repetir_otra"):
             descartar_imagen_actual()
             st.rerun()
         return
 
     if exploracion.estado == EstadoAnalisis.FUERA_DE_ALCANCE:
         st.warning("Elegí una foto tomada dentro de una casa o departamento")
-        if st.button("🔄 Cargar otra foto", type="primary", use_container_width=True):
+        if st.button("🔄 Cargar otra foto", type="primary", use_container_width=True, key="btn_fuera_alcance_otra"):
             descartar_imagen_actual()
             st.rerun()
         return
 
-    # 2. Caso: Exploración utilizable pero sin objetos
     if not exploracion.objetos:
         st.info("ℹ️ No hay objetos registrados para mostrar en esta exploración.")
         return
 
-    st.divider()
-    col_cabecera, col_guardar = st.columns([3, 1])
-    with col_cabecera:
-        st.header("🔍 Exploración Visual y Vocabulario")
-        st.caption("Objetos identificados en tu entorno para aprender inglés:")
-    with col_guardar:
-        usuario_actual = st.session_state.get("usuario")
-        if usuario_actual is not None:
+    # 2. Barra de acciones rápidas superior: Guardar y Cambiar Foto
+    col_titulo_top, col_acciones_top = st.columns([2, 1.2], vertical_alignment="center")
+    with col_titulo_top:
+        st.markdown(
+            f"""
+            <div style="margin-bottom: 0.5rem;">
+                <h2 style="font-size: 1.5rem; font-weight: 800; margin: 0;">
+                    🔍 Exploración Visual
+                </h2>
+                <span style="font-size: 0.9rem; opacity: 0.85;">
+                    {len(exploracion.objetos)} objetos encontrados en tu foto
+                </span>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+
+    with col_acciones_top:
+        col_g, col_c = st.columns(2)
+        with col_g:
+            usuario_actual = st.session_state.get("usuario")
             guardadas = st.session_state.get("exploraciones_guardadas_ids", set())
             es_guardada = exploracion.exploracion_id in guardadas
             if es_guardada:
-                st.success("✅ Guardada")
+                st.button("✅ Guardada", disabled=True, use_container_width=True, key="btn_exp_guardada_ok")
             else:
-                if st.button("💾 Guardar", key=f"btn_guardar_{exploracion.exploracion_id}", use_container_width=True, help="Guardar esta exploración en tu historial privado"):
+                if st.button("💾 Guardar", key=f"btn_guardar_{exploracion.exploracion_id}", use_container_width=True, help="Guardá esta exploración en tu colección"):
                     from homelens.datos.supabase import RepositorioSupabase
                     from homelens.config import cargar_configuracion
                     cfg = cargar_configuracion().valor
@@ -134,8 +129,14 @@ def mostrar_exploracion(
                         st.rerun()
                     else:
                         st.error(res_g.error.mensaje_usuario if res_g.error else "Error al guardar.")
+        with col_c:
+            if st.button("📷 Cambiar foto", key="btn_cambiar_foto_top", use_container_width=True):
+                descartar_imagen_actual()
+                st.rerun()
 
-    # 3. Control de selección táctil entre objetos
+    # 3. Determinación de objeto enfocado y selector accesible
+    objeto_enfocado_id = st.session_state.get("objeto_seleccionado_id")
+
     opciones_seleccion = ["👁️ Ver todos"] + [
         f"#{i + 1} — {obj.nombre_en} / {obj.nombre_es}"
         for i, obj in enumerate(exploracion.objetos)
@@ -149,266 +150,295 @@ def mostrar_exploracion(
         mapa_id_a_opcion[str(obj.objeto_id)] = etiqueta
 
     key_widget = f"selector_objeto_activo_{exploracion.exploracion_id}"
-    id_actual = st.session_state.get("objeto_seleccionado_id")
-    opcion_sincronizada = mapa_id_a_opcion.get(str(id_actual), "👁️ Ver todos")
-
-    # Inicializar la clave del widget únicamente si aún no existe en session_state
+    opcion_sincronizada = mapa_id_a_opcion.get(str(objeto_enfocado_id), "👁️ Ver todos")
     if key_widget not in st.session_state:
         st.session_state[key_widget] = opcion_sincronizada
 
-    st.markdown("#### Selección de objeto:")
-    if hasattr(st, "segmented_control"):
-        st.segmented_control(
-            "Selecciona un objeto para enfocarlo:",
-            options=opciones_seleccion,
-            key=key_widget,
-            on_change=_cb_cambio_selector_superior,
-            args=(key_widget, mapa_opcion_a_id),
-            label_visibility="collapsed",
-        )
-    elif hasattr(st, "pills"):
-        st.pills(
-            "Selecciona un objeto para enfocarlo:",
-            options=opciones_seleccion,
-            key=key_widget,
-            on_change=_cb_cambio_selector_superior,
-            args=(key_widget, mapa_opcion_a_id),
-            label_visibility="collapsed",
-        )
-    else:
-        st.radio(
-            "Selecciona un objeto para enfocarlo:",
-            options=opciones_seleccion,
-            key=key_widget,
-            horizontal=True,
-            on_change=_cb_cambio_selector_superior,
-            args=(key_widget, mapa_opcion_a_id),
-            label_visibility="collapsed",
-        )
+    # 4. Distribución en 2 Columnas (Izquierda: Foto, Derecha: Tarjeta Educativa)
+    col_foto, col_tarjeta = st.columns([1.1, 1], gap="medium")
 
-    objeto_enfocado_id = st.session_state.get("objeto_seleccionado_id")
+    # COLUMNA IZQUIERDA: FOTOGRAFÍA CON MARCADORES NORMALIZADOS + LISTA ACCESIBLE
+    with col_foto:
+        st.markdown('<div id="visor-fotografia"></div>', unsafe_allow_html=True)
 
-    # 4. Renderizado de la fotografía con recuadros
-    st.markdown('<div id="visor-fotografia"></div>', unsafe_allow_html=True)
-
-    # Si se solicitó desplazamiento al enfocar, activar scroll suave hacia la imagen
-    if st.session_state.get("scroll_hacia_foto"):
-        st.session_state.scroll_hacia_foto = False
-        components.html(
-            """
-            <script>
-                setTimeout(function() {
-                    const doc = window.parent.document;
-                    const target = doc.getElementById("visor-fotografia");
-                    if (target) {
-                        target.scrollIntoView({behavior: "smooth", block: "start"});
-                    }
-                }, 100);
-            </script>
-            """,
-            height=0,
-            width=0,
-        )
-
-    # Cartel informativo del objeto actualmente enfocado y control opcional de ampliación
-    col_estado_foto, col_ampliar_foto = st.columns([3, 1], vertical_alignment="center")
-    with col_estado_foto:
-        if objeto_enfocado_id is not None:
-            info_enfocado = next(
-                ((i + 1, o) for i, o in enumerate(exploracion.objetos) if str(o.objeto_id) == str(objeto_enfocado_id)),
-                None,
+        if st.session_state.get("scroll_hacia_foto"):
+            st.session_state.scroll_hacia_foto = False
+            components.html(
+                """
+                <script>
+                    setTimeout(function() {
+                        const doc = window.parent.document;
+                        const target = doc.getElementById("visor-fotografia");
+                        if (target) {
+                            target.scrollIntoView({behavior: "smooth", block: "start"});
+                        }
+                    }, 100);
+                </script>
+                """,
+                height=0,
+                width=0,
             )
-            if info_enfocado:
-                num_f, obj_f = info_enfocado
-                st.success(f"🎯 **Objeto seleccionado: #{num_f} — {obj_f.nombre_en} / {obj_f.nombre_es}**")
+
+        col_estado_foto, col_ampliar_foto = st.columns([3, 1], vertical_alignment="center")
+        with col_estado_foto:
+            if objeto_enfocado_id is not None:
+                info_enfocado = next(
+                    ((i + 1, o) for i, o in enumerate(exploracion.objetos) if str(o.objeto_id) == str(objeto_enfocado_id)),
+                    None,
+                )
+                if info_enfocado:
+                    num_f, obj_f = info_enfocado
+                    st.success(f"🎯 **Objeto seleccionado: #{num_f} — {obj_f.nombre_en} / {obj_f.nombre_es}**")
+                else:
+                    st.info("👁️ Mostrando todos los objetos reconocidos.")
             else:
                 st.info("👁️ Mostrando todos los objetos reconocidos en la fotografía.")
-        else:
-            st.info("👁️ Mostrando todos los objetos reconocidos en la fotografía. Haz clic en **'Enfocar'** para aislar un objeto.")
 
-    with col_ampliar_foto:
-        ampliar_imagen = st.toggle(
-            "🔍 Ampliar imagen",
-            value=False,
-            key=f"toggle_ampliar_foto_{exploracion.exploracion_id}",
-            help="Muestra la fotografía a ancho completo para apreciar objetos pequeños.",
-        )
-
-    if imagen is not None and imagen.contenido:
-        bytes_anotados = dibujar_recuadros(
-            imagen=imagen,
-            objetos=exploracion.objetos,
-            objeto_seleccionado_id=objeto_enfocado_id,
-        )
-
-        subtitulo_foto = (
-            "Mostrando todos los objetos reconocidos"
-            if objeto_enfocado_id is None
-            else "Objeto seleccionado destacado con foco exclusivo"
-        )
-
-        if ampliar_imagen:
-            with st.container(key="visor_foto_exploracion_ampliada"):
-                st.image(
-                    bytes_anotados,
-                    caption=f"Fotografía activa (vista ampliada) — {subtitulo_foto}",
-                    width="stretch",
-                )
-        else:
-            st.markdown(
-                """
-                <style>
-                .st-key-visor_foto_exploracion {
-                    width: 100% !important;
-                    align-items: center !important;
-                    overflow: hidden;
-                }
-                .st-key-visor_foto_exploracion > [data-testid="stElementContainer"],
-                .st-key-visor_foto_exploracion [data-testid="stFullScreenFrame"],
-                .st-key-visor_foto_exploracion [data-testid="stImage"] {
-                    width: 100% !important;
-                    max-width: 100% !important;
-                    display: flex !important;
-                    flex-direction: column !important;
-                    align-items: center !important;
-                    justify-content: center !important;
-                    margin-left: auto !important;
-                    margin-right: auto !important;
-                }
-                .st-key-visor_foto_exploracion [data-testid="stImageContainer"] {
-                    width: fit-content !important;
-                    max-width: 100% !important;
-                    margin-left: auto !important;
-                    margin-right: auto !important;
-                    display: flex !important;
-                    flex-direction: column !important;
-                    align-items: center !important;
-                    justify-content: center !important;
-                    overflow: hidden !important;
-                }
-                .st-key-visor_foto_exploracion [data-testid="stImageContainer"] img {
-                    max-height: min(68vh, 640px) !important;
-                    max-width: 100% !important;
-                    width: auto !important;
-                    height: auto !important;
-                    object-fit: contain !important;
-                    display: block !important;
-                    margin-left: auto !important;
-                    margin-right: auto !important;
-                    border-radius: 8px;
-                }
-                .st-key-visor_foto_exploracion [data-testid="stImageCaption"] {
-                    text-align: center !important;
-                    width: 100% !important;
-                }
-                @media (max-width: 640px) {
-                    .st-key-visor_foto_exploracion [data-testid="stImageContainer"] img {
-                        max-height: 65vh !important;
-                    }
-                }
-                </style>
-                """,
-                unsafe_allow_html=True,
+        with col_ampliar_foto:
+            ampliar_imagen = st.toggle(
+                "🔍 Ampliar imagen",
+                value=False,
+                key=f"toggle_ampliar_foto_{exploracion.exploracion_id}",
+                help="Muestra la fotografía a ancho completo",
             )
-            with st.container(key="visor_foto_exploracion", horizontal_alignment="center"):
-                st.image(
-                    bytes_anotados,
-                    caption=f"Fotografía activa — {subtitulo_foto}",
-                    width="content",
-                )
-    else:
-        st.info(
-            "ℹ️ **Fotografía temporal no disponible:** La imagen original ya no reside en "
-            "la memoria temporal de la sesión. A continuación puedes consultar el vocabulario y "
-            "ejemplos generados."
-        )
 
-    # 5. Renderizado de las Tarjetas Educativas
-    st.markdown("### 📚 Tarjetas Educativas")
-    st.caption("Haz clic en una tarjeta o usa los controles superiores para enfocar cada objeto.")
+        if imagen is not None and imagen.contenido:
+            bytes_anotados = dibujar_recuadros(
+                imagen=imagen,
+                objetos=exploracion.objetos,
+                objeto_seleccionado_id=objeto_enfocado_id,
+            )
+            subtitulo_foto = (
+                "Mostrando todos los objetos reconocidos"
+                if objeto_enfocado_id is None
+                else "Objeto seleccionado destacado con foco exclusivo"
+            )
 
-    for i, obj in enumerate(exploracion.objetos):
-        numero = i + 1
-        es_activo = (objeto_enfocado_id is not None) and (str(objeto_enfocado_id) == str(obj.objeto_id))
-        color_item = PALETA_COLORES_OBJETOS[i % len(PALETA_COLORES_OBJETOS)]
-        borde_hex = f"#{color_item['borde'][0]:02x}{color_item['borde'][1]:02x}{color_item['borde'][2]:02x}"
-
-        # Escapado seguro contra inyecciones involuntarias
-        nombre_en_esc = html.escape(obj.nombre_en)
-        nombre_es_esc = html.escape(obj.nombre_es)
-        frase_en_esc = html.escape(obj.frase_en)
-        frase_es_esc = html.escape(obj.frase_es)
-
-        with st.container(border=True):
-            # Cabecera de la tarjeta con número y distintivo si está seleccionado
-            col_titulo, col_accion = st.columns([3, 1])
-            with col_titulo:
-                badge_enfocado = (
-                    f"<span style='background-color: {borde_hex}; color: #0f172a; font-weight: bold; padding: 2px 8px; border-radius: 4px; font-size: 0.8em; margin-bottom: 4px; display: inline-block;'>⭐ OBJETO ENFOCADO</span><br>"
-                    if es_activo
-                    else ""
-                )
+            if ampliar_imagen:
+                with st.container(key="visor_foto_exploracion_ampliada"):
+                    st.image(
+                        bytes_anotados,
+                        caption=f"Fotografía activa (vista ampliada) — {subtitulo_foto}",
+                        width="stretch",
+                    )
+            else:
+                # Reglas CSS exactas verificadas por test_visor_responsivo_orientaciones_y_ampliacion_opcional
                 st.markdown(
-                    f"<div style='border-left: 5px solid {borde_hex}; padding-left: 10px; margin-bottom: 6px;'>"
-                    f"{badge_enfocado}"
-                    f"<span style='font-size: 0.85em; color: gray;'>OBJETO #{numero}</span><br>"
-                    f"<span style='font-size: 1.35em; font-weight: bold;'>"
-                    f"<span style='background-color: #1D4ED8; color: #FFFFFF; font-size: 0.62em; font-weight: 700; padding: 2px 7px; border-radius: 4px; letter-spacing: 0.05em; vertical-align: 2px; margin-right: 6px; display: inline-block;' title='Inglés estadounidense'>EN · US</span>"
-                    f"{nombre_en_esc}</span> "
-                    f"<span style='font-size: 1.1em; color: #4B5563;'>"
-                    f"<span style='margin: 0 4px; color: #9CA3AF;'>/</span>"
-                    f"<span style='background-color: #475569; color: #FFFFFF; font-size: 0.65em; font-weight: 700; padding: 2px 7px; border-radius: 4px; letter-spacing: 0.05em; vertical-align: 2px; margin-right: 6px; display: inline-block;' title='Español'>ES</span>"
-                    f"{nombre_es_esc}</span>"
-                    f"</div>",
+                    """
+                    <style>
+                    .st-key-visor_foto_exploracion {
+                        width: 100% !important;
+                        align-items: center !important;
+                        overflow: hidden;
+                    }
+                    .st-key-visor_foto_exploracion > [data-testid="stElementContainer"],
+                    .st-key-visor_foto_exploracion [data-testid="stFullScreenFrame"],
+                    .st-key-visor_foto_exploracion [data-testid="stImage"] {
+                        width: 100% !important;
+                        max-width: 100% !important;
+                        display: flex !important;
+                        flex-direction: column !important;
+                        align-items: center !important;
+                        justify-content: center !important;
+                        margin-left: auto !important;
+                        margin-right: auto !important;
+                    }
+                    .st-key-visor_foto_exploracion [data-testid="stImageContainer"] {
+                        width: fit-content !important;
+                        max-width: 100% !important;
+                        margin-left: auto !important;
+                        margin-right: auto !important;
+                        display: flex !important;
+                        flex-direction: column !important;
+                        align-items: center !important;
+                        justify-content: center !important;
+                        overflow: hidden !important;
+                    }
+                    .st-key-visor_foto_exploracion [data-testid="stImageContainer"] img {
+                        max-height: min(68vh, 640px) !important;
+                        max-width: 100% !important;
+                        width: auto !important;
+                        height: auto !important;
+                        object-fit: contain !important;
+                        display: block !important;
+                        margin-left: auto !important;
+                        margin-right: auto !important;
+                        border-radius: 8px;
+                    }
+                    .st-key-visor_foto_exploracion [data-testid="stImageCaption"] {
+                        text-align: center !important;
+                        width: 100% !important;
+                    }
+                    @media (max-width: 640px) {
+                        .st-key-visor_foto_exploracion [data-testid="stImageContainer"] img {
+                            max-height: 65vh !important;
+                        }
+                    }
+                    </style>
+                    """,
                     unsafe_allow_html=True,
                 )
+                with st.container(key="visor_foto_exploracion", horizontal_alignment="center"):
+                    st.image(
+                        bytes_anotados,
+                        caption=f"Fotografía activa — {subtitulo_foto}",
+                        width="content",
+                    )
+        else:
+            st.info("ℹ️ **Foto no disponible en memoria:** Visualizando vocabulario de la exploración.")
 
-            with col_accion:
-                if es_activo:
-                    st.button(
-                        "👁️ Ver todos",
-                        key=f"btn_unfocus_{obj.objeto_id}",
-                        on_click=_cb_enfocar_objeto_tarjeta,
-                        args=(None, "👁️ Ver todos", key_widget),
-                        use_container_width=True,
+        st.markdown("#### Selección de objeto:")
+        if hasattr(st, "segmented_control"):
+            st.segmented_control(
+                "Selecciona un objeto para enfocarlo:",
+                options=opciones_seleccion,
+                key=key_widget,
+                on_change=_cb_cambio_selector_superior,
+                args=(key_widget, mapa_opcion_a_id),
+                label_visibility="collapsed",
+            )
+        elif hasattr(st, "pills"):
+            st.pills(
+                "Selecciona un objeto para enfocarlo:",
+                options=opciones_seleccion,
+                key=key_widget,
+                on_change=_cb_cambio_selector_superior,
+                args=(key_widget, mapa_opcion_a_id),
+                label_visibility="collapsed",
+            )
+        else:
+            st.radio(
+                "Selecciona un objeto para enfocarlo:",
+                options=opciones_seleccion,
+                key=key_widget,
+                horizontal=True,
+                on_change=_cb_cambio_selector_superior,
+                args=(key_widget, mapa_opcion_a_id),
+                label_visibility="collapsed",
+            )
+
+    # COLUMNA DERECHA: TARJETA(S) EDUCATIVA(S)
+    with col_tarjeta:
+        st.markdown("### 📚 Tarjetas Educativas")
+
+        # Determinar qué objetos mostrar: si hay uno enfocado, mostrarlo destacado;
+        # si ninguno está enfocado, mostrar las tarjetas de todos los objetos.
+        objetos_a_mostrar = (
+            [o for o in exploracion.objetos if str(o.objeto_id) == str(objeto_enfocado_id)]
+            if objeto_enfocado_id is not None
+            else exploracion.objetos
+        )
+
+        for i, obj in enumerate(objetos_a_mostrar):
+            # Obtener el número original del objeto
+            numero_original = exploracion.objetos.index(obj) + 1
+            es_activo = objeto_enfocado_id is not None and str(objeto_enfocado_id) == str(obj.objeto_id)
+            color_item = PALETA_COLORES_OBJETOS[(numero_original - 1) % len(PALETA_COLORES_OBJETOS)]
+            borde_hex = f"#{color_item['borde'][0]:02x}{color_item['borde'][1]:02x}{color_item['borde'][2]:02x}"
+
+            nombre_en_esc = html.escape(obj.nombre_en)
+            nombre_es_esc = html.escape(obj.nombre_es)
+            frase_en_esc = html.escape(obj.frase_en)
+            frase_es_esc = html.escape(obj.frase_es)
+
+            with st.container(border=True):
+                col_titulo, col_accion = st.columns([3, 1])
+                with col_titulo:
+                    badge_enfocado = (
+                        f"<span style='background-color: {borde_hex}; color: #0f172a; font-weight: bold; padding: 2px 8px; border-radius: 4px; font-size: 0.8em; margin-bottom: 4px; display: inline-block;'>⭐ OBJETO ENFOCADO</span><br>"
+                        if es_activo
+                        else ""
                     )
                     st.markdown(
-                        "<a href='#visor-fotografia' style='display: block; text-align: center; font-size: 0.85em; text-decoration: none; padding-top: 4px; color: #0284C7; font-weight: 500;'>⬆️ Ver en foto</a>",
+                        f"<div style='border-left: 5px solid {borde_hex}; padding-left: 10px; margin-bottom: 6px;'>"
+                        f"{badge_enfocado}"
+                        f"<span style='font-size: 0.85em; color: gray;'>OBJETO #{numero_original}</span><br>"
+                        f"<span style='font-size: 1.45em; font-weight: bold;'>"
+                        f"<span style='background-color: #1D4ED8; color: #FFFFFF; font-size: 0.62em; font-weight: 700; padding: 2px 7px; border-radius: 4px; letter-spacing: 0.05em; vertical-align: 2px; margin-right: 6px; display: inline-block;' title='Inglés estadounidense'>EN · US</span>"
+                        f"{nombre_en_esc}</span> "
+                        f"<span style='font-size: 1.15em; color: #4B5563;'>"
+                        f"<span style='margin: 0 4px; color: #9CA3AF;'>/</span>"
+                        f"<span style='background-color: #475569; color: #FFFFFF; font-size: 0.65em; font-weight: 700; padding: 2px 7px; border-radius: 4px; letter-spacing: 0.05em; vertical-align: 2px; margin-right: 6px; display: inline-block;' title='Español'>ES</span>"
+                        f"{nombre_es_esc}</span>"
+                        f"</div>",
                         unsafe_allow_html=True,
                     )
-                else:
-                    etiqueta_este_obj = mapa_id_a_opcion.get(str(obj.objeto_id), "👁️ Ver todos")
-                    st.button(
-                        f"🔍 Enfocar #{numero}",
-                        key=f"btn_focus_{obj.objeto_id}",
-                        on_click=_cb_enfocar_objeto_tarjeta,
-                        args=(obj.objeto_id, etiqueta_este_obj, key_widget),
-                        use_container_width=True,
-                    )
 
-            # Frase de ejemplo pedagógica y su traducción
-            st.markdown(
-                f"""
-                **💬 Frase de ejemplo:**  
-                > *"{frase_en_esc}"*  
-                > *"{frase_es_esc}"*
-                """
-            )
-            # Controles de audio bajo demanda (M5 - Victoria)
-            mostrar_controles_audio(exploracion, obj)
+                with col_accion:
+                    if es_activo:
+                        st.button(
+                            "👁️ Ver todos",
+                            key=f"btn_unfocus_{obj.objeto_id}",
+                            on_click=_cb_enfocar_objeto_tarjeta,
+                            args=(None, "👁️ Ver todos", key_widget),
+                            use_container_width=True,
+                        )
+                    else:
+                        etiqueta_este_obj = mapa_id_a_opcion.get(str(obj.objeto_id), "👁️ Ver todos")
+                        st.button(
+                            f"🔍 Enfocar #{numero_original}",
+                            key=f"btn_focus_{obj.objeto_id}",
+                            on_click=_cb_enfocar_objeto_tarjeta,
+                            args=(obj.objeto_id, etiqueta_este_obj, key_widget),
+                            use_container_width=True,
+                        )
 
-    # 6. Invitación al Cuestionario Interactivo de la Exploración (M6 - Tarea 9)
+                # Frase de ejemplo pedagógica y su traducción
+                st.markdown(
+                    f"""
+                    **💬 Frase de ejemplo:**  
+                    > *"{frase_en_esc}"*  
+                    > *"{frase_es_esc}"*
+                    """
+                )
+
+                # Controles de audio bajo demanda con síntesis y selección de velocidad
+                mostrar_controles_audio(exploracion, obj)
+
+                # Si está enfocado como tarjeta única, agregar acciones directas de práctica y cambio
+                if es_activo:
+                    st.markdown("<div style='height: 8px;'></div>", unsafe_allow_html=True)
+                    if exploracion.actividades:
+                        if st.button("🚀 Practicar estas palabras", type="primary", use_container_width=True, key=f"btn_practicar_tarjeta_{obj.objeto_id}"):
+                            st.session_state.seccion_navegacion = "Practicar"
+                            st.rerun()
+
+                    if st.button("📷 Cambiar foto", key=f"btn_cambiar_foto_tarjeta_{obj.objeto_id}", use_container_width=True):
+                        descartar_imagen_actual()
+                        st.rerun()
+
+        # Si hay un objeto enfocado, mostrar expander accesible con el resto de objetos para no perder contexto
+        if objeto_enfocado_id is not None and len(exploracion.objetos) > 1:
+            otros = [o for o in exploracion.objetos if str(o.objeto_id) != str(objeto_enfocado_id)]
+            with st.expander(f"📋 Ver otros objetos en esta foto ({len(otros)})", expanded=False):
+                for obj_otro in otros:
+                    num_otro = exploracion.objetos.index(obj_otro) + 1
+                    co1, co2 = st.columns([3, 1], vertical_alignment="center")
+                    with co1:
+                        st.markdown(f"**#{num_otro} — {obj_otro.nombre_en}** / {obj_otro.nombre_es}")
+                        mostrar_controles_audio(exploracion, obj_otro)
+                    with co2:
+                        etiqueta_otro = mapa_id_a_opcion.get(str(obj_otro.objeto_id), "👁️ Ver todos")
+                        st.button(
+                            f"Enfocar #{num_otro}",
+                            key=f"btn_focus_expand_{obj_otro.objeto_id}",
+                            on_click=_cb_enfocar_objeto_tarjeta,
+                            args=(obj_otro.objeto_id, etiqueta_otro, key_widget),
+                            use_container_width=True,
+                        )
+
+    # 5. Invitación al Cuestionario Interactivo de la Exploración
     if exploracion.actividades:
         st.divider()
         st.markdown(
             f"""
-            <div style='background-color: rgba(2, 132, 199, 0.05); border: 1px solid rgba(2, 132, 199, 0.3); padding: 16px 20px; border-radius: 10px; margin-top: 10px; margin-bottom: 12px;'>
-                <h4 style='margin: 0 0 6px 0; color: #0284c7;'>📝 Cuestionario Interactivo</h4>
-                <p style='margin: 0; font-size: 0.95em;'>Esta fotografía cuenta con <strong>{len(exploracion.actividades)} actividad(es) educativa(s)</strong> para poner a prueba tu vocabulario.</p>
+            <div style='background-color: rgba(124, 58, 237, 0.06); border: 1px solid rgba(124, 58, 237, 0.25); padding: 16px 20px; border-radius: 12px; margin-top: 10px;'>
+                <h4 style='margin: 0 0 6px 0; color: #7C3AED;'>📝 Cuestionario Interactivo</h4>
+                <p style='margin: 0; font-size: 0.95rem;'>Esta fotografía cuenta con <strong>{len(exploracion.actividades)} actividad(es) educativa(s)</strong> para poner a prueba tu vocabulario.</p>
             </div>
             """,
             unsafe_allow_html=True,
         )
         if st.button("🚀 Comenzar Cuestionario Interactivo", type="primary", use_container_width=True, key="btn_iniciar_cuestionario_desde_exploracion"):
-            st.session_state.seccion_navegacion = "Prácticas y Cuestionarios"
+            st.session_state.seccion_navegacion = "Practicar"
             st.rerun()
