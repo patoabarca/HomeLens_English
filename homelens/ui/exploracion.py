@@ -20,6 +20,7 @@ from homelens.modelos import Exploracion, ImagenPreparada, EstadoAnalisis, Objet
 from homelens.exploracion import dibujar_recuadros, PALETA_COLORES_OBJETOS
 from homelens.ui.estado import descartar_imagen_actual
 from homelens.ui.audio import mostrar_controles_audio
+from homelens.ui.tutor import renderizar_seccion_tutor_en_exploracion
 
 
 def _cb_enfocar_objeto_tarjeta(
@@ -150,8 +151,18 @@ def mostrar_exploracion(
         mapa_id_a_opcion[str(obj.objeto_id)] = etiqueta
 
     key_widget = f"selector_objeto_activo_{exploracion.exploracion_id}"
-    opcion_sincronizada = mapa_id_a_opcion.get(str(objeto_enfocado_id), "👁️ Ver todos")
-    if key_widget not in st.session_state:
+    key_pendiente = f"_pendiente_selector_objeto_activo_{exploracion.exploracion_id}"
+    id_actual = st.session_state.get("objeto_seleccionado_id")
+    opcion_sincronizada = mapa_id_a_opcion.get(str(id_actual), "👁️ Ver todos")
+
+    # Si el tutor dejó una selección pendiente tras el renderizado previo, aplicarla una sola vez antes de crear el widget
+    if key_pendiente in st.session_state:
+        opcion_pendiente = st.session_state.pop(key_pendiente)
+        st.session_state[key_widget] = (
+            opcion_pendiente if opcion_pendiente in opciones_seleccion else opcion_sincronizada
+        )
+    # Inicializar la clave del widget únicamente si aún no existe en session_state
+    elif key_widget not in st.session_state:
         st.session_state[key_widget] = opcion_sincronizada
 
     # 4. Distribución en 2 Columnas (Izquierda: Foto, Derecha: Tarjeta Educativa)
@@ -421,13 +432,16 @@ def mostrar_exploracion(
                         etiqueta_otro = mapa_id_a_opcion.get(str(obj_otro.objeto_id), "👁️ Ver todos")
                         st.button(
                             f"Enfocar #{num_otro}",
-                            key=f"btn_focus_expand_{obj_otro.objeto_id}",
+                            key=f"btn_focus_{obj_otro.objeto_id}",
                             on_click=_cb_enfocar_objeto_tarjeta,
                             args=(obj_otro.objeto_id, etiqueta_otro, key_widget),
                             use_container_width=True,
                         )
 
-    # 5. Invitación al Cuestionario Interactivo de la Exploración
+    # 5. Práctica opcional de vocabulario con el Agente Tutor
+    renderizar_seccion_tutor_en_exploracion(exploracion)
+
+    # 6. Invitación al Cuestionario Interactivo de la Exploración (M6 - Tarea 9)
     if exploracion.actividades:
         st.divider()
         st.markdown(
