@@ -319,6 +319,27 @@ def inyectar_estilos(tema: str = "claro") -> None:
         color: #FFFFFF !important;
     }}
 
+    /* Toggles (Interruptores como Ampliar imagen) con texto completo y legible */
+    div[data-testid="stToggle"] {{
+        width: fit-content !important;
+        max-width: 100% !important;
+        overflow: visible !important;
+    }}
+    div[data-testid="stToggle"] label {{
+        display: flex !important;
+        align-items: center !important;
+        overflow: visible !important;
+        max-width: 100% !important;
+    }}
+    div[data-testid="stToggle"] label p,
+    div[data-testid="stToggle"] label span {{
+        white-space: nowrap !important;
+        overflow: visible !important;
+        text-overflow: clip !important;
+        font-weight: 600 !important;
+        color: {text_primary} !important;
+    }}
+
     /* =========================================================
        4. Tarjetas Educativas, Contenedores y Métricas
        ========================================================= */

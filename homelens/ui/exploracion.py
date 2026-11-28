@@ -223,7 +223,7 @@ def mostrar_exploracion(
                 width=0,
             )
 
-        col_estado_foto, col_ampliar_foto = st.columns([3, 1], vertical_alignment="center")
+        col_estado_foto, col_ampliar_foto = st.columns([1.5, 1.2], vertical_alignment="center")
         with col_estado_foto:
             if objeto_enfocado_id is not None:
                 info_enfocado = next(
@@ -232,11 +232,11 @@ def mostrar_exploracion(
                 )
                 if info_enfocado:
                     num_f, obj_f = info_enfocado
-                    st.success(f"🎯 **Objeto seleccionado: #{num_f} — {obj_f.nombre_en} / {obj_f.nombre_es}**")
+                    st.success(f"🎯 **#{num_f} — {obj_f.nombre_en}** / {obj_f.nombre_es}")
                 else:
-                    st.info("👁️ Mostrando todos los objetos reconocidos.")
+                    st.info("👁️ Mostrando todos los objetos.")
             else:
-                st.info("👁️ Mostrando todos los objetos reconocidos en la fotografía.")
+                st.info("👁️ Mostrando todos los objetos.")
 
         with col_ampliar_foto:
             ampliar_imagen = st.toggle(
