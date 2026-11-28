@@ -240,6 +240,21 @@ def inyectar_estilos(tema: str = "claro") -> None:
         background-color: {violet_light} !important;
     }}
 
+    /* Botones de navegación superior (una sola línea, estilo píldora uniforme) */
+    div[data-testid="stHorizontalBlock"]:has(button[key*="btn_nav_item_"]) {{
+        flex-wrap: nowrap !important;
+        gap: 6px !important;
+        align-items: center !important;
+    }}
+    button[key*="btn_nav_item_"] {{
+        border-radius: 9999px !important;
+        padding: 8px 12px !important;
+        font-weight: 700 !important;
+        font-size: 0.92rem !important;
+        white-space: nowrap !important;
+        transition: all 0.2s ease !important;
+    }}
+
     /* =========================================================
        3. Selector de Objetos y Controles Segmentados (NO se cortan)
        ========================================================= */

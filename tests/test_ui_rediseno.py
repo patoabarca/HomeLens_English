@@ -73,6 +73,12 @@ class TestUIRediseno(unittest.TestCase):
             btn_cerrar = next((b for b in at.button if "Cerrar sesión" in b.label), None)
             self.assertIsNotNone(btn_cerrar, "Debe existir la opción Cerrar sesión en el menú de cuenta")
 
+            # Comprobar que los botones de navegación funcionan en un solo clic
+            btn_nav_explorar = next((b for b in at.button if b.key == "btn_nav_item_Explorar"), None)
+            self.assertIsNotNone(btn_nav_explorar)
+            btn_nav_explorar.click().run()
+            self.assertEqual(at.session_state.seccion_navegacion, "Explorar")
+
     def test_03_alternancia_de_tema_claro_oscuro(self) -> None:
         """El selector de tema conmuta limpiamente entre 'claro' y 'oscuro' en el estado."""
         with patch("homelens.acceso.obtener_usuario_actual", return_value=Resultado.exito(self.usuario_valido)):
