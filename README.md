@@ -40,6 +40,8 @@ Las fotos JPEG o PNG, subidas o tomadas con cámara tanto en Exploración como e
 
 El guardado es una acción del usuario. Recuperar una exploración no vuelve a analizarla con Gemini. La fotografía original no se recupera porque no se guarda en el historial.
 
+Si la foto queda fuera del alcance del hogar, la pantalla pide elegir otra y no ofrece guardarla. La migración versionada de Supabase tampoco admite `FUERA_DE_ALCANCE`; el repositorio demo en memoria no aplica esa restricción. Guardar estos resultados requeriría una decisión de producto y alinear ambos repositorios y el esquema.
+
 ## Tecnologías y organización
 
 Python contiene la lógica y Streamlit construye la interfaz. Pillow prepara imágenes; Gemini analiza la escena; Pydantic valida los datos recibidos; Supabase aporta autenticación y persistencia sobre PostgreSQL; Google Cloud Text-to-Speech (TTS) genera la voz. Docker permite ejecutar la aplicación en un contenedor.
@@ -92,7 +94,6 @@ GEMINI_MODEL=gemini-3.6-flash
 SUPABASE_URL=https://tu-proyecto.supabase.co
 SUPABASE_ANON_KEY=tu_clave_anon
 AUTH_REDIRECT_URL=http://localhost:8501
-AUTH_REQUIRED=true
 ALLOW_DEMO_LOGIN=false
 ```
 
@@ -107,11 +108,13 @@ Para configurar el acceso y el historial:
 4. Si el consentimiento de Google está en modo de prueba, incluir las cuentas que utilizarán la aplicación entre los usuarios de prueba.
 5. Para habilitar el historial en un proyecto nuevo, revisar y aplicar [la migración SQL](sql/migracion_tarea_7_historial.sql) desde el administrador de Supabase. Crea la tabla y sus políticas de acceso.
 
-Para persistir intentos y habilitar el panel de consumo, un administrador debe revisar y aplicar, según las funciones necesarias, [intentos de práctica](sql/migracion_tarea_10_intentos_practica.sql), [consumo de Gemini](sql/migracion_tarea_consumo_ia.sql) y luego [consumo de TTS](sql/migracion_consumo_tts.sql). La migración de Gemini crea la tabla de creadores requerida por TTS. Para el panel, configurar los UUID mediante `CREADOR_ID_PATRICIA`, `CREADOR_ID_LUCAS` y `CREADOR_ID_VICTORIA`, y registrar las cuentas autorizadas en Supabase siguiendo el [procedimiento de creadores](sql/procedimiento_registro_creadores.sql). Se requieren ambas autorizaciones: configuración de la aplicación y políticas de base de datos. El modo demo no accede al panel real.
+Para persistir intentos y habilitar el panel de consumo, un administrador debe revisar y aplicar, según las funciones necesarias, [intentos de práctica](sql/migracion_tarea_10_intentos_practica.sql), [consumo de Gemini](sql/migracion_tarea_consumo_ia.sql) y luego [consumo de TTS](sql/migracion_consumo_tts.sql). La migración de Gemini crea la tabla de creadores requerida por TTS. Para el panel, configurar los UUID mediante `CREADOR_ID_PATRICIA`, `CREADOR_ID_LUCAS` y `CREADOR_ID_VICTORIA`, y registrar las cuentas autorizadas en Supabase siguiendo el [procedimiento de creadores](sql/procedimiento_registro_creadores.sql). Estas variables son opcionales para el resto de la aplicación: un UUID ausente o inválido deja a esa cuenta fuera del panel. Se requieren ambas autorizaciones: configuración de la aplicación y políticas de base de datos. El modo demo no accede al panel real.
 
 La variable que lee la aplicación es **`SUPABASE_ANON_KEY`**, no `SUPABASE_KEY`. No utilizar una clave `service_role` para reemplazar la sesión del usuario.
 
-Para la voz, configurar Google Cloud Text-to-Speech y sus credenciales. Una opción es definir `GOOGLE_APPLICATION_CREDENTIALS` con la ruta al archivo de credenciales. En Docker, ese archivo debe estar disponible dentro del contenedor mediante un montaje de solo lectura y la variable debe apuntar a la ruta interna. El `compose.yaml` actual no incluye ese montaje.
+`AUTH_REQUIRED` y `SUPABASE_SERVICE_ROLE_KEY` son variables heredadas: se leen en `Configuracion`, pero el código de la aplicación no utiliza esos campos. Cambiar `AUTH_REQUIRED` no desactiva el ingreso; la demo depende de `APP_ENV` y `ALLOW_DEMO_LOGIN`. La clave `service_role` no es necesaria para ejecutar la app. Antes de retirar estos campos del contrato de configuración, el equipo debe comprobar si algún despliegue o consumidor externo depende de ellos.
+
+Para habilitar la voz real, configurar Google Cloud Text-to-Speech, establecer `GOOGLE_TTS_ENABLED=true` y proporcionar credenciales. Sin esa variable en `true`, la síntesis real queda deshabilitada; en `APP_ENV=test` o `testing` también permanece bloqueada. Una opción es definir `GOOGLE_APPLICATION_CREDENTIALS` con la ruta al archivo de credenciales. En Docker, ese archivo debe estar disponible dentro del contenedor mediante un montaje de solo lectura y la variable debe apuntar a la ruta interna. El `compose.yaml` actual no incluye ese montaje.
 
 Mantener `.env` y las credenciales fuera de los archivos publicados en Git. Los secretos OAuth de Google se configuran en Supabase, no en el README.
 
@@ -121,7 +124,6 @@ Para habilitar el ingreso con un usuario de prueba sin autenticación real, usar
 
 ```dotenv
 APP_ENV=development
-AUTH_REQUIRED=false
 ALLOW_DEMO_LOGIN=true
 ```
 

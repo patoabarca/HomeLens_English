@@ -50,6 +50,17 @@ class TestConfiguracion(unittest.TestCase):
         self.assertIn("resultados_por_tipo", get_type_hints(ResumenProgreso))
         self.assertIn("repositorio", get_type_hints(analizar_exploracion))
 
+    def test_auth_required_no_controla_acceso_ni_demo(self):
+        from homelens.acceso import iniciar_acceso_demo, obtener_usuario_actual
+        for auth in ("true", "false"):
+            for demo in ("true", "false"):
+                with self.subTest(auth=auth, demo=demo), \
+                     patch.dict(os.environ, {"APP_ENV": "development", "AUTH_REQUIRED": auth, "ALLOW_DEMO_LOGIN": demo}, clear=True), \
+                     patch("homelens.config.load_dotenv"):
+                    config = cargar_configuracion().valor
+                    self.assertEqual(iniciar_acceso_demo(config).ok, demo == "true")
+                    self.assertFalse(obtener_usuario_actual(sesion_id=None, config=config).ok)
+
     def test_cargar_configuracion_desde_archivo_custom(self):
         with tempfile.NamedTemporaryFile("w", delete=False, suffix=".env") as f:
             f.write("APP_ENV=testing\nAPP_PORT=9000\nGEMINI_MODEL=gemini-custom\n")
