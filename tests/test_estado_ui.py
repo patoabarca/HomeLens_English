@@ -276,6 +276,11 @@ class TestEstadoUI(unittest.TestCase):
     def test_regresion_interaccion_botones_tarjeta_y_selector_con_apptest(self):
         """Prueba de regresión interactiva con AppTest: pulsa botones de tarjetas y cambia el selector."""
         from streamlit.testing.v1 import AppTest
+        import streamlit as st
+
+        for nombre in ("segmented_control", "pills"):
+            if hasattr(st, nombre):
+                self.addCleanup(setattr, st, nombre, getattr(st, nombre))
 
         def _app_simulada():
             import io
@@ -351,6 +356,11 @@ class TestEstadoUI(unittest.TestCase):
     def test_visor_responsivo_orientaciones(self):
         """Comprueba que el visor responsivo soporte imágenes horizontales, verticales y cuadradas."""
         from streamlit.testing.v1 import AppTest
+        import streamlit as st
+
+        for nombre in ("segmented_control", "pills"):
+            if hasattr(st, nombre):
+                self.addCleanup(setattr, st, nombre, getattr(st, nombre))
 
         orientaciones = [
             ("horizontal", 1600, 900),

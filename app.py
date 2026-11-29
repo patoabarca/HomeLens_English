@@ -22,9 +22,6 @@ from homelens.ui.captura import renderizar_pantalla_captura
 from homelens.ui.practicar import renderizar_pantalla_practicar
 from homelens.ui.historial import renderizar_pantalla_historial
 from homelens.ui.consumo import renderizar_pantalla_consumo
-from homelens.ui.cuestionarios import renderizar_pantalla_cuestionarios
-from homelens.ui.find_it import renderizar_pantalla_find_it
-from homelens.ui.progreso import renderizar_pantalla_progreso
 
 
 def _ir_a_seccion(seccion: str) -> None:
@@ -266,12 +263,6 @@ def main() -> None:
         renderizar_pantalla_practicar(config)
     elif seccion == "Historial":
         renderizar_pantalla_historial(config)
-    elif seccion == "Prácticas y Cuestionarios":
-        renderizar_pantalla_cuestionarios(config)
-    elif seccion == "Desafíos Find It":
-        renderizar_pantalla_find_it(config)
-    elif seccion == "Mi Progreso":
-        renderizar_pantalla_progreso(config)
     elif seccion == "Consumo de IA":
         renderizar_pantalla_consumo(config)
 
