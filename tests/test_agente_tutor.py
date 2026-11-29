@@ -304,11 +304,10 @@ def test_pedir_pista_antes_de_responder_ejecuta_dar_pista_sin_consumir_turno():
         adaptador=adaptador,
     )
     assert res_pista.ok
-    # Solo se llamó 1 vez a preparar-actividad y 1 vez a dar-pista (nunca a evaluar-respuesta)
+    # La pista no agrega llamadas a la preparación inicial.
     operaciones_llamadas = [c["tipo_operacion"] for c in adaptador.llamadas]
     assert operaciones_llamadas == [
         "tutor_preparar_actividad_gemini",
-        "tutor_dar_pista_gemini",
     ]
 
     # Cero respuestas enviadas, 1 pista registrada y recuadro resaltado
@@ -316,6 +315,8 @@ def test_pedir_pista_antes_de_responder_ejecuta_dar_pista_sin_consumir_turno():
     assert estado.pistas_totales == 1
     assert len(estado.pistas_actividad_actual) == 1
     assert estado.pistas_actividad_actual[0].origen == "SOLICITUD_ALUMNO"
+    assert "9 letras" in estado.pistas_actividad_actual[0].texto_pista
+    assert "10 caracteres" in estado.pistas_actividad_actual[0].texto_pista
     assert estado.objeto_resaltado_id == str(obj_mug.objeto_id)
     assert estado.estado == "ESPERANDO_RESPUESTA"
 
@@ -485,6 +486,11 @@ def test_respuesta_incorrecta_ofrece_pista_o_prepara_refuerzo_contrastivo():
     assert estado_a.pistas_totales == 1
     assert estado_a.pistas_actividad_actual[-1].origen == "DECISION_TUTOR"
     assert estado_a.objeto_resaltado_id == str(obj_mug.objeto_id)
+    assert [c["tipo_operacion"] for c in adaptador_a.llamadas] == [
+        "tutor_preparar_actividad_gemini",
+        "tutor_evaluar_respuesta_gemini",
+        "tutor_orquestar_decision_gemini",
+    ]
 
     # Escenario B: El alumno confunde coffee mug con wooden chair -> PREPARAR_REFUERZO
     def resolvedor_refuerzo(tipo_operacion: str, esquema: Any) -> Resultado[Any]:
@@ -849,8 +855,8 @@ def test_regresion_mostrar_exploracion_completa_selector_tutor_pista_y_volver(mo
     assert not at.exception
     assert at.session_state["tutor_activo"] is True
     assert at.session_state["objeto_seleccionado_id"] == obj_1.objeto_id
-    assert at.session_state[key_selector] == f"#1 — {obj_1.nombre_en} / {obj_1.nombre_es}"
-    assert key_pendiente not in at.session_state
+    assert not at.radio
+    assert key_pendiente in at.session_state
     assert len(adaptador_ui.llamadas) == 1
 
     # 3. Pedir una pista antes de responder («Dame una pista»)
@@ -861,30 +867,20 @@ def test_regresion_mostrar_exploracion_completa_selector_tutor_pista_y_volver(mo
     assert estado_sesion.pistas_totales == 1
     assert len(estado_sesion.pistas_actividad_actual) == 1
     assert at.session_state["objeto_seleccionado_id"] == obj_1.objeto_id
-    assert at.session_state[key_selector] == f"#1 — {obj_1.nombre_en} / {obj_1.nombre_es}"
-    assert key_pendiente not in at.session_state
-    # El redibujado tras pedir pista NO duplicó la llamada al modelo (1 preparar + 1 pista = 2)
+    assert not at.radio
+    # Pedir la primera pista y redibujar no agregan llamadas al modelo.
     assert [c["tipo_operacion"] for c in adaptador_ui.llamadas] == [
         "tutor_preparar_actividad_gemini",
-        "tutor_dar_pista_gemini",
     ]
 
-    # 4. Un redibujado adicional (enfocar manualmente desde las tarjetas y desde el selector) funciona sin duplicar pista ni llamadas
-    at.button(key=f"btn_focus_{obj_2.objeto_id}").click().run(timeout=15)
-    assert not at.exception
-    assert at.session_state["objeto_seleccionado_id"] == obj_2.objeto_id
-    assert at.session_state[key_selector] == f"#2 — {obj_2.nombre_en} / {obj_2.nombre_es}"
-    assert estado_sesion.turnos_consumidos == 0
-    assert estado_sesion.pistas_totales == 1
-    assert len(adaptador_ui.llamadas) == 2
-
-    at.radio(key=key_selector).set_value(f"#1 — {obj_1.nombre_en} / {obj_1.nombre_es}").run(timeout=15)
+    # 4. La práctica oculta tarjetas y selector también en redibujados.
+    at.run(timeout=15)
     assert not at.exception
     assert at.session_state["objeto_seleccionado_id"] == obj_1.objeto_id
-    assert at.session_state[key_selector] == f"#1 — {obj_1.nombre_en} / {obj_1.nombre_es}"
+    assert not at.radio
     assert estado_sesion.turnos_consumidos == 0
     assert estado_sesion.pistas_totales == 1
-    assert len(adaptador_ui.llamadas) == 2
+    assert len(adaptador_ui.llamadas) == 1
 
     # 5. Volver a explorar la foto desde el tutor restaura «Ver todos» sin excepción
     at.button(key="btn_tutor_volver_foto").click().run(timeout=15)
@@ -893,5 +889,5 @@ def test_regresion_mostrar_exploracion_completa_selector_tutor_pista_y_volver(mo
     assert at.session_state["objeto_seleccionado_id"] is None
     assert at.session_state[key_selector] == "👁️ Ver todos"
     assert key_pendiente not in at.session_state
-    assert len(adaptador_ui.llamadas) == 2
+    assert len(adaptador_ui.llamadas) == 1
 

@@ -40,7 +40,7 @@ Devuelve `Resultado[PistaTutor]` donde `PistaTutor` incluye:
 
 ## 5. Reglas que le aplican (`policy.json`)
 1. **Límites de pistas:** su invocación está sujeta a `max_pistas_por_actividad` y `max_pistas_totales` controlados por `orquestar-practica`.
-2. **Progresividad:** si `pistas_anteriores` no está vacía, ofrece una pista diferente (por ejemplo, pasa de contextualizar la ubicación/frase a indicar la inicial y cantidad de letras).
+2. **Progresividad:** la primera pista se genera localmente con la inicial y la cantidad de letras; para nombres compuestos también aclara el total de caracteres. Las pistas posteriores son diferentes y pueden usar Gemini.
 3. **Validación del objeto resaltado:** `objeto_resaltado_id` se comprueba con `validar_ids_pertenecen_a_foto` antes de usarse en la interfaz.
 4. **Sin penalización:** pedir una pista se registra como ayuda y mantiene intacto el contador de respuestas enviadas.
 

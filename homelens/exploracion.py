@@ -103,6 +103,7 @@ def dibujar_recuadros(
     imagen: ImagenPreparada,
     objetos: List[ObjetoEducativo],
     objeto_seleccionado_id: Optional[UUID] = None,
+    mostrar_etiquetas: bool = True,
 ) -> bytes:
     """Dibuja los recuadros delimitadores y etiquetas legibles sobre una copia de la imagen.
 
@@ -177,6 +178,9 @@ def dibujar_recuadros(
 
                 # Dibujar borde exterior del recuadro
                 draw.rectangle([x0, y0, x1, y1], outline=color_borde, width=grosor)
+
+                if not mostrar_etiquetas:
+                    continue
 
                 # Texto de la etiqueta identificadora
                 texto = f" #{numero_objeto} {obj.nombre_en} "

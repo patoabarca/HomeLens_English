@@ -179,6 +179,7 @@ def obtener_adaptador_gemini_tutor(
     adaptador: Optional[AdaptadorGemini] = None,
     config: Optional[Configuracion] = None,
     usuario: Optional[ContextoUsuario] = None,
+    repositorio: Optional[Any] = None,
 ) -> Optional[AdaptadorGemini]:
     """Obtiene el AdaptadorGemini inyectado o construye uno con la configuración del proyecto."""
     if adaptador is not None:
@@ -190,10 +191,17 @@ def obtener_adaptador_gemini_tutor(
             cfg = res_cfg.valor
     if cfg is None:
         return None
+    if repositorio is None and usuario is not None and not usuario.es_demo and cfg.tiene_supabase:
+        from homelens.datos.supabase import RepositorioSupabase
+        repositorio = RepositorioSupabase(
+            supabase_url=cfg.supabase_url,
+            anon_key=cfg.supabase_anon_key,
+        )
     return AdaptadorGemini(
         api_key=cfg.gemini_api_key,
         modelo=cfg.gemini_model,
         timeout_segundos=cfg.gemini_timeout_seconds,
         max_reintentos=cfg.gemini_max_retries,
         usuario=usuario,
+        repositorio=repositorio,
     )
