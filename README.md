@@ -8,7 +8,7 @@ Utilizamos Gemini como modelo multimodal preentrenado. No entrenamos una red neu
 
 ## Funciones y estado
 
-Estado revisado el 13 de noviembre de 2026 sobre `main` (`4d3714e`).
+Estado correspondiente a la implementación de esta rama.
 
 | Función | Estado |
 | --- | --- |
@@ -19,9 +19,11 @@ Estado revisado el 13 de noviembre de 2026 sobre `main` (`4d3714e`).
 | Pronunciación de palabras y frases a pedido | Integrado |
 | Cuestionarios con corrección local y explicación | Integrado |
 | Guardado y recuperación del contenido educativo | Integrado |
-| Desafíos Find It | Parcial: falta completar el recorrido en la interfaz |
-| Mi Progreso | Parcial: existe lógica de cálculo; la pantalla y la integración están pendientes |
-| Evaluación del sistema | Desarrollada en la rama `HLE_Evaluacion`, separada de `main` |
+| Desafíos Find It | Integrado: selección del desafío, foto y verificación |
+| Mi Progreso | Integrado: resumen de vocabulario e intentos |
+| Tutor de vocabulario | Integrado: práctica guiada, pistas y reintentos |
+| Panel de consumo de IA | Integrado para creadores autorizados; requiere configuración y migraciones |
+| Validación del modelo | En desarrollo, en la rama `HLE_Evaluacion` |
 
 Las frases pueden escucharse a velocidad normal (1,0×), lenta (0,8×, predeterminada) o muy lenta (0,65×). Las palabras se reproducen a velocidad normal.
 
@@ -31,8 +33,8 @@ Las frases pueden escucharse a velocidad normal (1,0×), lenta (0,8×, predeterm
 2. Cargar una fotografía o tomarla con la cámara. El límite predeterminado es de 10 MB.
 3. Preparar la imagen y solicitar el análisis con Gemini.
 4. Explorar los recuadros y las tarjetas con vocabulario y frases.
-5. Escuchar la pronunciación o resolver los cuestionarios.
-6. Pulsar **Guardar** para conservar el contenido y recuperarlo desde el historial.
+5. Escuchar la pronunciación, practicar con el tutor o resolver los cuestionarios. En **Practicar** también están Find It y Mi Progreso.
+6. Pulsar **Guardar** para conservar el contenido y recuperarlo desde el historial. Los intentos de práctica se registran al completar las actividades cuando el repositorio está disponible.
 
 El guardado es una acción del usuario. Recuperar una exploración no vuelve a analizarla con Gemini. La fotografía original no se recupera porque no se guarda en el historial.
 
@@ -48,9 +50,9 @@ Python contiene la lógica y Streamlit construye la interfaz. Pillow prepara im�
 | M3 | Análisis con Gemini y validaciones |
 | M4 | Exploración visual y tarjetas educativas |
 | M5 | Pronunciación y caché temporal de audio |
-| M6 | Cuestionarios y lógica de desafíos |
+| M6 | Cuestionarios, desafíos Find It y tutor |
 | M7 | Guardado e historial |
-| M8 | Lógica de progreso |
+| M8 | Progreso e intentos de práctica |
 
 El código se organiza en `homelens/`, con componentes de interfaz en `homelens/ui/`, adaptadores de proveedores en `homelens/integraciones/`, persistencia en `homelens/datos/` y prompts en `homelens/prompts/`. Las pruebas están en `tests/`.
 
@@ -102,6 +104,8 @@ Para configurar el acceso y el historial:
 4. Si el consentimiento de Google está en modo de prueba, incluir las cuentas que utilizarán la aplicación entre los usuarios de prueba.
 5. Para habilitar el historial en un proyecto nuevo, revisar y aplicar [la migración SQL](sql/migracion_tarea_7_historial.sql) desde el administrador de Supabase. Crea la tabla y sus políticas de acceso.
 
+Para persistir intentos y habilitar el panel de consumo, un administrador debe revisar y aplicar, según las funciones necesarias, [intentos de práctica](sql/migracion_tarea_10_intentos_practica.sql), [consumo de Gemini](sql/migracion_tarea_consumo_ia.sql) y luego [consumo de TTS](sql/migracion_consumo_tts.sql). La migración de Gemini crea la tabla de creadores requerida por TTS. Para el panel, configurar los UUID mediante `CREADOR_ID_PATRICIA`, `CREADOR_ID_LUCAS` y `CREADOR_ID_VICTORIA`, y registrar las cuentas autorizadas en Supabase siguiendo el [procedimiento de creadores](sql/procedimiento_registro_creadores.sql). Se requieren ambas autorizaciones: configuración de la aplicación y políticas de base de datos. El modo demo no accede al panel real.
+
 La variable que lee la aplicación es **`SUPABASE_ANON_KEY`**, no `SUPABASE_KEY`. No utilizar una clave `service_role` para reemplazar la sesión del usuario.
 
 Para la voz, configurar Google Cloud Text-to-Speech y sus credenciales. Una opción es definir `GOOGLE_APPLICATION_CREDENTIALS` con la ruta al archivo de credenciales. En Docker, ese archivo debe estar disponible dentro del contenedor mediante un montaje de solo lectura y la variable debe apuntar a la ruta interna. El `compose.yaml` actual no incluye ese montaje.
@@ -118,7 +122,7 @@ AUTH_REQUIRED=false
 ALLOW_DEMO_LOGIN=true
 ```
 
-Copiar `.env.example` por sí solo **no activa la demostración**: sus valores predeterminados exigen autenticación y deshabilitan el acceso demo. Este modo simula el usuario; no reemplaza automáticamente el análisis de Gemini ni la síntesis de voz por resultados simulados. Esos servicios requieren su configuración para funcionar realmente.
+Copiar `.env.example` por sí solo **no activa la demostración**: sus valores predeterminados exigen autenticación y deshabilitan el acceso demo. Este modo simula el usuario; no reemplaza automáticamente el análisis de Gemini ni la síntesis de voz por resultados simulados. Esos servicios requieren su configuración para funcionar realmente. El historial y los intentos de demo se mantienen en memoria durante la sesión.
 
 ## Ejecución local
 
@@ -163,13 +167,13 @@ Desde el entorno virtual con las dependencias instaladas:
 python -m pytest -v
 ```
 
-La suite cubre reglas, validaciones, estado de interfaz e integraciones con servicios simulados. Las verificaciones de proveedores reales se realizan por separado y necesitan configuración.
+En Windows, si las pruebas de interfaz fallan al interpretar archivos temporales, ejecutar antes `$env:PYTHONUTF8="1"` en PowerShell. La suite cubre reglas, validaciones, estado de interfaz e integraciones con servicios simulados. Las verificaciones de proveedores reales se realizan por separado y necesitan configuración.
 
 El [PR #6](https://github.com/patoabarca/HomeLens_English/pull/6) registra 178 pruebas aprobadas y la comprobación manual de las tres velocidades de audio. Es un registro de esa versión, no una medición de precisión de Gemini ni una nueva ejecución de la suite.
 
 ## Evaluación del sistema
 
-El bloque A1–A4 está en [HLE_Evaluacion](https://github.com/patoabarca/HomeLens_English/tree/HLE_Evaluacion). Comprende preparación y validación del dataset, ejecución reproducible, métricas y revisión humana, e informe de resultados.
+La validación del modelo está en curso y no forma parte de la auditoría funcional de esta rama. El bloque A1–A4 está en [HLE_Evaluacion](https://github.com/patoabarca/HomeLens_English/tree/HLE_Evaluacion). Comprende preparación y validación del dataset, ejecución reproducible, métricas y revisión humana, e informe de resultados.
 
 Según la documentación de esa rama, hay 30 imágenes sintéticas aceptadas y 541 anotaciones de referencia realizadas con CVAT. La nueva prueba técnica de tres imágenes está preparada, pero no ejecutada. La validación del dataset y las simulaciones no equivalen a resultados reales de Gemini.
 
