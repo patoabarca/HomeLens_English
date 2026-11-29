@@ -1,5 +1,6 @@
 """Consumo TTS con clientes y repositorios simulados, sin red."""
 from dataclasses import replace
+from collections import OrderedDict
 from datetime import datetime, timezone
 from types import SimpleNamespace
 from unittest.mock import Mock
@@ -19,12 +20,11 @@ from decimal import Decimal
 
 @pytest.fixture(autouse=True)
 def sin_red(monkeypatch):
-    audio._CACHE_AUDIO_SESION.clear()
-    audio._EN_CURSO.clear()
-    monkeypatch.setattr(audio, "cargar_configuracion", lambda: Resultado.exito(SimpleNamespace(audio_cache_ttl_seconds=60)))
-    yield
-    audio._CACHE_AUDIO_SESION.clear()
-    audio._EN_CURSO.clear()
+    monkeypatch.setattr(audio, "_CACHE_AUDIO_SESION", OrderedDict())
+    monkeypatch.setattr(audio, "_EN_CURSO", {})
+    monkeypatch.setattr(audio, "cargar_configuracion", lambda: Resultado.exito(
+        SimpleNamespace(audio_cache_ttl_seconds=60, rate_limit_audio_por_minuto=30)
+    ))
 
 
 def test_sintesis_cache_y_cuentas_con_credencial_compartida(monkeypatch):
