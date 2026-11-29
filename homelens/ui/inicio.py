@@ -6,6 +6,7 @@ utilizando datos reales de su cuenta.
 """
 
 from __future__ import annotations
+import html
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 import streamlit as st
@@ -85,7 +86,7 @@ def renderizar_pantalla_inicio(config: Configuracion) -> None:
                 st.caption(f"📅 Realizada el **{fecha_str}**")
                 if ultima_exp.titulos_objetos:
                     palabras_html = " ".join(
-                        f"<span class='hl-tag-violet'>{palabra}</span>"
+                        f"<span class='hl-tag-violet'>{html.escape(palabra)}</span>"
                         for palabra in ultima_exp.titulos_objetos[:5]
                     )
                     st.markdown(f"**Palabras encontradas:**<br>{palabras_html}", unsafe_allow_html=True)

@@ -7,6 +7,7 @@ con orientación clara para continuar aprendiendo.
 """
 
 from __future__ import annotations
+import html
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 import streamlit as st
@@ -117,7 +118,7 @@ def renderizar_pantalla_historial(config: Configuracion) -> None:
                 st.markdown(f"**📅 Fecha:** `{fecha_str}` &bull; **Objetos:** `{exp.cantidad_objetos}`")
                 if titulos:
                     tags_html = " ".join(
-                        f"<span class='hl-tag-violet'>{t}</span>"
+                        f"<span class='hl-tag-violet'>{html.escape(t)}</span>"
                         for t in titulos
                     )
                     st.markdown(tags_html, unsafe_allow_html=True)
