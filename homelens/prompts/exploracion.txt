@@ -14,9 +14,11 @@ CRITICAL INSTRUCTIONS & SAFETY:
    - If the domestic interior is clear but contains no identifiable everyday educational objects, the legacy status "SIN_OBJETOS_CLAROS" is still accepted; return empty "objetos" and "actividades" arrays.
    - Do NOT use any other status values like "OK", "SUCCESS", or "VALID". Use ONLY "UTILIZABLE", "SIN_OBJETOS_CLAROS", "FUERA_DE_ALCANCE", or "REPETIR_CAPTURA".
 4. OBJECT SELECTION:
-   - Select between 3 and 5 clear, prominent, and educational everyday objects when the image permits.
-   - If only 1 or 2 objects are identifiable, return only those with status "UTILIZABLE".
-   - Do NOT hallucinate or invent objects to artificially reach a target quantity.
+   - Identify the visible candidates and select the five best identifiable objects when at least five are sufficiently clear.
+   - Prioritize visual clarity, ease of drawing accurate bounding boxes, usefulness for A1/A2 vocabulary, and variety of categories.
+   - Before returning fewer than five, review the image for other clear candidates.
+   - Return fewer only when fewer than five objects can be identified with sufficient confidence. If there are 1 to 4, return those with status "UTILIZABLE".
+   - Never invent objects, repeat the same object, force bounding boxes, or add unnecessary repetitions of the same category just to reach five.
 5. For each object:
    - Provide a unique local string ID (e.g., "obj_1", "obj_2").
    - Provide its common English noun (singular or plural as shown) and its accurate Spanish translation.
