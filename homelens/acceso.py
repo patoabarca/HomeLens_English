@@ -7,6 +7,7 @@ en ausencia de una sesión válida.
 
 from __future__ import annotations
 from typing import Optional
+from threading import RLock
 from uuid import UUID, uuid4
 
 from homelens.config import Configuracion, cargar_configuracion
@@ -30,6 +31,7 @@ ID_SESION_DEMO = "local_demo_session"
 
 # Adaptador singleton en memoria
 _adaptador_global: Optional[AdaptadorAutenticacion] = None
+_adaptador_lock = RLock()
 
 
 def _obtener_adaptador(
@@ -41,23 +43,22 @@ def _obtener_adaptador(
     if adaptador is not None:
         return adaptador
 
-    if _adaptador_global is not None:
+    with _adaptador_lock:
+        if _adaptador_global is not None:
+            return _adaptador_global
+
+        cfg = config
+        if cfg is None:
+            res_cfg = cargar_configuracion()
+            if res_cfg.ok and res_cfg.valor:
+                cfg = res_cfg.valor
+
+        if cfg and cfg.tiene_supabase:
+            _adaptador_global = AdaptadorAutenticacion(
+                supabase_url=cfg.supabase_url,
+                anon_key=cfg.supabase_anon_key,
+            )
         return _adaptador_global
-
-    cfg = config
-    if cfg is None:
-        res_cfg = cargar_configuracion()
-        if res_cfg.ok and res_cfg.valor:
-            cfg = res_cfg.valor
-
-    if cfg and cfg.tiene_supabase:
-        _adaptador_global = AdaptadorAutenticacion(
-            supabase_url=cfg.supabase_url,
-            anon_key=cfg.supabase_anon_key,
-        )
-        return _adaptador_global
-
-    return None
 
 
 def reiniciar_adaptador_global() -> None:
@@ -70,6 +71,7 @@ def iniciar_acceso(
     retorno_permitido: str,
     config: Optional[Configuracion] = None,
     adaptador: Optional[AdaptadorAutenticacion] = None,
+    navegador: Optional[str] = None,
 ) -> Resultado[SolicitudAcceso]:
     """Inicia el flujo de autenticación con Google mediante Supabase Auth.
 
@@ -88,7 +90,7 @@ def iniciar_acceso(
             mensaje_usuario="El servicio de autenticación con Google no está configurado (faltan credenciales de Supabase en .env).",
         )
 
-    return adapt.generar_solicitud_oauth(retorno_permitido=retorno_permitido)
+    return adapt.generar_solicitud_oauth(retorno_permitido=retorno_permitido, navegador=navegador)
 
 
 def completar_acceso(
@@ -96,6 +98,7 @@ def completar_acceso(
     config: Optional[Configuracion] = None,
     adaptador: Optional[AdaptadorAutenticacion] = None,
     retorno_permitido: Optional[str] = None,
+    navegador: Optional[str] = None,
 ) -> Resultado[ContextoUsuario]:
     """Procesa el retorno OAuth de Google/Supabase, valida CSRF e intercambia el código por la identidad.
 
@@ -132,6 +135,7 @@ def completar_acceso(
         auth_code=respuesta_proveedor.code,
         state=respuesta_proveedor.state,
         redirect_to=retorno_permitido,
+        navegador=navegador,
     )
     if not res_sesion.ok or not res_sesion.valor:
         return Resultado.fallo(error=res_sesion.error)
@@ -250,8 +254,9 @@ def cerrar_sesion(
     """
     if sesion_id and sesion_id != ID_SESION_DEMO:
         adapt = _obtener_adaptador(config=config, adaptador=adaptador)
-        if adapt is not None:
-            adapt.cerrar_sesion(access_token=sesion_id)
+        if adapt is None:
+            return Resultado.fallo(codigo=CODIGO_CONFIGURACION_INVALIDA, mensaje_usuario="Se cerró la sesión local, pero no se pudo revocar en Supabase.")
+        return adapt.cerrar_sesion(access_token=sesion_id)
 
     return Resultado.exito(
         Confirmacion(

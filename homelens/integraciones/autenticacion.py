@@ -6,6 +6,9 @@ validación de tokens JWT en el servidor, gestión de sesiones y cierre seguro.
 
 from __future__ import annotations
 import secrets
+import hashlib
+import threading
+from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 from datetime import datetime, timezone, timedelta
 from typing import Optional, Any, Dict
 from uuid import UUID, uuid4
@@ -44,10 +47,10 @@ class AdaptadorAutenticacion:
         self.supabase_url = (supabase_url or "").strip()
         self.anon_key = (anon_key or "").strip()
         self._cliente_inyectado = cliente_supabase
-        self._cliente_instancia: Optional[Any] = None
+        self._lock = threading.RLock()
 
         # Almacén en memoria del servidor para correlación de solicitudes OAuth (PKCE y CSRF)
-        # Clave: state (token aleatorio seguro), Valor: dict con verifier, timestamp y redirect_to
+        # Clave: identificador del intento; valor: verifier y huella del navegador.
         self._solicitudes_pendientes: Dict[str, Dict[str, Any]] = {}
 
         # Almacén en memoria del servidor de sesiones activas verificadas
@@ -62,14 +65,13 @@ class AdaptadorAutenticacion:
         if not self.supabase_url or not self.anon_key:
             return None
 
-        if self._cliente_instancia is None:
-            try:
-                from supabase import create_client
-                self._cliente_instancia = create_client(self.supabase_url, self.anon_key)
-            except Exception:
-                return None
-
-        return self._cliente_instancia
+        try:
+            from supabase import create_client, ClientOptions
+            return create_client(self.supabase_url, self.anon_key, options=ClientOptions(
+                flow_type="pkce", auto_refresh_token=False,
+            ))
+        except Exception:
+            return None
 
     def _limpiar_solicitudes_expiradas(self, max_edad_minutos: int = 10) -> None:
         """Purga solicitudes OAuth pendientes antiguas para prevenir fugas de memoria."""
@@ -82,7 +84,7 @@ class AdaptadorAutenticacion:
         for st in expiradas:
             self._solicitudes_pendientes.pop(st, None)
 
-    def generar_solicitud_oauth(self, retorno_permitido: str) -> Resultado[SolicitudAcceso]:
+    def generar_solicitud_oauth(self, retorno_permitido: str, navegador: Optional[str] = None) -> Resultado[SolicitudAcceso]:
         """Inicia el flujo OAuth PKCE con Google mediante Supabase Auth.
 
         Genera un parámetro state criptográficamente seguro para prevenir ataques CSRF
@@ -94,6 +96,8 @@ class AdaptadorAutenticacion:
         Returns:
             Resultado[SolicitudAcceso]: Parámetros de la solicitud con URL de autorización y state.
         """
+        if not isinstance(navegador, str) or len(navegador) != 64 or any(c not in '0123456789abcdef' for c in navegador):
+            return Resultado.fallo(codigo=CODIGO_ACCESO_DENEGADO, mensaje_usuario="No se pudo vincular el ingreso con este navegador. Habilitá el almacenamiento del navegador y volvé a intentar.")
         cliente = self._obtener_cliente()
         if cliente is None:
             return Resultado.fallo(
@@ -101,19 +105,18 @@ class AdaptadorAutenticacion:
                 mensaje_usuario="El servicio de autenticación no está disponible (faltan credenciales de Supabase en .env).",
             )
 
-        self._limpiar_solicitudes_expiradas()
-
         # Generar identificador de estado seguro para mitigación estricta de CSRF
         state_token = secrets.token_urlsafe(32)
+        partes = urlsplit(retorno_permitido)
+        query = [(k, v) for k, v in parse_qsl(partes.query, keep_blank_values=True) if k != "hle_attempt"]
+        query.append(("hle_attempt", state_token))
+        retorno_intento = urlunsplit((partes.scheme, partes.netloc, partes.path, urlencode(query), partes.fragment))
 
         try:
             res_oauth = cliente.auth.sign_in_with_oauth({
                 "provider": "google",
                 "options": {
-                    "redirect_to": retorno_permitido,
-                    "query_params": {
-                        "state": state_token,
-                    },
+                    "redirect_to": retorno_intento,
                 },
             })
 
@@ -124,20 +127,24 @@ class AdaptadorAutenticacion:
             if storage is not None and hasattr(storage, "get_item"):
                 code_verifier = storage.get_item(f"{storage_key}-code-verifier")
 
-            # Preservar en el servidor para el intercambio posterior
-            self._solicitudes_pendientes[state_token] = {
-                "code_verifier": code_verifier,
-                "creado_en": datetime.now(timezone.utc),
-                "redirect_to": retorno_permitido,
-            }
-
             url_auth = getattr(res_oauth, "url", None) or (res_oauth.get("url") if isinstance(res_oauth, dict) else "")
-
             if not url_auth:
                 return Resultado.fallo(
                     codigo=CODIGO_SERVICIO_NO_DISPONIBLE,
                     mensaje_usuario="El proveedor de autenticación no devolvió una URL de redirección válida.",
                 )
+
+            # Preservar en el servidor para el intercambio posterior
+            if not code_verifier:
+                return Resultado.fallo(codigo=CODIGO_SERVICIO_NO_DISPONIBLE, mensaje_usuario="No se pudo preparar el ingreso seguro. Volvé a intentarlo.")
+            with self._lock:
+                self._limpiar_solicitudes_expiradas()
+                self._solicitudes_pendientes[state_token] = {
+                    "code_verifier": code_verifier,
+                    "creado_en": datetime.now(timezone.utc),
+                    "redirect_to": retorno_intento,
+                    "navegador_hash": hashlib.sha256(navegador.encode("ascii")).digest(),
+                }
 
             solicitud = SolicitudAcceso(
                 url_autorizacion=str(url_auth),
@@ -158,6 +165,7 @@ class AdaptadorAutenticacion:
         auth_code: str,
         state: Optional[str] = None,
         redirect_to: Optional[str] = None,
+        navegador: Optional[str] = None,
     ) -> Resultado[SesionUsuario]:
         """Intercambia el código de autorización temporal por una sesión y tokens de Supabase.
 
@@ -165,8 +173,9 @@ class AdaptadorAutenticacion:
 
         Args:
             auth_code: Código devuelto por el proveedor tras la autorización.
-            state: Token devuelto para correlación y validación CSRF (opcional si el proveedor no lo reenvía).
-            redirect_to: URL de retorno registrada originalmente.
+            state: Identificador del intento incluido en la URL de retorno.
+            navegador: Identificador privado del navegador que inició el intento.
+            redirect_to: Parámetro de compatibilidad; se usa la URL registrada en el servidor.
 
         Returns:
             Resultado[SesionUsuario]: Sesión validada con ContextoUsuario e identidad estable.
@@ -178,23 +187,17 @@ class AdaptadorAutenticacion:
                 mensaje_usuario="El servicio de autenticación no está configurado.",
             )
 
-        # 1. Validación de state anti-CSRF o recuperación de solicitud pendiente activa
-        solicitud_guardada = None
-        if state:
-            solicitud_guardada = self._solicitudes_pendientes.pop(state, None)
-            if not solicitud_guardada:
-                return Resultado.fallo(
-                    codigo=CODIGO_ACCESO_DENEGADO,
-                    mensaje_usuario="El estado de autorización es inválido, ya fue utilizado o ha expirado. Por favor, intenta ingresar nuevamente.",
-                )
-        else:
-            # En Supabase GoTrue, el proveedor redirecciona a redirect_to únicamente con '?code=...'
-            if self._solicitudes_pendientes:
-                clave_reciente = max(
-                    self._solicitudes_pendientes.keys(),
-                    key=lambda k: self._solicitudes_pendientes[k].get("creado_en", datetime.min.replace(tzinfo=timezone.utc)),
-                )
-                solicitud_guardada = self._solicitudes_pendientes.pop(clave_reciente)
+        # Consumir únicamente un intento válido y vinculado a este navegador.
+        with self._lock:
+            self._limpiar_solicitudes_expiradas()
+            solicitud_guardada = self._solicitudes_pendientes.get(state) if state else None
+            valido = (isinstance(navegador, str) and len(navegador) == 64
+                      and all(c in '0123456789abcdef' for c in navegador))
+            if not solicitud_guardada or not valido or not secrets.compare_digest(
+                solicitud_guardada["navegador_hash"], hashlib.sha256(navegador.encode("ascii")).digest()
+            ):
+                return Resultado.fallo(codigo=CODIGO_ACCESO_DENEGADO, mensaje_usuario="No se pudo vincular este retorno con el navegador que inició el ingreso, o el intento expiró. Volvé a iniciar sesión.")
+            self._solicitudes_pendientes.pop(state)
 
         # 2. Comprobar antigüedad máxima de la solicitud si fue registrada
         if solicitud_guardada:
@@ -206,7 +209,7 @@ class AdaptadorAutenticacion:
                 )
 
         code_verifier = solicitud_guardada.get("code_verifier") if solicitud_guardada else None
-        uri_efectiva = redirect_to or (solicitud_guardada.get("redirect_to") if solicitud_guardada else None)
+        uri_efectiva = solicitud_guardada["redirect_to"]
 
         # 3. Intercambio seguro en Supabase Auth
         try:
@@ -293,6 +296,7 @@ class AdaptadorAutenticacion:
             if sesion_local.refresh_token:
                 res_refresco = self.refrescar_sesion(sesion_local.refresh_token)
                 if res_refresco.ok and res_refresco.valor:
+                    self._sesiones_activas.pop(access_token, None)
                     return Resultado.exito(res_refresco.valor.contexto)
 
             # Si no se pudo refrescar:
@@ -406,11 +410,13 @@ class AdaptadorAutenticacion:
             self._sesiones_activas.pop(access_token, None)
 
         cliente = self._obtener_cliente()
-        if cliente is not None:
-            try:
-                cliente.auth.sign_out()
-            except Exception:
-                pass
+        if cliente is None or not access_token:
+            return Resultado.fallo(codigo=CODIGO_SERVICIO_NO_DISPONIBLE, mensaje_usuario="Se cerró la sesión local, pero no se pudo revocar en Supabase.")
+        try:
+            # El SDK envía este JWT al endpoint /logout; scope local revoca solo esta sesión.
+            cliente.auth.admin.sign_out(access_token, scope="local")
+        except Exception:
+            return Resultado.fallo(codigo=CODIGO_SERVICIO_NO_DISPONIBLE, mensaje_usuario="Se cerró la sesión local, pero no se pudo revocar en Supabase.")
 
         return Resultado.exito(
             Confirmacion(

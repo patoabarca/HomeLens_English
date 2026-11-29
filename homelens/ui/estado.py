@@ -257,7 +257,7 @@ def cerrar_sesion_usuario(config: Optional[Any] = None) -> None:
     sesion_id = usuario_actual.sesion_id if usuario_actual else None
 
     from homelens.acceso import cerrar_sesion as ejecutar_cerrar_sesion
-    ejecutar_cerrar_sesion(sesion_id=sesion_id, config=config)
+    resultado_cierre = ejecutar_cerrar_sesion(sesion_id=sesion_id, config=config)
 
     # Limpiar todos los datos de imagen, exploración, Find It y selecciones
     limpiar_datos_exploracion()
@@ -266,7 +266,12 @@ def cerrar_sesion_usuario(config: Optional[Any] = None) -> None:
     # Descartar referencias al usuario
     st.session_state.usuario = None
     st.session_state.error_auth = None
-    st.session_state.mensaje_auth = "Has cerrado sesión correctamente. Tus datos temporales fueron descartados."
+    st.session_state.mensaje_auth = (
+        "Has cerrado sesión y tus datos temporales fueron descartados."
+        if resultado_cierre.ok else
+        "Se descartaron tus datos locales, pero no se pudo confirmar la revocación en Supabase."
+    )
+    st.session_state.pop("_solicitud_acceso", None)
     st.session_state.seccion_navegacion = "Inicio / Estado"
     st.session_state._exploraciones_demo = {}
     st.session_state._intentos_demo = {}

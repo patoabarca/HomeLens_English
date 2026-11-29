@@ -17,6 +17,7 @@ from homelens.modelos import RespuestaAcceso
 from homelens.ui.estado import inicializar_estado_sesion, cerrar_sesion_usuario, cambiar_tema
 from homelens.ui.tema import inyectar_estilos, obtener_logo_svg
 from homelens.ui.acceso import renderizar_pantalla_acceso
+from homelens.ui.navegador import identificar_navegador
 from homelens.ui.inicio import renderizar_pantalla_inicio
 from homelens.ui.captura import renderizar_pantalla_captura
 from homelens.ui.practicar import renderizar_pantalla_practicar
@@ -59,13 +60,17 @@ def main() -> None:
     # 2. Procesar retorno de OAuth (Google / Supabase) si existen parámetros en la URL
     params = st.query_params
     auth_code = params.get("code")
-    auth_state = params.get("state") or st.session_state.get("auth_state")
+    auth_state = params.get("hle_attempt")
     auth_error = params.get("error")
     auth_error_desc = params.get("error_description")
 
     if auth_code or auth_error:
+        navegador = identificar_navegador()
+        if navegador is None:
+            st.info("Comprobando el navegador para completar el ingreso…")
+            st.stop()
         st.query_params.clear()
-        st.session_state.pop("auth_state", None)
+        st.session_state.pop("_solicitud_acceso", None)
 
         resp_acceso = RespuestaAcceso(
             code=auth_code,
@@ -77,6 +82,7 @@ def main() -> None:
             respuesta_proveedor=resp_acceso,
             config=config,
             retorno_permitido=config.auth_redirect_url,
+            navegador=navegador,
         )
         if res_comp.ok and res_comp.valor is not None:
             st.session_state.usuario = res_comp.valor
