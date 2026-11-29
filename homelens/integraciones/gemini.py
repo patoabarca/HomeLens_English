@@ -33,7 +33,7 @@ from homelens.esquemas_ia import RespuestaExploracionIA, RespuestaFindItIA
 from homelens.modelos import EventoTecnico, ContextoUsuario
 from homelens.telemetria import registrar_evento
 from homelens.config import cargar_configuracion
-from homelens.limites import reservar_exploracion
+from homelens.limites import reservar_operacion
 
 
 class AdaptadorGemini:
@@ -146,11 +146,18 @@ class AdaptadorGemini:
                 operacion_id=op_id,
             )
 
-        if tipo_operacion == "analisis_exploracion_gemini" and usr is not None:
+        actividad = None
+        if tipo_operacion == "analisis_exploracion_gemini":
+            actividad = ("exploraciones", "rate_limit_exploraciones_por_minuto")
+        elif tipo_operacion == "verificacion_find_it_gemini":
+            actividad = ("Find It", "rate_limit_find_it_por_minuto")
+        elif tipo_operacion.startswith("tutor_") or tipo_operacion == "agente_tutor_gemini":
+            actividad = ("tutor", "rate_limit_tutor_por_minuto")
+        if actividad and usr is not None:
             if not cfg_res.ok or not cfg_res.valor:
-                return Resultado.fallo(codigo=CODIGO_SERVICIO_NO_DISPONIBLE, mensaje_usuario="No se pudo comprobar el límite de exploraciones.", operacion_id=op_id)
-            if not reservar_exploracion(usr.user_id, cfg_res.valor.rate_limit_exploraciones_por_minuto):
-                return Resultado.fallo(codigo=CODIGO_LIMITE_ALCANZADO, mensaje_usuario="Alcanzaste el límite de exploraciones. Esperá un minuto y volvé a intentarlo.", reintentable=True, operacion_id=op_id)
+                return Resultado.fallo(codigo=CODIGO_SERVICIO_NO_DISPONIBLE, mensaje_usuario=f"No se pudo comprobar el límite de {actividad[0]}.", operacion_id=op_id)
+            if not reservar_operacion(usr.user_id, actividad[0], getattr(cfg_res.valor, actividad[1])):
+                return Resultado.fallo(codigo=CODIGO_LIMITE_ALCANZADO, mensaje_usuario=f"Alcanzaste el límite de {actividad[0]}. Esperá un minuto y volvé a intentarlo.", reintentable=True, operacion_id=op_id)
 
         intentos = 0
         reintentos_realizados = 0

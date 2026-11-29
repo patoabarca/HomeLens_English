@@ -25,6 +25,7 @@ from homelens.integraciones.tts import (
     AdaptadorTTS, ErrorConfiguracionTTS, ErrorTiempoTTS,
 )
 from homelens.modelos import ContextoUsuario, SolicitudAudio, AudioDisponible
+from homelens.limites import reservar_operacion
 
 MAX_TEXTO_CARACTERES = 500
 MAX_TEXTO_BYTES = 2000
@@ -209,12 +210,15 @@ def obtener_audio(
                 usuario_autenticado, operacion_id, solicitud.voz, solicitud.idioma,
                 len(solicitud.texto), estado, duracion, repositorio=repositorio,
             )
-        contenido = adaptador.sintetizar(solicitud)
-        if not isinstance(contenido, bytes) or not contenido or len(contenido) > MAX_BYTES_AUDIO:
-            resultado = fallo(CODIGO_RESPUESTA_INVALIDA, "No se recibió un audio válido.", True)
+        if not reservar_operacion(usuario.user_id, "audio", config.valor.rate_limit_audio_por_minuto):
+            resultado = fallo(CODIGO_LIMITE_ALCANZADO, "Alcanzaste el límite de audio. Esperá un minuto y volvé a intentarlo.", True)
         else:
-            audio = AudioDisponible(contenido, "audio/mpeg", datetime.now(timezone.utc), False)
-            resultado = Resultado.exito(audio)
+            contenido = adaptador.sintetizar(solicitud)
+            if not isinstance(contenido, bytes) or not contenido or len(contenido) > MAX_BYTES_AUDIO:
+                resultado = fallo(CODIGO_RESPUESTA_INVALIDA, "No se recibió un audio válido.", True)
+            else:
+                audio = AudioDisponible(contenido, "audio/mpeg", datetime.now(timezone.utc), False)
+                resultado = Resultado.exito(audio)
     except ErrorConfiguracionTTS:
         resultado = fallo(CODIGO_CONFIGURACION_INVALIDA,
                           "La pronunciación todavía no está habilitada. Puedes seguir leyendo las tarjetas.")
