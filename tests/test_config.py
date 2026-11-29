@@ -5,6 +5,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 from uuid import UUID, uuid4
+from typing import get_type_hints
 
 from homelens.config import (
     cargar_configuracion,
@@ -41,6 +42,13 @@ class TestConfiguracion(unittest.TestCase):
             res = cargar_configuracion()
         self.assertTrue(res.ok)
         self.assertEqual(res.valor.gemini_model, "gemini-custom")
+
+    def test_anotaciones_publicas_se_pueden_resolver(self):
+        from homelens.analisis import analizar_exploracion
+        from homelens.modelos import ResumenProgreso
+        self.assertIn("usuario", get_type_hints(es_creador_autorizado))
+        self.assertIn("resultados_por_tipo", get_type_hints(ResumenProgreso))
+        self.assertIn("repositorio", get_type_hints(analizar_exploracion))
 
     def test_cargar_configuracion_desde_archivo_custom(self):
         with tempfile.NamedTemporaryFile("w", delete=False, suffix=".env") as f:

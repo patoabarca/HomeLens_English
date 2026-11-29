@@ -22,8 +22,7 @@ WORKDIR /app
 
 # Aprovechar la caché de capas de Docker copiando únicamente las dependencias primero
 COPY requirements.txt .
-RUN pip install --no-cache-dir --upgrade pip && \
-    pip install --no-cache-dir -r requirements.txt
+RUN pip install --no-cache-dir -r requirements.txt
 
 # Copiar únicamente el código y recursos necesarios para la ejecución
 COPY app.py .

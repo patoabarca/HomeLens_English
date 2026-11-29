@@ -20,6 +20,7 @@ client_secrets.json
 
 # Entornos virtuales y dependencias locales
 .venv/
+.venv-*/
 venv/
 env/
 ENV/

@@ -5,15 +5,22 @@ description = "Asistente educativo inteligente para el aprendizaje de inglés a 
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [
-    "streamlit>=1.65.0",
-    "pydantic>=2.7.0",
-    "python-dotenv>=1.0.1",
-    "pillow>=10.3.0",
-    "google-genai>=1.29.0",
-    "google-cloud-texttospeech>=2.16.0",
-    "supabase>=2.4.0",
-    "pytest>=8.2.0",
+    "streamlit==1.65.0",
+    "pydantic==2.13.5",
+    "python-dotenv==1.2.4",
+    "pillow==12.3.0",
+    "google-genai==2.28.0",
+    "google-cloud-texttospeech==2.37.0",
+    "supabase==2.32.0",
+    "altair==6.3.0; python_version >= '3.11'",
+    "altair>=5,<6.3; python_version < '3.11'",
+    "pandas==3.0.6; python_version >= '3.11'",
+    "pandas>=2,<3; python_version < '3.11'",
 ]
+
+[project.optional-dependencies]
+test = ["pytest==9.1.1"]
+launcher = ["psutil==7.2.2; sys_platform == 'win32'"]
 
 [build-system]
 requires = ["setuptools>=61.0"]
