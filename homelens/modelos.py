@@ -414,6 +414,19 @@ class RegistroConsumoIA:
 
 
 @dataclass(frozen=True)
+class RegistroConsumoTTS:
+    """Una solicitud real de síntesis, sin texto ni audio."""
+    operacion_id: UUID
+    user_id: UUID
+    fecha: datetime
+    voz: str
+    idioma: str
+    caracteres: int
+    estado: str
+    duracion_ms: int
+
+
+@dataclass(frozen=True)
 class ResumenConsumoIA:
     """Agregado y KPIs principales para el panel de control de consumo."""
     total_fotografias: int

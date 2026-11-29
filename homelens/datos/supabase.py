@@ -34,6 +34,7 @@ from homelens.modelos import (
     ResultadoIntento,
     Confirmacion,
     RegistroConsumoIA,
+    RegistroConsumoTTS,
     FiltroConsumoIA,
 )
 from homelens.datos.repositorio import RepositorioHomeLens
@@ -912,6 +913,53 @@ class RepositorioSupabase(RepositorioHomeLens):
     # =====================================================================
     # Panel de Consumo de IA (Gemini) — Métricas y Costos Centralizados
     # =====================================================================
+
+    def registrar_consumo_tts(self, usuario: ContextoUsuario, registro: RegistroConsumoTTS) -> Resultado[UUID]:
+        val = self._validar_contexto_usuario(usuario, "Se requiere una sesión activa para registrar consumo.")
+        if val is not None:
+            return val
+        if usuario.es_demo:
+            return Resultado.exito(registro.operacion_id)
+        if not es_creador_autorizado(usuario) or registro.user_id != usuario.user_id:
+            return Resultado.fallo(codigo=CODIGO_ACCESO_DENEGADO, mensaje_usuario="No se puede registrar este consumo.")
+        cliente = self._obtener_cliente_para_usuario(usuario)
+        if cliente is None:
+            return Resultado.fallo(codigo=CODIGO_SESION_REQUERIDA, mensaje_usuario="No hay sesión autenticada.")
+        try:
+            fila = {"operacion_id": str(registro.operacion_id), "user_id": str(usuario.user_id),
+                    "fecha": registro.fecha.isoformat(), "voz": registro.voz, "idioma": registro.idioma,
+                    "caracteres": registro.caracteres, "estado": registro.estado, "duracion_ms": registro.duracion_ms}
+            cliente.table("consumo_tts").upsert(fila, on_conflict="operacion_id", ignore_duplicates=True).execute()
+            return Resultado.exito(registro.operacion_id)
+        except Exception as e:
+            return self._traducir_error_bd(e, "No se pudo registrar el consumo de audio.")
+
+    def consultar_consumo_tts(self, usuario: ContextoUsuario, filtro: Optional[FiltroConsumoIA] = None,
+                              solo_primero: bool = False) -> Resultado[List[RegistroConsumoTTS]]:
+        val = self._validar_contexto_usuario(usuario, "Se requiere una sesión activa para consultar consumo.")
+        if val is not None:
+            return val
+        if usuario.es_demo or not es_creador_autorizado(usuario):
+            return Resultado.fallo(codigo=CODIGO_ACCESO_DENEGADO, mensaje_usuario="Acceso restringido.")
+        cliente = self._obtener_cliente_para_usuario(usuario)
+        if cliente is None:
+            return Resultado.fallo(codigo=CODIGO_SESION_REQUERIDA, mensaje_usuario="No hay sesión autenticada.")
+        try:
+            query = cliente.table("consumo_tts").select("*").order("fecha", desc=False)
+            if filtro:
+                if filtro.user_id: query = query.eq("user_id", str(filtro.user_id))
+                if filtro.estado: query = query.eq("estado", filtro.estado)
+                if filtro.fecha_desde: query = query.gte("fecha", filtro.fecha_desde.isoformat())
+                if filtro.fecha_hasta: query = query.lte("fecha", filtro.fecha_hasta.isoformat())
+            if solo_primero: query = query.limit(1)
+            filas = query.execute().data or []
+            return Resultado.exito([RegistroConsumoTTS(
+                operacion_id=UUID(str(f["operacion_id"])), user_id=UUID(str(f["user_id"])),
+                fecha=datetime.fromisoformat(str(f["fecha"])), voz=f["voz"], idioma=f["idioma"],
+                caracteres=int(f["caracteres"]), estado=f["estado"], duracion_ms=int(f["duracion_ms"]),
+            ) for f in filas])
+        except Exception as e:
+            return self._traducir_error_bd(e, "No se pudo consultar el consumo de audio.")
 
     def registrar_consumo_gemini(
         self, usuario: ContextoUsuario, registro: RegistroConsumoIA

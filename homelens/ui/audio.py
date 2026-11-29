@@ -146,7 +146,7 @@ def mostrar_controles_audio(exploracion: Exploracion, objeto: ObjetoEducativo) -
             voz=config.valor.google_tts_voice_name, velocidad=velocidad,
         )
         with st.spinner("Preparando pronunciación…"):
-            resultado = obtener_audio(contexto, solicitud, uuid4())
+            resultado = obtener_audio(contexto, solicitud, uuid4(), usuario_autenticado=usuario)
         if not resultado.ok:
             st.warning(resultado.error.mensaje_usuario)
             return

@@ -80,6 +80,7 @@ def test_panel_filtra_todas_las_secciones_por_cuenta():
         replace(registro, id=uuid4(), operacion_id=uuid4(), user_id=victoria_id,
         total_tokens=None, costo_estimado=None, metadatos={"tipo_operacion": "tutor_evaluar_respuesta_gemini"})]
     repo = Mock()
+    repo.consultar_consumo_tts.return_value = Resultado.exito([])
     repo.consultar_consumo_gemini.side_effect = lambda usuario, filtro: Resultado.exito([
         r for r in registros if (not filtro.user_id or r.user_id == filtro.user_id)
         and (not filtro.modelo or r.modelo == filtro.modelo)

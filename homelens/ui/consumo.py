@@ -8,6 +8,7 @@ estimados sin exponer datos personales, credenciales ni alterar las vistas educa
 from __future__ import annotations
 from datetime import datetime, date, timedelta, timezone
 from decimal import Decimal
+import re
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 from typing import Optional, List, Dict, Any
 from uuid import UUID, uuid4
@@ -24,6 +25,7 @@ from homelens.config import (
 from homelens.modelos import (
     ContextoUsuario,
     RegistroConsumoIA,
+    RegistroConsumoTTS,
     FiltroConsumoIA,
     ResumenConsumoIA,
 )
@@ -40,6 +42,17 @@ def formatear_fecha_argentina(dt: datetime) -> str:
     """Convierte fecha UTC a hora local de Argentina en formato 'DD/MM/YYYY · HH:MM ART'."""
     fecha_utc = dt if dt.tzinfo is not None else dt.replace(tzinfo=timezone.utc)
     return fecha_utc.astimezone(_TZ_ARGENTINA).strftime("%d/%m/%Y · %H:%M ART")
+
+
+def costo_lista_audio(registro: RegistroConsumoTTS) -> Optional[Decimal]:
+    """Precio de lista conocido para síntesis Standard exitosas, sin descontar cupos."""
+    if registro.estado != "EXITO" or not re.fullmatch(r"[a-z]{2,3}-[A-Z]{2}-Standard-[A-Z]", registro.voz or ""):
+        return None
+    return Decimal(registro.caracteres) * Decimal("0.000004")
+
+
+def formatear_costo_audio(costo: Optional[Decimal]) -> str:
+    return f"US$ {costo:.6f}".replace(".", ",") if costo is not None else "No disponible"
 
 
 TIPOS_ACTIVIDAD = {
@@ -386,6 +399,7 @@ def renderizar_pantalla_consumo(
                 - Lectura de caché de contexto: **US$ 0,15** / M tokens ($0.00000015 / token).
             * **Fórmula de salida:** `tokens_salida_facturables = candidates_token_count + thoughts_token_count`.
             * **Almacenamiento de caché:** No aplicable en consultas puntuales de imágenes sin sesiones de caché de contexto con retención horaria explícita.
+            * **Audio Standard:** tarifa de lista de US$ 0,000004 por carácter de síntesis exitosa, sin descontar el límite gratuito. [Fuente: precios de Google Cloud Text-to-Speech](https://cloud.google.com/text-to-speech/pricing?hl=es).
             """
         )
 
@@ -505,12 +519,13 @@ def renderizar_pantalla_consumo(
     # Estado vacío claro y elegante
     if not registros:
         st.divider()
-        st.info("ℹ️ No se encontraron registros de consumo para los filtros seleccionados.")
-        st.caption("Ajustá el rango de fechas o los filtros superiores para explorar otras operaciones.")
+        st.info("ℹ️ No se encontraron registros de Gemini para los filtros seleccionados.")
+        st.caption("Ajustá el rango de fechas o los filtros superiores para explorar otras operaciones de Gemini.")
         if not modo_preview:
             if st.button("🧪 Activar datos simulados para previsualizar el panel"):
                 st.session_state._preview_consumo_ficticio = True
                 st.rerun()
+        _renderizar_consumo_audio(config, repo, usuario, modo_preview, seleccion_integrante, filtro_uid_query, estado_query, fecha_desde_dt, fecha_hasta_dt, modelo_query, filtro)
         return
 
     resumen = calcular_resumen_consumo(registros)
@@ -825,3 +840,75 @@ def renderizar_pantalla_consumo(
         mime="text/csv",
         help="Descarga las operaciones filtradas en formato CSV sin incluir credenciales ni datos personales.",
     )
+
+    _renderizar_consumo_audio(config, repo, usuario, modo_preview, seleccion_integrante, filtro_uid_query, estado_query, fecha_desde_dt, fecha_hasta_dt, modelo_query, filtro)
+
+
+def _renderizar_consumo_audio(
+    config, repo, usuario, modo_preview, seleccion_integrante, filtro_uid_query,
+    estado_query, fecha_desde_dt, fecha_hasta_dt, modelo_query, filtro,
+) -> None:
+    # TTS es un proveedor distinto: no se mezcla con tokens ni costos de Gemini.
+    st.divider()
+    st.subheader("🔊 Audio de pronunciación")
+    if modo_preview:
+        base = generar_datos_simulados_consumo(config)
+        audio_todos = [RegistroConsumoTTS(operacion_id=r.operacion_id, user_id=r.user_id,
+            fecha=r.fecha, voz="en-US-Standard-C", idioma="en-US", caracteres=6 + i,
+            estado=r.estado, duracion_ms=r.duracion_ms) for i, r in enumerate(base[:3])]
+        etiquetas_preview = {r.user_id: r.integrante_etiqueta for r in base}
+        audio_inicio = min((r.fecha for r in audio_todos), default=None)
+        audio_registros = [r for r in audio_todos
+            if (seleccion_integrante == "Todos los integrantes" or etiquetas_preview.get(r.user_id) == seleccion_integrante)
+            and (not estado_query or r.estado == estado_query)
+            and (not fecha_desde_dt or r.fecha >= fecha_desde_dt)
+            and (not fecha_hasta_dt or r.fecha <= fecha_hasta_dt)]
+        st.caption("Datos de audio simulados para previsualización; no representan consumo real.")
+        audio_disponible = True
+    else:
+        audio_inicio = None
+        audio_registros = []
+        audio_disponible = False
+        if hasattr(repo, "consultar_consumo_tts"):
+            inicio_resultado = repo.consultar_consumo_tts(usuario, solo_primero=True)
+            if inicio_resultado.ok:
+                audio_disponible = True
+                audio_inicio = inicio_resultado.valor[0].fecha if inicio_resultado.valor else None
+                if seleccion_integrante == "Todos los integrantes" or filtro_uid_query is not None:
+                    audio_resultado = repo.consultar_consumo_tts(usuario, filtro=filtro)
+                    if audio_resultado.ok:
+                        audio_registros = audio_resultado.valor or []
+                    else:
+                        audio_disponible = False
+    if not audio_disponible:
+        st.warning("No se pudieron consultar los registros de audio. Verificá que la migración de TTS esté aplicada y la cuenta tenga permisos.")
+    else:
+        if audio_inicio:
+            st.caption(f"Primer registro disponible de audio: {formatear_fecha_argentina(audio_inicio)}. No hay datos anteriores registrados.")
+        else:
+            st.caption("Todavía no hay registros de audio disponibles; el historial anterior es desconocido.")
+        if modelo_query:
+            st.caption("El filtro de modelo Gemini no se aplica a Audio de pronunciación.")
+        if audio_inicio is not None:
+            costos_audio = [costo_lista_audio(r) for r in audio_registros]
+            costos_conocidos = [c for c in costos_audio if c is not None]
+            costo_audio = sum(costos_conocidos, Decimal(0)) if costos_conocidos else None
+            cols_audio = st.columns(3)
+            cols_audio[0].metric("Solicitudes de síntesis", len(audio_registros))
+            cols_audio[1].metric("Caracteres enviados", f"{sum(r.caracteres for r in audio_registros):,}".replace(",", "."))
+            cols_audio[2].metric("Costo estimado a tarifa de lista", formatear_costo_audio(costo_audio))
+            with cols_audio[2]:
+                st.caption("Límite gratuito de Google Cloud para voces Standard: 4.000.000 de caracteres por mes")
+            st.caption("Las solicitudes y caracteres incluyen llamadas fallidas; el costo de lista solo incluye síntesis exitosas Standard. Las reproducciones y los audios reutilizados de caché no agregan solicitudes.")
+            if any(r.estado == "EXITO" and costo is None for r, costo in zip(audio_registros, costos_audio)):
+                st.caption("El importe disponible es parcial: hay voces exitosas sin tarifa verificada.")
+            if audio_registros:
+                audio_detalle = pd.DataFrame([{
+                    "Fecha y hora (ART)": formatear_fecha_argentina(r.fecha),
+                    "Integrante": (etiquetas_preview.get(r.user_id, "Otro integrante") if modo_preview
+                                   else config.creadores_autorizados.get(r.user_id, "Otro integrante")),
+                    "Voz": r.voz, "Idioma": r.idioma, "Estado": r.estado,
+                    "Solicitudes": 1, "Caracteres enviados": r.caracteres,
+                    "Costo estimado a tarifa de lista": formatear_costo_audio(costo_lista_audio(r)),
+                } for r in audio_registros])
+                st.dataframe(audio_detalle, hide_index=True, width="stretch")

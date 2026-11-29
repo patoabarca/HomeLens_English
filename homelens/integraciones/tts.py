@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from time import perf_counter
 from homelens.modelos import SolicitudAudio
 
 
@@ -28,6 +29,7 @@ class AdaptadorTTS:
         self.voz = voz
         self._cliente = cliente
         self._timeout_seconds = timeout_seconds
+        self.registrar_solicitud = None
 
     def sintetizar(self, solicitud: SolicitudAudio) -> bytes:
         """Una única solicitud de texto (nunca SSML ni instrucciones)."""
@@ -43,18 +45,28 @@ class AdaptadorTTS:
         try:
             if self._cliente is None:
                 self._cliente = texttospeech.TextToSpeechClient()
-            respuesta = self._cliente.synthesize_speech(
-                input=texttospeech.SynthesisInput(text=solicitud.texto),
-                voice=texttospeech.VoiceSelectionParams(
+            entrada = texttospeech.SynthesisInput(text=solicitud.texto)
+            voz = texttospeech.VoiceSelectionParams(
                     language_code=solicitud.idioma, name=solicitud.voz,
-                ),
-                audio_config=texttospeech.AudioConfig(
+                )
+            audio_config = texttospeech.AudioConfig(
                     audio_encoding=texttospeech.AudioEncoding.MP3,
                     speaking_rate=solicitud.velocidad,
-                ),
-                timeout=self._timeout_seconds,
-                retry=None,
             )
+            inicio = perf_counter()
+            estado = "ERROR"
+            try:
+                respuesta = self._cliente.synthesize_speech(
+                    input=entrada, voice=voz, audio_config=audio_config,
+                    timeout=self._timeout_seconds, retry=None,
+                )
+                estado = "EXITO" if respuesta.audio_content else "ERROR"
+            finally:
+                if self.registrar_solicitud is not None:
+                    try:
+                        self.registrar_solicitud(estado, int((perf_counter() - inicio) * 1000))
+                    except Exception:
+                        pass
             return respuesta.audio_content
         except (DefaultCredentialsError, RefreshError, PermissionDenied, Unauthenticated):
             raise ErrorConfiguracionTTS("Credenciales o permisos de TTS no disponibles.") from None
