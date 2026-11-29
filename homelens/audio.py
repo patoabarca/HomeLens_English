@@ -141,7 +141,9 @@ def _crear_adaptador(usuario: ContextoUsuario) -> AdaptadorTTS:
     if (
         os.getenv("GOOGLE_TTS_ENABLED", "false").strip().lower() != "true"
         or os.getenv("APP_ENV", "development").strip().lower() in {"test", "testing"}
-        or usuario.es_demo or usuario.sesion_id == "local_demo_session"
+        or ((usuario.es_demo or usuario.sesion_id == "local_demo_session")
+            and not (os.getenv("APP_ENV", "development").strip().lower() == "development"
+                     and os.getenv("ALLOW_DEMO_PAID_SERVICES", "false").strip().lower() in {"true", "1", "yes"}))
     ):
         raise ErrorConfiguracionTTS("TTS real deshabilitado.")
     return AdaptadorTTS()

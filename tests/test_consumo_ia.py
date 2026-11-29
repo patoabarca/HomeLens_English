@@ -280,6 +280,10 @@ class TestConsumoIA(unittest.TestCase):
             ]
         )
 
+        mock_order.order.return_value = mock_order
+        mock_order.limit.return_value = mock_order
+        mock_order.or_.return_value = mock_order
+        mock_order.execute.side_effect = [mock_order.execute.return_value, MagicMock(data=[])]
         repo = RepositorioSupabase(cliente_supabase=mock_client)
         res = repo.consultar_consumo_gemini(self.usuario_patricia)
 
@@ -760,6 +764,10 @@ class TestCompatibilidadContratoPythonSQL(unittest.TestCase):
 
         # 2. Lectura (Deserialización simulando respuesta de PostgREST)
         mock_order.execute.return_value = MagicMock(data=[fila_serializada])
+        mock_order.order.return_value = mock_order
+        mock_order.limit.return_value = mock_order
+        mock_order.or_.return_value = mock_order
+        mock_order.execute.side_effect = [mock_order.execute.return_value, MagicMock(data=[])]
 
         res_read = repo.consultar_consumo_gemini(self.usuario_patricia)
         self.assertTrue(res_read.ok)
@@ -843,6 +851,10 @@ class TestCompatibilidadContratoPythonSQL(unittest.TestCase):
 
         # 2. Lectura y reconstrucción
         mock_order.execute.return_value = MagicMock(data=[fila])
+        mock_order.order.return_value = mock_order
+        mock_order.limit.return_value = mock_order
+        mock_order.or_.return_value = mock_order
+        mock_order.execute.side_effect = [mock_order.execute.return_value, MagicMock(data=[])]
 
         res_read = repo.consultar_consumo_gemini(self.usuario_patricia)
         self.assertTrue(res_read.ok)

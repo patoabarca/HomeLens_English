@@ -31,6 +31,12 @@ def renderizar_pantalla_inicio(config: Configuracion) -> None:
     usuario: ContextoUsuario = st.session_state.get("usuario")
     nombre_mostrar = usuario.nombre if usuario and usuario.nombre else "estudiante"
 
+    if usuario and usuario.es_demo:
+        if config.permitir_servicios_demo:
+            st.info("Modo demo: las llamadas reales a Gemini están habilitadas si hay clave. El audio requiere además habilitar TTS y sus credenciales. El consumo demo no aparece en el panel.")
+        else:
+            st.info("Modo demo: Gemini y audio real están deshabilitados. Podés navegar y usar el tutor local con contenido disponible; analizar fotos y verificar desafíos requieren habilitar los servicios reales.")
+
     # 1. Encabezado de Bienvenida y Hero Card
     with st.container(border=True, key="tarjeta_bienvenida"):
         st.markdown(

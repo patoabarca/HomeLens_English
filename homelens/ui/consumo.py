@@ -360,6 +360,7 @@ def renderizar_pantalla_consumo(
 
     # 2. Encabezado principal y notas técnicas
     st.header("📊 Panel de Consumo de Inteligencia Artificial")
+    st.caption("Incluye solo operaciones registradas de creadores autorizados; excluye la demo y otras cuentas. Los totales reflejan los filtros activos y pueden ser parciales si faltan métricas. El filtro de modelo solo afecta a Gemini; audio usa integrante, estado y fechas.")
     col_t1, col_t2 = st.columns([3, 1.2])
     with col_t1:
         st.caption("Monitoreo de telemetría, tokens y costos operativos de Google Gemini — MVP HomeLens English")

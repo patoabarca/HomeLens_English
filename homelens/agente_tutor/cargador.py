@@ -191,6 +191,8 @@ def obtener_adaptador_gemini_tutor(
             cfg = res_cfg.valor
     if cfg is None:
         return None
+    if usuario is not None and usuario.es_demo and not getattr(cfg, "permitir_servicios_demo", False):
+        return None
     if repositorio is None and usuario is not None and not usuario.es_demo and cfg.tiene_supabase:
         from homelens.datos.supabase import RepositorioSupabase
         repositorio = RepositorioSupabase(
