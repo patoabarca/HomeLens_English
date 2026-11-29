@@ -510,9 +510,9 @@ def mostrar_exploracion(
                     co1, co2 = st.columns([3, 1], vertical_alignment="center")
                     with co1:
                         st.markdown(
-                            f"<span class='hl-card-word' style='font-size: 1.05rem;'>#{num_otro} — {obj_otro.nombre_en}</span> "
+                            f"<span class='hl-card-word' style='font-size: 1.05rem;'>#{num_otro} — {html.escape(obj_otro.nombre_en)}</span> "
                             f"<span class='hl-card-sep'>/</span> "
-                            f"<span class='hl-card-trans' style='font-size: 0.95rem;'>{obj_otro.nombre_es}</span>",
+                            f"<span class='hl-card-trans' style='font-size: 0.95rem;'>{html.escape(obj_otro.nombre_es)}</span>",
                             unsafe_allow_html=True,
                         )
                         mostrar_controles_audio(exploracion, obj_otro)
