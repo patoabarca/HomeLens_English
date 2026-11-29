@@ -7,6 +7,7 @@ gestión de imágenes temporales en memoria para HomeLens English.
 
 from __future__ import annotations
 import io
+import warnings
 from typing import Any, Optional
 from PIL import Image, ImageOps
 
@@ -14,6 +15,7 @@ from homelens.errores import Resultado, CODIGO_IMAGEN_INVALIDA
 from homelens.modelos import ImagenPreparada
 
 LIMITE_TAMANIO_BYTES_POR_DEFECTO = 10_000_000  # 10 MB (10 000 000 bytes)
+LIMITE_PIXELES_ORIGINALES = 40_000_000  # 40 megapíxeles antes de decodificar
 
 
 def preparar_imagen(
@@ -54,20 +56,31 @@ def preparar_imagen(
         limite_mb = max_bytes / 1_000_000
         return Resultado.fallo(
             codigo=CODIGO_IMAGEN_INVALIDA,
-            mensaje_usuario=f"La imagen supera el límite permitido de {limite_mb:g} MB ({max_bytes} bytes).",
+            mensaje_usuario=f"La imagen supera el límite permitido de {limite_mb:g} MB ({max_bytes} bytes). Elegí una foto más liviana o comprimila y volvé a intentar.",
             reintentable=False,
         )
 
     try:
         # 2. Abrir y verificar integridad del archivo
         buffer_entrada = io.BytesIO(contenido)
-        with Image.open(buffer_entrada) as img_raw:
+        with warnings.catch_warnings():
+            warnings.simplefilter("error", Image.DecompressionBombWarning)
+            img_raw_abierta = Image.open(buffer_entrada)
+        with img_raw_abierta as img_raw:
             # Comprobar formato detectado por la cabecera real
             formato_origen = img_raw.format
             if formato_origen not in ("JPEG", "PNG", "MPO"):
                 return Resultado.fallo(
                     codigo=CODIGO_IMAGEN_INVALIDA,
                     mensaje_usuario=f"Formato no admitido ('{formato_origen or 'desconocido'}'). Solo se admiten imágenes en formato JPEG y PNG.",
+                    reintentable=False,
+                )
+
+            ancho_original, alto_original = img_raw.size
+            if ancho_original * alto_original > LIMITE_PIXELES_ORIGINALES:
+                return Resultado.fallo(
+                    codigo=CODIGO_IMAGEN_INVALIDA,
+                    mensaje_usuario="La foto supera el límite de 40 megapíxeles. Reducí su resolución o elegí otra foto y volvé a intentar.",
                     reintentable=False,
                 )
 
@@ -151,6 +164,12 @@ def preparar_imagen(
             )
             return Resultado.exito(preparada)
 
+    except (Image.DecompressionBombError, Image.DecompressionBombWarning):
+        return Resultado.fallo(
+            codigo=CODIGO_IMAGEN_INVALIDA,
+            mensaje_usuario="La foto supera el límite de 40 megapíxeles. Reducí su resolución o elegí otra foto y volvé a intentar.",
+            reintentable=False,
+        )
     except Exception:
         return Resultado.fallo(
             codigo=CODIGO_IMAGEN_INVALIDA,

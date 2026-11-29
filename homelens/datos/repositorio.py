@@ -40,7 +40,7 @@ class RepositorioHomeLens(ABC):
 
     @abstractmethod
     def listar_exploraciones(
-        self, usuario: ContextoUsuario, limite: int = 50
+        self, usuario: ContextoUsuario, limite: Optional[int] = 50
     ) -> Resultado[List[ResumenExploracion]]:
         """Lista las exploraciones previas guardadas por el usuario."""
         pass

@@ -36,6 +36,8 @@ Las frases pueden escucharse a velocidad normal (1,0×), lenta (0,8×, predeterm
 5. Escuchar la pronunciación, practicar con el tutor o resolver los cuestionarios. En **Practicar** también están Find It y Mi Progreso.
 6. Pulsar **Guardar** para conservar el contenido y recuperarlo desde el historial. Los intentos de práctica se registran al completar las actividades cuando el repositorio está disponible.
 
+Las fotos JPEG o PNG, subidas o tomadas con cámara tanto en Exploración como en Find It, admiten hasta 10 MB por defecto (`MAX_IMAGE_SIZE_BYTES`) y 40 megapíxeles originales. El límite de píxeles admite resoluciones habituales de 12 y 24 MP; una foto de 48 MP debe reducirse antes de cargarla. Las fotos válidas se ajustan a un máximo de 1280 píxeles por lado para el análisis.
+
 El guardado es una acción del usuario. Recuperar una exploración no vuelve a analizarla con Gemini. La fotografía original no se recupera porque no se guarda en el historial.
 
 ## Tecnologías y organización

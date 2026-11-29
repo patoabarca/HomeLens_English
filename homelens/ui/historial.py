@@ -71,7 +71,7 @@ def renderizar_pantalla_historial(config: Configuracion) -> None:
         almacen_intentos_demo=st.session_state.get("_intentos_demo"),
     )
 
-    res_listado = repo.listar_exploraciones(usuario=usuario, limite=30)
+    res_listado = repo.listar_exploraciones(usuario=usuario, limite=None)
     if not res_listado.ok:
         st.error(f"❌ {res_listado.error.mensaje_usuario if res_listado.error else 'Error al cargar el historial.'}")
         return

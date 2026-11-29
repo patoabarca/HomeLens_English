@@ -48,6 +48,9 @@ class MockSupabaseQuery:
         self._filters: List[tuple] = []
         self._order_field: str = ""
         self._order_desc: bool = False
+        self._orders = []
+        self._cursor = None
+        self._desde = None
         self._limit_val: int = 0
         self._insert_data: Any = None
         self.simular_error_conexion = False
@@ -70,6 +73,17 @@ class MockSupabaseQuery:
     def order(self, column: str, desc: bool = False):
         self._order_field = column
         self._order_desc = desc
+        self._orders.append((column, desc))
+        return self
+
+    def gte(self, column: str, value: str):
+        self._desde = (column, value)
+        return self
+
+    def or_(self, filtro: str):
+        fecha, resto = filtro.split('.lt."', 1)
+        valor, resto = resto.split('"', 1)
+        self._cursor = (fecha, valor, resto.rsplit("id.lt.", 1)[1].rstrip(")"))
         return self
 
     def limit(self, count: int):
@@ -103,9 +117,16 @@ class MockSupabaseQuery:
                         match = False
                         break
                 if match:
+                    if self._desde and str(row.get(self._desde[0], "")) < self._desde[1]:
+                        continue
+                    if self._cursor and (str(row[self._cursor[0]]), str(row["id"])) >= (self._cursor[1], self._cursor[2]):
+                        continue
                     results.append(dict(row))
 
-            if self._order_field:
+            if self._orders:
+                for campo, desc in reversed(self._orders):
+                    results.sort(key=lambda r: str(r.get(campo, "")), reverse=desc)
+            elif self._order_field:
                 results.sort(
                     key=lambda r: r.get(self._order_field, ""),
                     reverse=self._order_desc,

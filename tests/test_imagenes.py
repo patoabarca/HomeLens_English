@@ -1,7 +1,10 @@
 """Pruebas unitarias para el módulo M2 de preparación y validación de imágenes."""
 
 import io
+import struct
 import unittest
+import zlib
+from unittest.mock import patch
 from PIL import Image
 from PIL.ExifTags import TAGS
 
@@ -70,6 +73,17 @@ class TestImagenes(unittest.TestCase):
         self.assertIsNotNone(res.error)
         self.assertEqual(res.error.codigo, CODIGO_IMAGEN_INVALIDA)
         self.assertIn("supera el límite", res.error.mensaje_usuario)
+
+    def test_limite_pixeles_antes_de_decodificar(self):
+        # Cambiar solo IHDR produce una cabecera ligera de 48 MP sin reservar esa imagen.
+        contenido = bytearray(self._crear_imagen_bytes(formato="PNG", dimensiones=(10, 10)))
+        contenido[16:24] = struct.pack(">II", 8000, 6000)
+        contenido[29:33] = struct.pack(">I", zlib.crc32(contenido[12:29]) & 0xffffffff)
+        with patch("PIL.PngImagePlugin.PngImageFile.load", side_effect=AssertionError("No debe decodificar")) as load:
+            res = preparar_imagen(bytes(contenido))
+        self.assertFalse(res.ok)
+        self.assertIn("40 megapíxeles", res.error.mensaje_usuario)
+        load.assert_not_called()
 
     def test_preparar_imagen_formato_no_admitido_gif(self):
         contenido = self._crear_imagen_bytes(formato="GIF", dimensiones=(100, 100))
