@@ -40,6 +40,9 @@ class Configuracion:
     permitir_demo_local: bool = False
     creadores_autorizados: dict[UUID, str] = field(default_factory=dict)
     permitir_servicios_demo: bool = False
+    rate_limit_find_it_por_minuto: int = 10
+    rate_limit_tutor_por_minuto: int = 20
+    rate_limit_audio_por_minuto: int = 30
 
     @property
     def tiene_gemini(self) -> bool:
@@ -109,6 +112,12 @@ def cargar_configuracion(ruta_env: Optional[str] = None) -> Resultado[Configurac
         except ValueError:
             rate_limit_exploraciones_por_minuto = 10
 
+        def _limite(nombre: str, predeterminado: int) -> int:
+            try:
+                return int(os.getenv(nombre, str(predeterminado)))
+            except ValueError:
+                return predeterminado
+
         auth_redirect_url = os.getenv("AUTH_REDIRECT_URL", f"http://localhost:{app_port}").strip()
         auth_requerida = os.getenv("AUTH_REQUIRED", "true").strip().lower() in ("true", "1", "yes")
         permitir_demo_local = (
@@ -154,6 +163,9 @@ def cargar_configuracion(ruta_env: Optional[str] = None) -> Resultado[Configurac
             max_image_size_bytes=max_image_size_bytes,
             audio_cache_ttl_seconds=audio_cache_ttl_seconds,
             rate_limit_exploraciones_por_minuto=rate_limit_exploraciones_por_minuto,
+            rate_limit_find_it_por_minuto=_limite("RATE_LIMIT_FIND_IT_POR_MINUTO", 10),
+            rate_limit_tutor_por_minuto=_limite("RATE_LIMIT_TUTOR_POR_MINUTO", 20),
+            rate_limit_audio_por_minuto=_limite("RATE_LIMIT_AUDIO_POR_MINUTO", 30),
             auth_redirect_url=auth_redirect_url,
             auth_requerida=auth_requerida,
             permitir_demo_local=permitir_demo_local,

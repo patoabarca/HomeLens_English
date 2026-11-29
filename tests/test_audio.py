@@ -29,7 +29,7 @@ def entorno(monkeypatch):
     monkeypatch.setenv("APP_ENV", "test")
     monkeypatch.setenv("GOOGLE_TTS_ENABLED", "false")
     monkeypatch.setattr(audio, "cargar_configuracion", lambda: Resultado.exito(
-        SimpleNamespace(audio_cache_ttl_seconds=60),
+        SimpleNamespace(audio_cache_ttl_seconds=60, rate_limit_audio_por_minuto=30),
     ))
     cliente = Mock()
     cliente.sintetizar.return_value = MP3

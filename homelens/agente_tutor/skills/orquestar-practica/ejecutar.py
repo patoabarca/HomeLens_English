@@ -94,6 +94,8 @@ def _decidir_accion_pedagogica(
             dec_ia: EsquemaDecisionOrquestadorIA = res_dec.valor
             accion_propuesta = dec_ia.accion_siguiente
             mensaje_transicion = (dec_ia.mensaje_transicion or "").strip()
+        elif res_dec.error and res_dec.error.codigo == CODIGO_LIMITE_ALCANZADO:
+            mensaje_transicion = res_dec.error.mensaje_usuario
 
     # Validar que la acción propuesta por Gemini respete policy.json y el estado real; si no, aplicar regla determinista
     if evaluacion.valoracion == "CORRECTA":
@@ -584,6 +586,8 @@ def ejecutar_orquestar_practica(
                 accion_pedagogica="OFRECER_PISTA",
                 resumen_observable="Tutor ofreció pista tras evaluación → dar-pista ejecutada → alumno puede reintentar",
             )
+        elif res_p.error and res_p.error.codigo == CODIGO_LIMITE_ALCANZADO:
+            estado_practica.error_actual = res_p.error.mensaje_usuario
 
     elif accion_ped == "PREPARAR_REFUERZO":
         mod_prep = cargar_ejecutor_skill("preparar-actividad", policy=policy)
@@ -597,6 +601,8 @@ def ejecutar_orquestar_practica(
             adaptador=adaptador,
             policy=policy,
         )
+        if res_ref.error and res_ref.error.codigo == CODIGO_LIMITE_ALCANZADO:
+            estado_practica.error_actual = res_ref.error.mensaje_usuario
         if res_ref.ok and res_ref.valor is not None:
             act_ref = res_ref.valor
             val_ref = validar_ids_pertenecen_a_foto(
