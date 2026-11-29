@@ -1,4 +1,4 @@
-# Imagen base oficial de Python compatible con el proyecto (Python >=3.10)
+# Imagen base oficial de Python compatible con el proyecto (Python >=3.11)
 FROM python:3.11-slim
 
 # Evitar escritura de archivos .pyc y forzar salida stdout/stderr sin buffer

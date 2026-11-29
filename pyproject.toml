@@ -3,19 +3,17 @@ name = "homelens-english"
 version = "0.1.0"
 description = "Asistente educativo inteligente para el aprendizaje de inglés a través de la exploración visual y desafíos interactivos."
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 dependencies = [
-    "streamlit==1.65.0",
+    "streamlit==1.66.1",
     "pydantic==2.13.5",
     "python-dotenv==1.2.4",
-    "pillow==12.3.0",
+    "pillow==13.0.0",
     "google-genai==2.28.0",
     "google-cloud-texttospeech==2.37.0",
     "supabase==2.32.0",
-    "altair==6.3.0; python_version >= '3.11'",
-    "altair>=5,<6.3; python_version < '3.11'",
-    "pandas==3.0.6; python_version >= '3.11'",
-    "pandas>=2,<3; python_version < '3.11'",
+    "altair==6.3.0",
+    "pandas==3.0.6",
 ]
 
 [project.optional-dependencies]

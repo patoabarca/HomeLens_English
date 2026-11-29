@@ -62,7 +62,7 @@ El código se organiza en `homelens/`, con componentes de interfaz en `homelens/
 
 ## Preparación del entorno
 
-Se necesita Git y Python 3.10 o superior para la instalación local. La imagen Docker utiliza Python 3.11. Las integraciones reales requieren conexión a internet y servicios configurados.
+Se necesita Git y Python 3.11 o superior para la instalación local. La imagen Docker utiliza Python 3.11. Las integraciones reales requieren conexión a internet y servicios configurados.
 
 Clonar el repositorio y entrar en su carpeta:
 
@@ -148,7 +148,7 @@ python -m streamlit run app.py
 
 Abrir [http://localhost:8501](http://localhost:8501).
 
-`requirements.txt` contiene las dependencias de ejecución fijadas; `requirements-local.txt` agrega `psutil` para `iniciar.bat` en Windows. El lanzador instala este último archivo. `requirements-dev.txt` agrega las herramientas de prueba. Los tres archivos se generan desde `uv.lock`, que contempla Python 3.10 o superior y marcadores por plataforma. Para actualizarlos deliberadamente con `uv` 0.13.10:
+`requirements.txt` contiene las dependencias de ejecución fijadas; `requirements-local.txt` agrega `psutil` para `iniciar.bat` en Windows. El lanzador instala este último archivo. `requirements-dev.txt` agrega las herramientas de prueba. Los tres archivos se generan desde `uv.lock`, que contempla Python 3.11 o superior y marcadores por plataforma. Para actualizarlos deliberadamente con `uv` 0.13.10:
 
 ```bash
 uv lock
