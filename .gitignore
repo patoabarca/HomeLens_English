@@ -1,5 +1,6 @@
 # Entornos virtuales y dependencias
 .venv/
+.venv-*/
 venv/
 env/
 __pycache__/

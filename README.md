@@ -146,7 +146,14 @@ python -m streamlit run app.py
 
 Abrir [http://localhost:8501](http://localhost:8501).
 
-Las dependencias declaran versiones mínimas en `requirements.txt`; no están fijadas a versiones exactas.
+`requirements.txt` contiene las dependencias de ejecución fijadas; `requirements-local.txt` agrega `psutil` para `iniciar.bat` en Windows. El lanzador instala este último archivo. `requirements-dev.txt` agrega las herramientas de prueba. Los tres archivos se generan desde `uv.lock`, que contempla Python 3.10 o superior y marcadores por plataforma. Para actualizarlos deliberadamente con `uv` 0.13.10:
+
+```bash
+uv lock
+uv export --locked --no-hashes --no-emit-project --no-header -o requirements.txt
+uv export --locked --no-hashes --no-emit-project --no-header --extra launcher -o requirements-local.txt
+uv export --locked --no-hashes --no-emit-project --no-header --extra test --extra launcher -o requirements-dev.txt
+```
 
 ## Ejecución con Docker
 
@@ -169,6 +176,7 @@ Compose publica el puerto solo en `127.0.0.1`. Si se cambia el puerto publicado,
 Desde el entorno virtual con las dependencias instaladas:
 
 ```bash
+python -m pip install -r requirements-dev.txt
 python -m pytest -v
 ```
 

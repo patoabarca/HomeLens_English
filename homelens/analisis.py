@@ -7,7 +7,8 @@ traducción a las entidades inmutables del dominio (Exploracion, ObjetoEducativo
 
 from __future__ import annotations
 from pathlib import Path
-from typing import Optional, Dict, Set
+import logging
+from typing import Optional, Dict, Set, Any
 from uuid import UUID, uuid4
 from datetime import datetime, timezone
 
@@ -36,6 +37,8 @@ from homelens.modelos import (
     EstadoAnalisis,
     EstadoFindIt,
 )
+
+logger = logging.getLogger("homelens.analisis")
 
 
 def _cargar_prompt_exploracion() -> str:
@@ -153,6 +156,7 @@ def analizar_exploracion(
                     anon_key=cfg_res.valor.supabase_anon_key,
                 )
         except Exception:
+            logger.warning("No se pudo preparar el registro de consumo de Gemini.")
             repo_efectivo = None
 
     res_ia = cliente_gemini.analizar_imagen_exploracion(
@@ -589,6 +593,7 @@ def verificar_find_it(
                     anon_key=cfg_res.valor.supabase_anon_key,
                 )
         except Exception:
+            logger.warning("No se pudo preparar el registro de consumo de Gemini.")
             repo_efectivo = None
 
     nombre_en = desafio.nombre_en.strip()

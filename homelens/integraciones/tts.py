@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from time import perf_counter
+import logging
 from homelens.modelos import SolicitudAudio
 
 
@@ -66,7 +67,7 @@ class AdaptadorTTS:
                     try:
                         self.registrar_solicitud(estado, int((perf_counter() - inicio) * 1000))
                     except Exception:
-                        pass
+                        logging.getLogger("homelens.tts").warning("No se pudo registrar el consumo de audio.")
             return respuesta.audio_content
         except (DefaultCredentialsError, RefreshError, PermissionDenied, Unauthenticated):
             raise ErrorConfiguracionTTS("Credenciales o permisos de TTS no disponibles.") from None

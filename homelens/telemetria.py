@@ -112,6 +112,8 @@ def registrar_evento(
                 metadatos={**calc.desglose, "tipo_operacion": evento.tipo_operacion},
             )
 
-            repositorio.registrar_consumo_gemini(usuario, registro)
-        except Exception as e:
-            logger.warning("Fallo silencioso al persistir métricas de consumo en repositorio: %s", e)
+            resultado = repositorio.registrar_consumo_gemini(usuario, registro)
+            if not resultado.ok:
+                logger.warning("No se pudo persistir el consumo Gemini.")
+        except Exception:
+            logger.warning("No se pudo persistir el consumo Gemini.")

@@ -7,7 +7,7 @@ sin exponer secretos ni credenciales en registros ni mensajes de error.
 from __future__ import annotations
 import os
 from dataclasses import dataclass, field
-from typing import Optional, Dict
+from typing import Optional, Dict, Any
 from uuid import UUID
 from dotenv import load_dotenv
 

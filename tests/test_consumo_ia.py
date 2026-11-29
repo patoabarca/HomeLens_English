@@ -320,6 +320,20 @@ class TestConsumoIA(unittest.TestCase):
         except Exception as e:
             self.fail(f"registrar_evento lanzó excepción no deseada: {e}")
 
+    def test_telemetria_informa_fallo_devuelto_sin_exponer_datos(self) -> None:
+        repo = MagicMock()
+        repo.registrar_consumo_gemini.return_value = Resultado.fallo(
+            codigo="ERROR_PRUEBA", mensaje_usuario="secreto-simulado")
+        evento = EventoTecnico(
+            operacion_id=uuid4(), tipo_operacion="analisis_exploracion_gemini",
+            fecha=datetime.now(timezone.utc), duracion_ms=1, estado="EXITO",
+            numero_llamadas=1, numero_reintentos=0,
+        )
+        with self.assertLogs("homelens.telemetria", level="WARNING") as logs:
+            registrar_evento(evento, repositorio=repo, usuario=self.usuario_patricia)
+        self.assertIn("No se pudo persistir el consumo Gemini", " ".join(logs.output))
+        self.assertNotIn("secreto-simulado", " ".join(logs.output))
+
     # =====================================================================
     # 4. Cálculo de Métricas y KPIs (calcular_resumen_consumo)
     # =====================================================================

@@ -12,16 +12,8 @@ if errorlevel 1 (
 )
 if errorlevel 1 goto error
 :deps
-"%PY%" -c "import streamlit, google.genai, pydantic, dotenv, PIL, supabase" >nul 2>nul
-if errorlevel 1 (
-    "%PY%" -m pip install -r requirements.txt
-    if errorlevel 1 goto error
-)
-"%PY%" -c "import psutil" >nul 2>nul
-if errorlevel 1 (
-    "%PY%" -m pip install psutil
-    if errorlevel 1 goto error
-)
+"%PY%" -m pip install -r requirements-local.txt
+if errorlevel 1 goto error
 "%PY%" -c "from pathlib import Path; import sys; exec(Path(sys.argv[1]).read_text(encoding='ascii').split('\n# LAUNCHER_PYTHON\n',1)[1])" "%~f0"
 if errorlevel 1 goto error
 set "AUTH_REDIRECT_URL=http://localhost:8501"
