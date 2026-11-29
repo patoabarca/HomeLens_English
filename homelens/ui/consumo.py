@@ -42,6 +42,42 @@ def formatear_fecha_argentina(dt: datetime) -> str:
     return fecha_utc.astimezone(_TZ_ARGENTINA).strftime("%d/%m/%Y · %H:%M ART")
 
 
+TIPOS_ACTIVIDAD = {
+    "analisis_exploracion_gemini": ("Exploración de fotos", "Análisis de exploración"),
+    "verificacion_find_it_gemini": ("Verificaciones de Find It", "Verificación de imagen"),
+    "tutor_preparar_actividad_gemini": ("Agente Tutor", "Preparar actividades"),
+    "tutor_evaluar_respuesta_gemini": ("Agente Tutor", "Evaluar respuestas"),
+    "tutor_orquestar_decision_gemini": ("Agente Tutor", "Decidir cómo continuar"),
+    "tutor_dar_pista_gemini": ("Agente Tutor", "Generar pistas"),
+}
+
+
+def clasificar_consumo(registro: RegistroConsumoIA) -> tuple[str, str]:
+    """Los registros anteriores sin tipo no pueden atribuirse a una actividad."""
+    tipo = (registro.metadatos or {}).get("tipo_operacion")
+    return TIPOS_ACTIVIDAD.get(tipo, ("Sin clasificar", "Sin clasificar"))
+
+
+def desglosar_consumo(registros: List[RegistroConsumoIA]) -> List[dict]:
+    """Suma solo datos informados y muestra la cobertura de cada subtotal."""
+    grupos: dict[tuple[str, str], list[RegistroConsumoIA]] = {}
+    for registro in registros:
+        grupos.setdefault(clasificar_consumo(registro), []).append(registro)
+    filas = []
+    for (actividad, detalle), items in grupos.items():
+        tokens = [r.total_tokens for r in items if r.total_tokens is not None]
+        costos = [r.costo_estimado for r in items if r.costo_estimado is not None]
+        filas.append({
+            "Actividad": actividad, "Detalle": detalle,
+            "Llamadas": sum(r.numero_llamadas for r in items),
+            "Tokens informados": sum(tokens) if tokens else None,
+            "Costo estimado (US$)": sum(costos, Decimal(0)) if costos else None,
+            "Operaciones": len(items), "Tokens sin informar": len(items) - len(tokens),
+            "Costos sin informar": len(items) - len(costos),
+        })
+    return filas
+
+
 def calcular_resumen_consumo(registros: List[RegistroConsumoIA]) -> ResumenConsumoIA:
     """Calcula agregados y promedios para las tarjetas de KPI del panel.
 
@@ -54,7 +90,7 @@ def calcular_resumen_consumo(registros: List[RegistroConsumoIA]) -> ResumenConsu
     - Costo acumulado: suma de costos estimados conocidos sin convertir faltantes en cero.
     - Costo promedio por foto: costo de fotografías exitosas dividido por la cantidad de fotos exitosas con costo.
     """
-    fotos_exitosas = [r for r in registros if r.estado == "EXITO"]
+    fotos_exitosas = [r for r in registros if r.estado == "EXITO" and (r.metadatos or {}).get("tipo_operacion") == "analisis_exploracion_gemini"]
     total_fotos = len(fotos_exitosas)
     total_solicitudes = sum(r.numero_llamadas for r in registros)
     total_reintentos = sum(r.numero_reintentos for r in registros)
@@ -71,7 +107,7 @@ def calcular_resumen_consumo(registros: List[RegistroConsumoIA]) -> ResumenConsu
     costo_fotos = sum((r.costo_estimado for r in fotos_con_costo), Decimal("0.000000"))
 
     costo_promedio: Optional[Decimal] = None
-    if len(fotos_con_costo) > 0 and costo_fotos > Decimal("0"):
+    if fotos_con_costo:
         costo_promedio = (costo_fotos / Decimal(len(fotos_con_costo))).quantize(Decimal("0.000001"))
 
     return ResumenConsumoIA(
@@ -159,7 +195,7 @@ def generar_datos_simulados_consumo(config: Configuracion) -> List[RegistroConsu
                 tarifa_version=calc.tarifa_version,
                 costo_estimado=calc.costo_estimado,
                 integrante_etiqueta=nombre,
-                metadatos=calc.desglose,
+                metadatos={**calc.desglose, "tipo_operacion": "analisis_exploracion_gemini"},
             )
         )
     return simulados
@@ -191,7 +227,7 @@ def renderizar_pantalla_consumo(
         """
         <style>
         /* Ajuste uniforme y profesional para tarjetas KPI */
-        [data-testid="stMetric"] {
+        .st-key-consumo_kpis [data-testid="stMetric"] {
             background-color: #F8FAFC;
             border: 1px solid #E2E8F0;
             border-radius: 10px;
@@ -200,20 +236,82 @@ def renderizar_pantalla_consumo(
             min-height: 110px;
             display: flex;
             flex-direction: column;
-            justify-content: center;
+            justify-content: flex-start;
+            height: 100%;
         }
-        [data-testid="stMetricLabel"] {
-            font-size: 0.82rem !important;
+        .st-key-consumo_kpis [data-testid="stMetricLabel"] {
+            min-height: 48px;
+            grid-template-columns: auto auto !important;
+            justify-content: center !important;
+            align-items: center !important;
+            text-align: center;
+        }
+        .st-key-consumo_kpis [data-testid="stMetricLabel"] p,
+        .st-key-consumo_kpis [data-testid="stMetricLabel"] span {
+            font-size: 19px !important;
             font-weight: 600 !important;
-            color: #475569 !important;
-            margin-bottom: 2px;
+            line-height: 1.25 !important;
+            color: #1E3A5F !important;
         }
-        [data-testid="stMetricValue"] {
+        .st-key-consumo_kpis [data-testid="stMetricValue"] {
             font-size: 1.45rem !important;
             font-weight: 700 !important;
             color: #0F172A !important;
         }
-        [data-testid="stMetricDelta"] {
+        .st-key-consumo_kpis [data-testid="stHorizontalBlock"] {
+            display: grid !important;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            grid-auto-rows: 1fr;
+            gap: 1rem;
+        }
+        .st-key-consumo_kpis [data-testid="stColumn"] { width: auto !important; min-width: 0 !important; }
+        .st-key-consumo_kpis [data-testid="stColumn"] > div,
+        .st-key-consumo_kpis [data-testid="stColumn"] [data-testid="stVerticalBlock"],
+        .st-key-consumo_kpis [data-testid="stColumn"] [data-testid="stElementContainer"] {
+            height: 100%;
+        }
+        .st-key-consumo_kpis [data-testid="stMetric"] > div:first-child {
+            display: grid;
+            grid-template-rows: minmax(48px, auto) minmax(2em, auto) minmax(1.5em, auto);
+            justify-items: center;
+            align-items: center;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+        }
+        .st-key-consumo_kpis [data-testid="stMetricValue"] {
+            text-align: center;
+        }
+        .st-key-consumo_kpis [data-testid="stMetric"] > div:first-child > div:nth-child(3) {
+            justify-content: center;
+        }
+        .st-key-consumo_kpis [data-testid="stMetricLabel"],
+        .st-key-consumo_kpis [data-testid="stMetricValue"],
+        .st-key-consumo_kpis [data-testid="stMetricLabel"] *,
+        .st-key-consumo_kpis [data-testid="stMetricValue"] * {
+            white-space: normal !important;
+            overflow: visible !important;
+            text-overflow: clip !important;
+            overflow-wrap: anywhere;
+        }
+        @media (min-width: 641px) and (max-width: 1000px) {
+            .st-key-consumo_kpis [data-testid="stHorizontalBlock"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+        @media (max-width: 640px) {
+            .st-key-consumo_kpis [data-testid="stHorizontalBlock"] { grid-template-columns: 1fr; }
+        }
+        .st-key-consumo_filtros [data-testid="stWidgetLabel"] p,
+        .st-key-consumo_filtros [data-testid="stWidgetLabel"] span {
+            font-size: 17px !important;
+            font-weight: 600 !important;
+            line-height: 1.3 !important;
+            color: #1E3A5F !important;
+        }
+        .st-key-consumo_filtros [data-testid="stSelectbox"] [data-baseweb="select"] *,
+        .st-key-consumo_filtros [data-testid="stDateInput"] input {
+            font-weight: 400 !important;
+        }
+        .st-key-consumo_kpis [data-testid="stMetricDelta"] {
             font-size: 0.75rem !important;
         }
         /* Contenedores de aviso de previsualización */
@@ -301,7 +399,8 @@ def renderizar_pantalla_consumo(
 
     # 4. Filtros interactivos en panel superior
     st.subheader("🔍 Filtros de Consulta")
-    col_f1, col_f2, col_f3, col_f4 = st.columns([1.5, 1.2, 1.2, 1.5])
+    with st.container(key="consumo_filtros"):
+        col_f1, col_f2, col_f3, col_f4 = st.columns([1.5, 1.2, 1.2, 1.5])
 
     # Opciones de integrantes: incluye a los tres creadores del proyecto
     opciones_integrantes = ["Todos los integrantes", "Patricia", "Lucas", "Victoria"]
@@ -391,6 +490,8 @@ def renderizar_pantalla_consumo(
             if fecha_hasta_dt and r.fecha > fecha_hasta_dt:
                 continue
             registros.append(r)
+    elif seleccion_integrante != "Todos los integrantes" and filtro_uid_query is None:
+        registros = []
     else:
         with st.spinner("Consultando registros de consumo en Supabase..."):
             res_consumo = repo.consultar_consumo_gemini(usuario=usuario, filtro=filtro)
@@ -418,7 +519,8 @@ def renderizar_pantalla_consumo(
 
     # 6. Tarjetas de Indicadores Principales (KPIs)
     st.subheader("📌 Indicadores Principales")
-    kpi1, kpi2, kpi3, kpi4, kpi5, kpi6 = st.columns(6)
+    with st.container(key="consumo_kpis"):
+        kpi1, kpi2, kpi3, kpi4, kpi5, kpi6 = st.columns(6)
 
     with kpi1:
         st.metric(
@@ -439,21 +541,21 @@ def renderizar_pantalla_consumo(
     with kpi3:
         st.metric(
             label="🪙 Tokens Consumidos",
-            value=f"{resumen.total_tokens:,}".replace(",", "."),
+            value=(f"{resumen.total_tokens:,}".replace(",", ".") if any(r.total_tokens is not None for r in registros) else "N/D"),
             help="Total acumulado de tokens de entrada (prompt), respuesta generada y razonamiento.",
         )
 
     with kpi4:
         st.metric(
             label="💵 Costo Acumulado",
-            value=f"US$ {float(resumen.costo_acumulado):.4f}",
+            value=(f"US$ {resumen.costo_acumulado:.6f}" if any(r.costo_estimado is not None for r in registros) else "N/D"),
             help="Suma de los costos estimados conocidos calculados según tarifas oficiales por millón de tokens.",
         )
 
     with kpi5:
-        promedio_str = f"US$ {float(resumen.costo_promedio_por_foto):.4f}" if resumen.costo_promedio_por_foto else "N/D"
+        promedio_str = f"US$ {resumen.costo_promedio_por_foto:.6f}" if resumen.costo_promedio_por_foto is not None else "N/D"
         st.metric(
-            label="🎯 Costo Prom./Foto",
+            label="🎯 Costo promedio por foto",
             value=promedio_str,
             help="Costo acumulado dividido exclusivamente entre las fotografías analizadas con éxito con costo conocido.",
         )
@@ -467,6 +569,29 @@ def renderizar_pantalla_consumo(
             help="Operaciones de análisis que finalizaron con error (ej. cuota excedida 429, facturación 402 o indisponibilidad 503).",
         )
 
+    faltan_tokens = sum(r.total_tokens is None for r in registros)
+    faltan_costos = sum(r.costo_estimado is None for r in registros)
+    if faltan_tokens or faltan_costos:
+        st.caption(f"Totales conocidos: {faltan_tokens} operación(es) sin tokens y {faltan_costos} sin costo informado. N/D indica dato no disponible.")
+
+    st.subheader("Consumo por actividad")
+    filas = desglosar_consumo(registros)
+    resumen_actividades = []
+    for actividad in ("Exploración de fotos", "Agente Tutor", "Verificaciones de Find It", "Sin clasificar"):
+        items = [r for r in registros if clasificar_consumo(r)[0] == actividad]
+        if items:
+            tokens = [r.total_tokens for r in items if r.total_tokens is not None]
+            costos = [r.costo_estimado for r in items if r.costo_estimado is not None]
+            resumen_actividades.append({"Actividad": actividad, "Llamadas": sum(r.numero_llamadas for r in items),
+                "Tokens informados": str(sum(tokens)) if tokens else "N/D",
+                "Costo estimado (US$)": f"{sum(costos, Decimal(0)):.6f}" if costos else "N/D",
+                "Operaciones sin tokens": len(items) - len(tokens), "Operaciones sin costo": len(items) - len(costos)})
+    st.dataframe(pd.DataFrame(resumen_actividades), hide_index=True, width="stretch")
+    tutor_filas = [fila for fila in filas if fila["Actividad"] == "Agente Tutor"]
+    if tutor_filas:
+        with st.expander("Desglose del Agente Tutor"):
+            st.dataframe(pd.DataFrame([{**fila, "Tokens informados": str(fila["Tokens informados"]) if fila["Tokens informados"] is not None else "N/D", "Costo estimado (US$)": f"{fila['Costo estimado (US$)']:.6f}" if fila["Costo estimado (US$)"] is not None else "N/D"} for fila in tutor_filas]), hide_index=True, width="stretch")
+
     st.divider()
 
     # 7. Visualizaciones Gráficas
@@ -475,7 +600,7 @@ def renderizar_pantalla_consumo(
     # Preparar DataFrame para visualización
     datos_df = []
     for r in registros:
-        costo_flt = float(r.costo_estimado) if r.costo_estimado is not None else 0.0
+        costo_flt = float(r.costo_estimado) if r.costo_estimado is not None else None
         costo_texto = f"US$ {float(r.costo_estimado):.6f}" if r.costo_estimado is not None else "N/D"
         fecha_art = r.fecha.astimezone(_TZ_ARGENTINA) if r.fecha.tzinfo else r.fecha
         datos_df.append(
@@ -484,7 +609,9 @@ def renderizar_pantalla_consumo(
                 "Fecha_Dia_Sort": fecha_art.strftime("%Y-%m-%d"),
                 "Fecha_Corta": fecha_art.strftime("%d/%m"),
                 "Fecha_Completa": fecha_art.strftime("%d/%m/%Y"),
-                "Integrante": r.integrante_etiqueta or "Desconocido",
+                "Integrante": r.integrante_etiqueta if modo_preview else config.creadores_autorizados.get(r.user_id, "Otro integrante"),
+                "Actividad": clasificar_consumo(r)[0],
+                "Detalle_Actividad": clasificar_consumo(r)[1],
                 "Modelo": r.modelo,
                 "Estado_Tecnico": r.estado,
                 "Estado_Display": "🟢 Éxito" if r.estado == "EXITO" else "🔴 Error",
@@ -494,7 +621,7 @@ def renderizar_pantalla_consumo(
                 "Entrada": r.prompt_tokens or 0,
                 "Salida": r.candidates_tokens or 0,
                 "Razonamiento": r.thoughts_tokens or 0,
-                "Total_Tokens": r.total_tokens or 0,
+                "Total_Tokens": r.total_tokens,
                 "Entrada_Display": str(r.prompt_tokens) if r.prompt_tokens is not None else "N/D",
                 "Salida_Display": str(r.candidates_tokens) if r.candidates_tokens is not None else "N/D",
                 "Razonamiento_Display": str(r.thoughts_tokens) if r.thoughts_tokens is not None else "N/D",
@@ -515,10 +642,10 @@ def renderizar_pantalla_consumo(
         st.markdown("**Costo Estimado Diario (US$)**")
         df_costo_dia = (
             df.groupby(["Fecha_Dia_Sort", "Fecha_Corta", "Fecha_Completa"], as_index=False)
-            .agg(Costo_USD=("Costo_USD", "sum"), Operaciones=("Estado_Tecnico", "count"))
+            .agg(Costo_USD=("Costo_USD", lambda s: s.sum(min_count=1)), Operaciones=("Estado_Tecnico", "count"))
             .sort_values("Fecha_Dia_Sort")
         )
-        df_costo_dia["Costo_Tooltip"] = df_costo_dia["Costo_USD"].apply(lambda v: f"US$ {v:.6f}")
+        df_costo_dia["Costo_Tooltip"] = df_costo_dia["Costo_USD"].apply(lambda v: f"US$ {v:.6f}" if pd.notna(v) else "N/D")
 
         chart_costo = (
             alt.Chart(df_costo_dia)
@@ -540,10 +667,10 @@ def renderizar_pantalla_consumo(
         st.markdown("**Tokens Consumidos por Día**")
         df_tokens_dia = (
             df.groupby(["Fecha_Dia_Sort", "Fecha_Corta", "Fecha_Completa"], as_index=False)
-            .agg(Total_Tokens=("Total_Tokens", "sum"), Operaciones=("Estado_Tecnico", "count"))
+            .agg(Total_Tokens=("Total_Tokens", lambda s: s.sum(min_count=1)), Operaciones=("Estado_Tecnico", "count"))
             .sort_values("Fecha_Dia_Sort")
         )
-        df_tokens_dia["Tokens_Tooltip"] = df_tokens_dia["Total_Tokens"].apply(lambda v: f"{v:,}".replace(",", ".") + " tokens")
+        df_tokens_dia["Tokens_Tooltip"] = df_tokens_dia["Total_Tokens"].apply(lambda v: f"{int(v):,}".replace(",", ".") + " tokens" if pd.notna(v) else "N/D")
 
         chart_tokens = (
             alt.Chart(df_tokens_dia)
@@ -596,9 +723,9 @@ def renderizar_pantalla_consumo(
         if seleccion_integrante == "Todos los integrantes":
             df_integrante = (
                 df.groupby("Integrante", as_index=False)
-                .agg(Costo_USD=("Costo_USD", "sum"), Operaciones=("Estado_Tecnico", "count"))
+                .agg(Costo_USD=("Costo_USD", lambda s: s.sum(min_count=1)), Operaciones=("Estado_Tecnico", "count"))
             )
-            df_integrante["Costo_Tooltip"] = df_integrante["Costo_USD"].apply(lambda v: f"US$ {v:.6f}")
+            df_integrante["Costo_Tooltip"] = df_integrante["Costo_USD"].apply(lambda v: f"US$ {v:.6f}" if pd.notna(v) else "N/D")
 
             chart_integrante = (
                 alt.Chart(df_integrante)
@@ -616,7 +743,8 @@ def renderizar_pantalla_consumo(
             )
             st.altair_chart(chart_integrante, use_container_width=True)
         else:
-            costo_filtrado = df["Costo_USD"].sum()
+            costo_filtrado = df["Costo_USD"].sum(min_count=1)
+            costo_filtrado_texto = f"US$ {costo_filtrado:.6f}" if pd.notna(costo_filtrado) else "N/D"
             ops_filtradas = len(df)
             ops_ok = sum(df["Es_Exito"])
             ops_err = sum(df["Es_Error"])
@@ -625,7 +753,7 @@ def renderizar_pantalla_consumo(
                 <div class="tarjeta-vista-individual">
                     <h4 style="margin: 0 0 10px 0; font-size: 1.05rem;">👤 Vista Individual: {seleccion_integrante}</h4>
                     <p style="margin: 0 0 6px 0; opacity: 0.9; font-size: 0.95rem;">
-                        Costo acumulado filtrado: <strong>US$ {costo_filtrado:.6f}</strong>
+                        Costo acumulado filtrado: <strong>{costo_filtrado_texto}</strong>
                     </p>
                     <p style="margin: 0 0 14px 0; opacity: 0.9; font-size: 0.95rem;">
                         Operaciones registradas: <strong>{ops_filtradas}</strong> ({ops_ok} exitosas, {ops_err} con error)
@@ -644,7 +772,7 @@ def renderizar_pantalla_consumo(
     st.subheader("📋 Registro Detallado de Operaciones")
 
     st.info(
-        "ℹ️ **Interpretación del registro:** Cada fila representa una operación de análisis registrada, "
+        "ℹ️ **Interpretación del registro:** Cada fila representa una operación registrada, "
         "con su consumo de tokens, reintentos y costo estimado. Las llamadas individuales pueden ser mayores "
         "que las operaciones debido a los reintentos.",
         icon="ℹ️",
@@ -654,6 +782,8 @@ def renderizar_pantalla_consumo(
         [
             "Fecha_Hora",
             "Integrante",
+            "Actividad",
+            "Detalle_Actividad",
             "Modelo",
             "Estado_Display",
             "Entrada_Display",
@@ -661,12 +791,14 @@ def renderizar_pantalla_consumo(
             "Razonamiento_Display",
             "Total_Display",
             "Reintentos",
+            "Llamadas",
             "Costo_Texto",
         ]
     ].rename(
         columns={
             "Fecha_Hora": "Fecha y Hora (ART)",
             "Integrante": "Integrante",
+            "Detalle_Actividad": "Tipo de operación",
             "Modelo": "Modelo Gemini",
             "Estado_Display": "Estado",
             "Entrada_Display": "Tokens Entrada",
