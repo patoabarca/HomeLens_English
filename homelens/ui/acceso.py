@@ -113,8 +113,7 @@ def renderizar_pantalla_acceso(config: Configuracion) -> None:
     with st.expander("🔒 Privacidad, seguridad y tratamiento de tus fotos", expanded=False):
         st.markdown(
             """
-            - **Tratamiento temporal:** Tus fotografías se analizan en la memoria volátil de tu sesión y **nunca** se guardan en el servidor.
+            - **Tus fotos:** Al analizar o verificar una foto, HomeLens puede enviarla a Google Gemini para identificar o comprobar los objetos que aparecen en ella.
             - **Identidad protegida:** El acceso con Google solo verifica tu identidad de manera segura.
-            - **Control total:** Al cerrar sesión o salir de la aplicación, todas las imágenes y datos temporales se descartan por completo.
             """
         )

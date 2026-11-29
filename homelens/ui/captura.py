@@ -129,16 +129,6 @@ def renderizar_pantalla_captura(config: Configuracion) -> None:
         if foto_camara is not None:
             bytes_capturados = foto_camara.getvalue()
 
-    # Aviso de privacidad visible cercano al control de carga
-    st.markdown(
-        """
-        <div style="font-size: 0.85rem; opacity: 0.8; margin-top: 0.5rem; margin-bottom: 1.25rem;">
-            🔒 <strong>Privacidad:</strong> Tu foto se procesa únicamente en la memoria temporal de tu sesión y nunca se almacena en el servidor.
-        </div>
-        """,
-        unsafe_allow_html=True,
-    )
-
     # 3. Registro y Auto-preparación al recibir la imagen
     if bytes_capturados is not None:
         registrar_nueva_imagen(bytes_capturados, nuevo_origen)
@@ -190,8 +180,7 @@ def renderizar_pantalla_captura(config: Configuracion) -> None:
                         "pronunciación y oraciones de práctica en inglés."
                     )
 
-                    st.markdown("<div style='height: 10px;'></div>", unsafe_allow_html=True)
-
+                    st.caption("Al tocar ‘Analizar foto con IA’, HomeLens enviará la imagen a Google Gemini para identificar los objetos que aparecen en ella.")
                     if st.button("🔍 Analizar foto con IA", type="primary", use_container_width=True, key="btn_iniciar_analisis"):
                         _analizar_foto_preparada()
 
@@ -212,6 +201,7 @@ def renderizar_pantalla_captura(config: Configuracion) -> None:
                 )
                 col_btn_reint, col_btn_otra = st.columns(2)
                 with col_btn_reint:
+                    st.caption("Al tocar ‘Reintentar análisis’, HomeLens volverá a enviar la imagen a Google Gemini para identificar los objetos que aparecen en ella.")
                     if st.button("🔄 Reintentar análisis", type="primary", use_container_width=True, key="btn_reintentar_analisis"):
                         _analizar_foto_preparada()
                 with col_btn_otra:

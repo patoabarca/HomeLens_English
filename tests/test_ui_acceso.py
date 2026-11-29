@@ -41,6 +41,9 @@ class TestUIAcceso(unittest.TestCase):
         self.assertEqual(len(at.radio), 1)
         self.assertIn("Acceso / Ingreso", at.radio[0].options)
         self.assertFalse(any("Explora" in o for o in at.radio[0].options))
+        texto = " ".join(elemento.value for elemento in at.markdown)
+        self.assertIn("HomeLens puede enviarla a Google Gemini", texto)
+        self.assertNotIn("nunca** se guardan en el servidor", texto)
 
     def test_app_usuario_autenticado_muestra_navegacion_y_boton_cerrar_sesion(self) -> None:
         """Verifica que con usuario autenticado se desbloqueen las secciones y aparezca Cerrar sesión."""
