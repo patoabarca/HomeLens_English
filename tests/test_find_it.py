@@ -223,7 +223,7 @@ class TestVerificacionFindItParte11(unittest.TestCase):
 class TestPantallaFindItParte12(unittest.TestCase):
     """Pruebas de flujo interactivo en la pantalla Find It mediante AppTest (Parte 12)."""
 
-    def _construir_apptest(self, estado_simulado: str) -> AppTest:
+    def _construir_apptest(self, estado_simulado: str, simulacion: bool = True) -> AppTest:
         codigo = f"""
 import io
 import json
@@ -295,7 +295,7 @@ def _verificar_simulado(usuario, imagen, desafio, op_id):
     adaptador = AdaptadorGemini(cliente=cliente, max_reintentos=0)
     return verificar_find_it(usuario, imagen, desafio, op_id, adaptador=adaptador)
 
-renderizar_pantalla_find_it(cfg, verificar_fn=_verificar_simulado)
+renderizar_pantalla_find_it(cfg{', verificar_fn=_verificar_simulado' if simulacion else ''})
 """
         return AppTest.from_string(codigo)
 
@@ -309,6 +309,19 @@ renderizar_pantalla_find_it(cfg, verificar_fn=_verificar_simulado)
         prep = preparar_imagen(raw, max_bytes=5_000_000, max_dimension_px=1280).valor
         at.session_state["find_it_imagen_bytes"] = raw
         at.session_state["find_it_imagen_preparada"] = prep
+
+    def test_aviso_antes_de_verificar_en_ruta_real(self) -> None:
+        # El recorrido normal usa verificar_find_it; no se pulsa el botón ni se llama a Gemini.
+        at = self._construir_apptest("ENCONTRADO", simulacion=False)
+        at.run()
+        self._inyectar_foto(at)
+        at.run()
+        self.assertFalse(at.exception)
+        self.assertIn(
+            "Al tocar ‘Verificar Desafío’, HomeLens puede enviar la imagen a Google Gemini para comprobar si aparece el objeto buscado.",
+            [c.value for c in at.caption],
+        )
+        self.assertIsNotNone(at.button(key="btn_verificar_find_it"))
 
     def test_flujo_completo_tres_resultados_y_volver_a_intentar(self) -> None:
         for estado_esperado in ("ENCONTRADO", "NO_ENCONTRADO", "INDETERMINABLE"):

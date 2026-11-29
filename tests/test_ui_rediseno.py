@@ -214,6 +214,10 @@ class TestUIRediseno(unittest.TestCase):
                 at.session_state.error_analisis = "Fallo anterior."
                 at.run()
 
+                textos = [c.value for c in at.caption]
+                self.assertIn("Al tocar ‘Analizar foto con IA’, HomeLens enviará la imagen a Google Gemini para identificar los objetos que aparecen en ella.", textos)
+                self.assertIn("Al tocar ‘Reintentar análisis’, HomeLens volverá a enviar la imagen a Google Gemini para identificar los objetos que aparecen en ella.", textos)
+
                 at.button(key="btn_reintentar_analisis").click().run()
 
                 self.assertEqual(len(at.exception), 0)

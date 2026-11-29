@@ -301,6 +301,8 @@ def renderizar_pantalla_find_it(
         if not puede_verificar:
             st.warning("⚠️ El servicio Gemini no está configurado (`GEMINI_API_KEY`).")
 
+        if verificar_fn is None:
+            st.caption("Al tocar ‘Verificar Desafío’, HomeLens puede enviar la imagen a Google Gemini para comprobar si aparece el objeto buscado.")
         if st.button(
             "🔍 Verificar Desafío",
             type="primary",
