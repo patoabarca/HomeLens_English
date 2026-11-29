@@ -30,6 +30,18 @@ class TestConfiguracion(unittest.TestCase):
         self.assertEqual(res.valor.max_image_size_bytes, 10_000_000)
         self.assertEqual(res.valor.google_tts_language_code, "en-US")
 
+    def test_modelo_predeterminado_sin_variable(self):
+        with patch.dict(os.environ, {}, clear=True), patch("homelens.config.load_dotenv"):
+            res = cargar_configuracion()
+        self.assertTrue(res.ok)
+        self.assertEqual(res.valor.gemini_model, "gemini-3.6-flash")
+
+    def test_modelo_configurado_en_entorno_se_respeta(self):
+        with patch.dict(os.environ, {"GEMINI_MODEL": "gemini-custom"}, clear=True), patch("homelens.config.load_dotenv"):
+            res = cargar_configuracion()
+        self.assertTrue(res.ok)
+        self.assertEqual(res.valor.gemini_model, "gemini-custom")
+
     def test_cargar_configuracion_desde_archivo_custom(self):
         with tempfile.NamedTemporaryFile("w", delete=False, suffix=".env") as f:
             f.write("APP_ENV=testing\nAPP_PORT=9000\nGEMINI_MODEL=gemini-custom\n")
@@ -40,6 +52,7 @@ class TestConfiguracion(unittest.TestCase):
             self.assertTrue(res.ok)
             self.assertIsNotNone(res.valor)
             self.assertEqual(res.valor.app_port, 9000)
+            self.assertEqual(res.valor.gemini_model, "gemini-custom")
         finally:
             if os.path.exists(temp_path):
                 os.remove(temp_path)

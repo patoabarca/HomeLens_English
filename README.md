@@ -86,7 +86,7 @@ Completar en `.env`:
 ```dotenv
 APP_ENV=development
 GEMINI_API_KEY=tu_clave_gemini
-GEMINI_MODEL=gemini-2.5-flash
+GEMINI_MODEL=gemini-3.6-flash
 SUPABASE_URL=https://tu-proyecto.supabase.co
 SUPABASE_ANON_KEY=tu_clave_anon
 AUTH_REDIRECT_URL=http://localhost:8501
@@ -94,7 +94,7 @@ AUTH_REQUIRED=true
 ALLOW_DEMO_LOGIN=false
 ```
 
-`GEMINI_MODEL` es configurable. `gemini-2.5-flash` es el valor predeterminado del código revisado; el modelo efectivo depende del entorno y del acceso del proyecto de Google.
+`GEMINI_MODEL` es configurable. `gemini-3.6-flash` es el valor predeterminado cuando no se define; el modelo efectivo depende del entorno y del acceso del proyecto de Google. Una instalación existente conserva el valor configurado en su `.env`.
 
 Para configurar el acceso y el historial:
 
