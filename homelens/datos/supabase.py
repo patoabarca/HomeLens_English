@@ -945,14 +945,7 @@ class RepositorioSupabase(RepositorioHomeLens):
         if cliente is None:
             return Resultado.fallo(codigo=CODIGO_SESION_REQUERIDA, mensaje_usuario="No hay sesión autenticada.")
         try:
-            query = cliente.table("consumo_tts").select("*").order("fecha", desc=False)
-            if filtro:
-                if filtro.user_id: query = query.eq("user_id", str(filtro.user_id))
-                if filtro.estado: query = query.eq("estado", filtro.estado)
-                if filtro.fecha_desde: query = query.gte("fecha", filtro.fecha_desde.isoformat())
-                if filtro.fecha_hasta: query = query.lte("fecha", filtro.fecha_hasta.isoformat())
-            if solo_primero: query = query.limit(1)
-            filas = query.execute().data or []
+            filas = self._paginar_consumo(cliente, "consumo_tts", filtro, solo_primero=solo_primero)
             return Resultado.exito([RegistroConsumoTTS(
                 operacion_id=UUID(str(f["operacion_id"])), user_id=UUID(str(f["user_id"])),
                 fecha=datetime.fromisoformat(str(f["fecha"])), voz=f["voz"], idioma=f["idioma"],
@@ -1050,22 +1043,7 @@ class RepositorioSupabase(RepositorioHomeLens):
             )
 
         try:
-            query = cliente.table("consumo_gemini").select("*").order("fecha", desc=True)
-
-            if filtro:
-                if filtro.user_id:
-                    query = query.eq("user_id", str(filtro.user_id))
-                if filtro.modelo:
-                    query = query.eq("modelo", filtro.modelo)
-                if filtro.estado:
-                    query = query.eq("estado", filtro.estado)
-                if filtro.fecha_desde:
-                    query = query.gte("fecha", filtro.fecha_desde.isoformat())
-                if filtro.fecha_hasta:
-                    query = query.lte("fecha", filtro.fecha_hasta.isoformat())
-
-            resp = query.execute()
-            filas = resp.data or []
+            filas = self._paginar_consumo(cliente, "consumo_gemini", filtro)
 
             registros: List[RegistroConsumoIA] = []
             for f in filas:
@@ -1106,4 +1084,36 @@ class RepositorioSupabase(RepositorioHomeLens):
                 e,
                 "Error al consultar métricas de consumo desde la base de datos.",
             )
+
+    @staticmethod
+    def _paginar_consumo(cliente, tabla, filtro, solo_primero=False):
+        """Recorre por fecha e ID únicos; falla completo si alguna página falla."""
+        filas = []
+        cursor = None
+        while True:
+            query = cliente.table(tabla).select("*").order("fecha").order("operacion_id")
+            if filtro:
+                if filtro.user_id:
+                    query = query.eq("user_id", str(filtro.user_id))
+                if tabla == "consumo_gemini" and filtro.modelo:
+                    query = query.eq("modelo", filtro.modelo)
+                if filtro.estado:
+                    query = query.eq("estado", filtro.estado)
+                if filtro.fecha_desde:
+                    query = query.gte("fecha", filtro.fecha_desde.isoformat())
+                if filtro.fecha_hasta:
+                    query = query.lte("fecha", filtro.fecha_hasta.isoformat())
+            if cursor:
+                fecha, op_id = cursor
+                query = query.or_(f'fecha.gt."{fecha}",and(fecha.eq."{fecha}",operacion_id.gt.{op_id})')
+            pagina = query.limit(1 if solo_primero else 1000).execute().data or []
+            if not pagina:
+                return filas
+            nuevo = (str(pagina[-1]["fecha"]), str(UUID(str(pagina[-1]["operacion_id"]))))
+            if cursor == nuevo:
+                raise ValueError("La paginación no avanzó")
+            filas.extend(pagina)
+            if solo_primero:
+                return filas
+            cursor = nuevo
 

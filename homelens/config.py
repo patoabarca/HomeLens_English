@@ -39,6 +39,7 @@ class Configuracion:
     auth_requerida: bool = True
     permitir_demo_local: bool = False
     creadores_autorizados: dict[UUID, str] = field(default_factory=dict)
+    permitir_servicios_demo: bool = False
 
     @property
     def tiene_gemini(self) -> bool:
@@ -157,6 +158,7 @@ def cargar_configuracion(ruta_env: Optional[str] = None) -> Resultado[Configurac
             auth_requerida=auth_requerida,
             permitir_demo_local=permitir_demo_local,
             creadores_autorizados=creadores_autorizados,
+            permitir_servicios_demo=(app_env == "development" and os.getenv("ALLOW_DEMO_PAID_SERVICES", "false").strip().lower() in ("true", "1", "yes")),
         )
 
         return Resultado.exito(config)

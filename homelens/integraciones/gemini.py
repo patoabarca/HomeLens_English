@@ -32,6 +32,8 @@ from homelens.errores import (
 from homelens.esquemas_ia import RespuestaExploracionIA, RespuestaFindItIA
 from homelens.modelos import EventoTecnico, ContextoUsuario
 from homelens.telemetria import registrar_evento
+from homelens.config import cargar_configuracion
+from homelens.limites import reservar_exploracion
 
 
 class AdaptadorGemini:
@@ -92,6 +94,11 @@ class AdaptadorGemini:
         usr = usuario or self.usuario
         repo = repositorio or self.repositorio
 
+        cfg_res = cargar_configuracion()
+        if usr is not None and usr.es_demo and self._cliente_inyectado is None:
+            if not cfg_res.ok or not cfg_res.valor or not cfg_res.valor.permitir_servicios_demo:
+                return Resultado.fallo(codigo=CODIGO_ACCESO_DENEGADO, mensaje_usuario="Las llamadas reales a Gemini están deshabilitadas en modo demo.", operacion_id=op_id)
+
         if not self.esta_configurado:
             return Resultado.fallo(
                 codigo=CODIGO_SERVICIO_NO_DISPONIBLE,
@@ -138,6 +145,12 @@ class AdaptadorGemini:
                 reintentable=False,
                 operacion_id=op_id,
             )
+
+        if tipo_operacion == "analisis_exploracion_gemini" and usr is not None:
+            if not cfg_res.ok or not cfg_res.valor:
+                return Resultado.fallo(codigo=CODIGO_SERVICIO_NO_DISPONIBLE, mensaje_usuario="No se pudo comprobar el límite de exploraciones.", operacion_id=op_id)
+            if not reservar_exploracion(usr.user_id, cfg_res.valor.rate_limit_exploraciones_por_minuto):
+                return Resultado.fallo(codigo=CODIGO_LIMITE_ALCANZADO, mensaje_usuario="Alcanzaste el límite de exploraciones. Esperá un minuto y volvé a intentarlo.", reintentable=True, operacion_id=op_id)
 
         intentos = 0
         reintentos_realizados = 0

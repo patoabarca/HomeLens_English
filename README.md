@@ -123,7 +123,9 @@ AUTH_REQUIRED=false
 ALLOW_DEMO_LOGIN=true
 ```
 
-Copiar `.env.example` por sí solo **no activa la demostración**: sus valores predeterminados exigen autenticación y deshabilitan el acceso demo. Este modo simula el usuario; no reemplaza automáticamente el análisis de Gemini ni la síntesis de voz por resultados simulados. Esos servicios requieren su configuración para funcionar realmente. El historial y los intentos de demo se mantienen en memoria durante la sesión.
+Copiar `.env.example` por sí solo **no activa la demostración**: sus valores predeterminados exigen autenticación y deshabilitan el acceso demo. El modo demo simula el usuario y conserva historial e intentos en memoria durante la sesión. Por defecto no realiza llamadas reales pagas: permite navegar y usar la práctica local con contenido disponible, pero analizar fotos, verificar desafíos y generar audio requieren servicios reales. Para habilitarlos localmente, configurar `ALLOW_DEMO_PAID_SERVICES=true` junto con `APP_ENV=development` y `GEMINI_API_KEY` para Gemini; para audio, además `GOOGLE_TTS_ENABLED=true` y credenciales de Google Cloud TTS. Estas llamadas pueden generar cargos y no aparecen en el panel de creadores.
+
+`RATE_LIMIT_EXPLORACIONES_POR_MINUTO` limita por usuario las operaciones de análisis de fotos en una misma instancia del proceso, incluyendo reintentos iniciados por el usuario. El límite se comparte entre pestañas y recargas, pero se reinicia al reiniciar el proceso y no se comparte entre instancias. Los reintentos internos del proveedor pertenecen a la misma operación. Find It, el tutor y la síntesis de audio no tienen un cupo por usuario configurado; la primera pista local y el audio en caché no requieren llamadas pagas.
 
 ## Ejecución local
 
@@ -158,7 +160,7 @@ Abrir [http://localhost:8501](http://localhost:8501). Para detener el servicio:
 docker compose down
 ```
 
-Si se cambia el puerto publicado, actualizar también la URL de retorno de autenticación y las URLs permitidas en Supabase. Cambiar `APP_PORT` por sí solo no modifica el mapeo `8501:8501` de Compose.
+Compose publica el puerto solo en `127.0.0.1`. Si se cambia el puerto publicado, actualizar también la URL de retorno de autenticación y las URLs permitidas en Supabase. Cambiar `APP_PORT` por sí solo no modifica el mapeo de Compose.
 
 ## Pruebas
 
