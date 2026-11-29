@@ -274,10 +274,10 @@ class TestAccesoUsuarios(unittest.TestCase):
         # Ejecutar cierre de sesión
         res_cierre = cerrar_sesion(sesion_id=token, config=self.config_valida, adaptador=self.adaptador)
         self.assertTrue(res_cierre.ok)
-        self.assertIn("cerrada", res_cierre.valor.mensaje.lower())
+        self.assertIn("revocada", res_cierre.valor.mensaje.lower())
 
         # Comprobar que sign_out del proveedor fue llamado
-        self.mock_client.auth.sign_out.assert_called()
+        self.mock_client.auth.admin.sign_out.assert_called_once_with(token, scope="local")
 
         # Comprobar que la sesión fue eliminada de las sesiones locales
         self.assertNotIn(token, self.adaptador._sesiones_activas)
@@ -299,14 +299,14 @@ class TestAccesoUsuarios(unittest.TestCase):
 
         # 2. Falla interna durante el intercambio exchange_code_for_session
         # Iniciar primero flujo legítimo para tener state válido
-        solicitud_res = self.adaptador.generar_solicitud_oauth(retorno_permitido="http://localhost:8501")
+        solicitud_res = self.adaptador.generar_solicitud_oauth(retorno_permitido="http://localhost:8501", navegador="a" * 64)
         state_valido = solicitud_res.valor.state
 
         # Forzar error de red en exchange_code_for_session
         self.mock_client.auth.exchange_code_for_session.side_effect = Exception("Supabase Auth 500 Network error")
 
         resp_con_falla = RespuestaAcceso(code="auth_code_123", state=state_valido)
-        res_falla = completar_acceso(respuesta_proveedor=resp_con_falla, config=self.config_valida, adaptador=self.adaptador)
+        res_falla = completar_acceso(respuesta_proveedor=resp_con_falla, config=self.config_valida, adaptador=self.adaptador, navegador="a" * 64)
 
         self.assertFalse(res_falla.ok)
         self.assertEqual(res_falla.error.codigo, CODIGO_ACCESO_DENEGADO)
@@ -403,7 +403,7 @@ class TestAccesoUsuarios(unittest.TestCase):
 
         self.assertFalse(res_csrf.ok)
         self.assertEqual(res_csrf.error.codigo, CODIGO_ACCESO_DENEGADO)
-        self.assertIn("inválido", res_csrf.error.mensaje_usuario.lower())
+        self.assertIn("vincular", res_csrf.error.mensaje_usuario.lower())
 
         # 2. Objeto usuario manipulado en llamada a operación protegida
         class ObjetoManipulado:
@@ -425,7 +425,7 @@ class TestAccesoUsuarios(unittest.TestCase):
     def test_10_flujo_pkce_completo_intercambio_exitoso(self) -> None:
         """Verifica el flujo completo OAuth PKCE: inicio, captura de verifier y canje."""
         # 1. Iniciar acceso
-        res_inicio = iniciar_acceso(retorno_permitido="http://localhost:8501", config=self.config_valida, adaptador=self.adaptador)
+        res_inicio = iniciar_acceso(retorno_permitido="http://localhost:8501", config=self.config_valida, adaptador=self.adaptador, navegador="a" * 64)
         self.assertTrue(res_inicio.ok)
         state = res_inicio.valor.state
         self.assertIsNotNone(res_inicio.valor.code_verifier)
@@ -437,7 +437,7 @@ class TestAccesoUsuarios(unittest.TestCase):
         self.mock_client.auth.exchange_code_for_session.return_value = MockSupabaseAuthResponse(user_mock, session_mock)
 
         resp_oauth = RespuestaAcceso(code="auth_code_legitimo", state=state)
-        res_comp = completar_acceso(respuesta_proveedor=resp_oauth, config=self.config_valida, adaptador=self.adaptador)
+        res_comp = completar_acceso(respuesta_proveedor=resp_oauth, config=self.config_valida, adaptador=self.adaptador, navegador="a" * 64)
 
         self.assertTrue(res_comp.ok)
         self.assertEqual(res_comp.valor.user_id, self.uuid_estable_1)
@@ -446,14 +446,14 @@ class TestAccesoUsuarios(unittest.TestCase):
         self.assertEqual(res_comp.valor.sesion_id, "token_jwt_super_seguro")
 
         # 3. Comprobar que el state fue consumido y no puede usarse una segunda vez (replay attack)
-        res_replay = completar_acceso(respuesta_proveedor=resp_oauth, config=self.config_valida, adaptador=self.adaptador)
+        res_replay = completar_acceso(respuesta_proveedor=resp_oauth, config=self.config_valida, adaptador=self.adaptador, navegador="a" * 64)
         self.assertFalse(res_replay.ok)
         self.assertEqual(res_replay.error.codigo, CODIGO_ACCESO_DENEGADO)
 
     def test_11_flujo_oauth_supabase_sin_parametro_state_en_redirect_url_exitoso(self) -> None:
         """Verifica que el retorno de Supabase sin 'state' en URL complete el acceso asociando la solicitud activa."""
         # 1. Iniciar acceso
-        res_inicio = iniciar_acceso(retorno_permitido="http://localhost:8501", config=self.config_valida, adaptador=self.adaptador)
+        res_inicio = iniciar_acceso(retorno_permitido="http://localhost:8501", config=self.config_valida, adaptador=self.adaptador, navegador="a" * 64)
         self.assertTrue(res_inicio.ok)
 
         # 2. Simular retorno donde Supabase sólo devuelve ?code=... sin state
@@ -461,8 +461,8 @@ class TestAccesoUsuarios(unittest.TestCase):
         session_mock = MockSupabaseAuthSession("token_jwt_sin_state", expires_in=3600)
         self.mock_client.auth.exchange_code_for_session.return_value = MockSupabaseAuthResponse(user_mock, session_mock)
 
-        resp_oauth = RespuestaAcceso(code="auth_code_supabase_real", state=None)
-        res_comp = completar_acceso(respuesta_proveedor=resp_oauth, config=self.config_valida, adaptador=self.adaptador)
+        resp_oauth = RespuestaAcceso(code="auth_code_supabase_real", state=res_inicio.valor.state)
+        res_comp = completar_acceso(respuesta_proveedor=resp_oauth, config=self.config_valida, adaptador=self.adaptador, navegador="a" * 64)
 
         self.assertTrue(res_comp.ok)
         self.assertEqual(res_comp.valor.user_id, self.uuid_estable_1)

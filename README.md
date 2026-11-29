@@ -101,6 +101,7 @@ Para configurar el acceso y el historial:
 1. Crear un cliente OAuth web en Google y registrar como retorno el callback de Supabase: `https://tu-proyecto.supabase.co/auth/v1/callback`.
 2. Habilitar el proveedor Google en Supabase Auth y cargar allí el Client ID y el Client Secret de Google.
 3. Registrar la URL de la aplicación en la configuración de URLs de Supabase. Debe coincidir con `AUTH_REDIRECT_URL`, incluido el puerto.
+   El ingreso agrega el parámetro `hle_attempt` a la URL de retorno: comprobar que la lista de redirecciones permita esa URL con su parámetro variable. Usar el patrón más restringido posible para el origen y la ruta de la aplicación y verificarlo con la herramienta de patrones de Supabase. El navegador necesita almacenamiento local y un contexto seguro (HTTPS o localhost).
 4. Si el consentimiento de Google está en modo de prueba, incluir las cuentas que utilizarán la aplicación entre los usuarios de prueba.
 5. Para habilitar el historial en un proyecto nuevo, revisar y aplicar [la migración SQL](sql/migracion_tarea_7_historial.sql) desde el administrador de Supabase. Crea la tabla y sus políticas de acceso.
 

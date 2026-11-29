@@ -11,6 +11,7 @@ import streamlit as st
 from homelens.config import Configuracion
 from homelens.acceso import iniciar_acceso, iniciar_acceso_demo
 from homelens.ui.tema import obtener_logo_svg
+from homelens.ui.navegador import identificar_navegador
 
 
 def renderizar_pantalla_acceso(config: Configuracion) -> None:
@@ -25,7 +26,7 @@ def renderizar_pantalla_acceso(config: Configuracion) -> None:
     # Manejo amigable de fallos de acceso con opción clara de reintento
     if st.session_state.get("error_auth"):
         with st.container(border=True, key="tarjeta_error_acceso"):
-            st.error("❌ **No pudimos iniciar sesión. Volvé a intentarlo.**")
+            st.error(f"❌ {st.session_state.error_auth}")
             col_err_txt, col_err_btn = st.columns([3, 1])
             with col_err_txt:
                 st.caption(
@@ -64,13 +65,20 @@ def renderizar_pantalla_acceso(config: Configuracion) -> None:
 
             # 2. Botón Principal: Continuar con Google vía Supabase Auth
             if config.tiene_supabase:
-                res_acceso = iniciar_acceso(
-                    retorno_permitido=config.auth_redirect_url,
-                    config=config,
-                )
+                navegador = identificar_navegador()
+                res_acceso = st.session_state.get("_solicitud_acceso")
+                if navegador and res_acceso is None:
+                    res_acceso = iniciar_acceso(
+                        retorno_permitido=config.auth_redirect_url,
+                        config=config,
+                        navegador=navegador,
+                    )
+                    if res_acceso.ok:
+                        st.session_state._solicitud_acceso = res_acceso
 
-                if res_acceso.ok and res_acceso.valor is not None:
-                    st.session_state.auth_state = res_acceso.valor.state
+                if res_acceso is None:
+                    st.caption("Preparando ingreso seguro…")
+                elif res_acceso.ok and res_acceso.valor is not None:
                     url_google = res_acceso.valor.url_autorizacion
                     st.link_button(
                         "🌐 Continuar con Google",

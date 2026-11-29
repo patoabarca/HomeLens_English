@@ -5,7 +5,7 @@ description = "Asistente educativo inteligente para el aprendizaje de inglés a 
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [
-    "streamlit>=1.55.0",
+    "streamlit>=1.65.0",
     "pydantic>=2.7.0",
     "python-dotenv>=1.0.1",
     "pillow>=10.3.0",
