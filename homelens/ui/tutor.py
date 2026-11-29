@@ -9,6 +9,8 @@ de decisiones y política para la defensa.
 from __future__ import annotations
 from typing import Any, Dict, Optional
 from uuid import UUID, uuid4
+import html
+import re
 import streamlit as st
 
 from homelens.agente_tutor.cargador import (
@@ -98,7 +100,6 @@ def renderizar_seccion_tutor_en_exploracion(
     if exploracion is None or not exploracion.objetos:
         return
 
-    st.divider()
     exp_id_str = str(exploracion.exploracion_id)
     estado_tutor: Optional[EstadoPracticaTutor] = st.session_state.get("tutor_estado")
     if estado_tutor is not None and estado_tutor.exploracion_id != exp_id_str:
@@ -109,6 +110,7 @@ def renderizar_seccion_tutor_en_exploracion(
     tutor_activo = bool(st.session_state.get("tutor_activo", False))
 
     if not tutor_activo:
+        st.divider()
         col_intro, col_btn = st.columns([3, 1], vertical_alignment="center")
         with col_intro:
             st.markdown("#### 🎓 Práctica Guiada con el Agente Tutor (Opcional)")
@@ -147,19 +149,23 @@ def renderizar_seccion_tutor_en_exploracion(
     pol = st.session_state.get("_tutor_policy_override") or cargar_politica_tutor()
     limites = pol.get("limits") or {}
 
+    # Las respuestas del modelo son texto no confiable: no deben revelar la
+    # solución en la consigna, la devolución o una pista mientras se reintenta.
+    pendiente = not (estado_tutor.estado == "EVALUADA" and estado_tutor.ultima_accion_pedagogica == "AVANZAR")
+    actividad = estado_tutor.actividad_actual
+    objetivo = next((o for o in exploracion.objetos if actividad and str(o.objeto_id) == str(actividad.objeto_objetivo_id)), None)
+
+    def ocultar_respuesta(texto: str) -> str:
+        if not pendiente or objetivo is None or not objetivo.nombre_en.strip():
+            return texto
+        return re.sub(re.escape(objetivo.nombre_en.strip()), "…", texto, flags=re.IGNORECASE)
+
     with st.container(border=True, key="tarjeta_tutor"):
-        col_cab, col_salir = st.columns([3, 1], vertical_alignment="center")
-        with col_cab:
+        with st.container(horizontal=True, horizontal_alignment="distribute", vertical_alignment="center"):
             st.markdown("### 🎓 Agente Tutor de Vocabulario")
-            st.caption(
-                f"Respuestas enviadas: **{estado_tutor.turnos_consumidos}/{limites.get('max_turnos', 5)}** · "
-                f"Pistas utilizadas: **{estado_tutor.pistas_totales}/{limites.get('max_pistas_totales', 4)}** · "
-                f"Refuerzos: **{estado_tutor.refuerzos_realizados}/{limites.get('max_refuerzos', 2)}**"
-            )
-        with col_salir:
             if st.button(
                 "🔙 Volver a explorar la foto",
-                use_container_width=True,
+                width="content",
                 key="btn_tutor_volver_foto",
             ):
                 _invocar_orquestador_ui(
@@ -171,6 +177,11 @@ def renderizar_seccion_tutor_en_exploracion(
                 st.session_state.tutor_activo = False
                 _sincronizar_resaltado_foto(exploracion, None)
                 st.rerun()
+        st.caption(
+            f"Respuestas enviadas: **{estado_tutor.turnos_consumidos}/{limites.get('max_turnos', 5)}** · "
+            f"Pistas utilizadas: **{estado_tutor.pistas_totales}/{limites.get('max_pistas_totales', 4)}** · "
+            f"Refuerzos: **{estado_tutor.refuerzos_realizados}/{limites.get('max_refuerzos', 2)}**"
+        )
 
         # Mostrar error y opción de reintentar sin duplicar el intento anterior
         op_fallida = st.session_state.get("tutor_ultima_operacion_fallida")
@@ -197,12 +208,12 @@ def renderizar_seccion_tutor_en_exploracion(
             if ev.valoracion == "CORRECTA":
                 st.success(f"✅ **{ev.devolucion}**")
             elif ev.valoracion == "PARCIAL":
-                st.info(f"🟡 **{ev.devolucion}**")
+                st.info(f"🟡 **{ocultar_respuesta(ev.devolucion)}**")
             else:
-                st.warning(f"🔎 **{ev.devolucion}**")
+                st.warning(f"🔎 **{ocultar_respuesta(ev.devolucion)}**")
 
             if estado_tutor.mensaje_transicion:
-                st.caption(f"🧭 *Decisión del tutor ({estado_tutor.ultima_accion_pedagogica}):* {estado_tutor.mensaje_transicion}")
+                st.caption(f"🧭 *Decisión del tutor ({estado_tutor.ultima_accion_pedagogica}):* {ocultar_respuesta(estado_tutor.mensaje_transicion)}")
 
         # Estado de cierre de la práctica
         if estado_tutor.estado == "FINALIZADA":
@@ -227,7 +238,7 @@ def renderizar_seccion_tutor_en_exploracion(
                 f"""
                 <div class="hl-tutor-box">
                     <div class="hl-tutor-tag">{etiqueta_tipo}</div>
-                    <div class="hl-tutor-consigna">{vista_publica["consigna"]}</div>
+                    <div class="hl-tutor-consigna">{html.escape(ocultar_respuesta(vista_publica["consigna"]))}</div>
                 </div>
                 """,
                 unsafe_allow_html=True,
@@ -236,7 +247,7 @@ def renderizar_seccion_tutor_en_exploracion(
             # Mostrar pistas otorgadas para la actividad vigente
             for pista in estado_tutor.pistas_actividad_actual:
                 origen_lbl = "Solicitada por el alumno" if pista.origen == "SOLICITUD_ALUMNO" else "Ofrecida por el tutor"
-                st.info(f"💡 **Pista #{pista.numero_pista}** (*{origen_lbl}*): {pista.texto_pista}")
+                st.info(f"💡 **Pista #{pista.numero_pista}** (*{origen_lbl}*): {ocultar_respuesta(pista.texto_pista)}")
 
             # Si el alumno acertó y la decisión fue AVANZAR, ofrecer botón para pasar al siguiente objeto
             if estado_tutor.estado == "EVALUADA" and estado_tutor.ultima_accion_pedagogica == "AVANZAR":
@@ -261,7 +272,7 @@ def renderizar_seccion_tutor_en_exploracion(
                 respuesta_txt = st.text_input(
                     "Escribe tu respuesta en inglés:",
                     key=key_input,
-                    placeholder="Ej.: coffee mug, lamp, chair...",
+                    placeholder="Escribí tu respuesta",
                 )
                 col_env, col_pista = st.columns(2)
                 with col_env:

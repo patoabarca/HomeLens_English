@@ -19,13 +19,14 @@ def _generar_pista_progresiva_local(
     palabra = objeto_objetivo.nombre_en.strip()
     inicial = palabra[0].upper() if palabra else ""
     largo = len(palabra)
+    letras = sum(caracter.isalpha() for caracter in palabra)
+    cantidad = f"{letras} {'letra' if letras == 1 else 'letras'}"
+    if letras != largo:
+        cantidad += f" y {largo} caracteres en total, incluidos espacios y signos si los hay"
     anteriores_norm = {p.strip().lower() for p in pistas_anteriores if p}
 
     candidatas = [
-        (
-            f"Pista 1: observa el objeto resaltado en la foto («{objeto_objetivo.nombre_es}»). "
-            f"En inglés comienza con la letra «{inicial}» y tiene {largo} caracteres."
-        ),
+        f"Empieza con {inicial} y tiene {cantidad}",
         (
             f"Pista 2: piensa en el ejemplo «{objeto_objetivo.frase_es}». "
             f"La palabra en inglés empieza con «{palabra[:2]}...»."
@@ -66,7 +67,7 @@ def ejecutar_dar_pista(
 
     numero_pista = len(pistas_anteriores) + 1
 
-    if adaptador is not None and adaptador.esta_configurado:
+    if numero_pista > 1 and adaptador is not None and adaptador.esta_configurado:
         instrucciones = (
             "You are the HomeLens English vocabulary tutor executing the independent skill 'dar-pista'. "
             "Provide a short, encouraging hint in Spanish ('texto_pista') that helps the learner try again "

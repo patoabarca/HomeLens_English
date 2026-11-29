@@ -113,6 +113,46 @@ def mostrar_exploracion(
         unsafe_allow_html=True,
     )
 
+    # La práctica necesita el recuadro, pero no el vocabulario de las tarjetas.
+    estado_tutor = st.session_state.get("tutor_estado")
+    if (st.session_state.get("tutor_activo") and estado_tutor is not None
+            and estado_tutor.exploracion_id == str(exploracion.exploracion_id)):
+        st.markdown("""<style>
+            .st-key-foto_practica_tutor [data-testid="stImage"] {
+                width: 100% !important;
+                display: flex;
+                justify-content: flex-end;
+            }
+            .st-key-foto_practica_tutor img {
+                display: block;
+                width: auto !important;
+                height: auto !important;
+                max-width: 100% !important;
+                max-height: 320px !important;
+                object-fit: contain;
+                margin: 0;
+            }
+            @media (max-width: 640px) {
+                .st-key-foto_practica_tutor [data-testid="stImage"] { justify-content: center; }
+                .st-key-foto_practica_tutor img { max-height: 220px !important; }
+            }
+        </style>""", unsafe_allow_html=True)
+        col_foto_tutor, col_actividad_tutor = st.columns([1, 1.2], gap="medium")
+        with col_foto_tutor:
+            if imagen is not None and imagen.contenido:
+                foto_practica = dibujar_recuadros(
+                    imagen, exploracion.objetos,
+                    objeto_seleccionado_id=estado_tutor.objeto_resaltado_id,
+                    mostrar_etiquetas=False,
+                )
+                with st.container(key="foto_practica_tutor"):
+                    st.image(foto_practica, alt="Foto con el objeto de la práctica resaltado", width="content")
+            else:
+                st.info("La foto de esta exploración no está disponible.")
+        with col_actividad_tutor:
+            renderizar_seccion_tutor_en_exploracion(exploracion)
+        return
+
     # 3. Determinación de objeto enfocado y selector accesible
     objeto_enfocado_id = st.session_state.get("objeto_seleccionado_id")
 

@@ -85,7 +85,7 @@ def registrar_evento(
                 cached_tokens=cache_tokens,
                 tarifa_version=calc.tarifa_version,
                 costo_estimado=calc.costo_estimado,
-                metadatos=calc.desglose,
+                metadatos={**calc.desglose, "tipo_operacion": evento.tipo_operacion},
             )
 
             repositorio.registrar_consumo_gemini(usuario, registro)
