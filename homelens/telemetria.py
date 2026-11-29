@@ -10,10 +10,34 @@ from typing import Optional, Any
 from uuid import uuid4
 from decimal import Decimal
 
-from homelens.modelos import EventoTecnico, RegistroConsumoIA, ContextoUsuario
+from homelens.modelos import EventoTecnico, RegistroConsumoIA, RegistroConsumoTTS, ContextoUsuario
 from homelens.costos import calcular_costo_gemini
 
 logger = logging.getLogger("homelens.telemetria")
+
+
+def registrar_consumo_tts(usuario: ContextoUsuario, operacion_id, voz: str, idioma: str,
+                          caracteres: int, estado: str, duracion_ms: int, repositorio=None) -> None:
+    """Persiste solo metadatos de una llamada al proveedor, nunca el contenido."""
+    if usuario is None or usuario.es_demo:
+        return
+    try:
+        if repositorio is None:
+            from homelens.config import cargar_configuracion
+            from homelens.datos.supabase import RepositorioSupabase
+            cfg = cargar_configuracion()
+            if not cfg.ok or cfg.valor is None or not cfg.valor.tiene_supabase:
+                return
+            repositorio = RepositorioSupabase(supabase_url=cfg.valor.supabase_url, anon_key=cfg.valor.supabase_anon_key)
+        from datetime import datetime, timezone
+        registro = RegistroConsumoTTS(operacion_id=operacion_id, user_id=usuario.user_id,
+            fecha=datetime.now(timezone.utc), voz=voz, idioma=idioma, caracteres=caracteres,
+            estado=estado, duracion_ms=duracion_ms)
+        resultado = repositorio.registrar_consumo_tts(usuario, registro)
+        if not resultado.ok:
+            logger.warning("No se pudo persistir el consumo TTS.")
+    except Exception:
+        logger.warning("No se pudo persistir el consumo TTS.")
 
 
 def registrar_evento(

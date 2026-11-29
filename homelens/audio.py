@@ -151,6 +151,8 @@ def obtener_audio(
     usuario: ContextoUsuario,
     solicitud: SolicitudAudio,
     operacion_id: UUID,
+    *, usuario_autenticado: ContextoUsuario | None = None,
+    repositorio=None,
 ) -> Resultado[AudioDisponible]:
     """Sintetiza cuando la UI lo solicita mediante un botón.
 
@@ -196,7 +198,16 @@ def obtener_audio(
             return fallo(CODIGO_TIEMPO_AGOTADO, "El audio tardó demasiado. Puedes volver a intentarlo.", True)
 
     try:
-        contenido = _crear_adaptador(usuario).sintetizar(solicitud)
+        adaptador = _crear_adaptador(usuario)
+        if (isinstance(adaptador, AdaptadorTTS) and usuario_autenticado is not None
+                and usuario_autenticado.user_id == usuario.user_id and not usuario_autenticado.es_demo
+                and not usuario.es_demo):
+            from homelens.telemetria import registrar_consumo_tts
+            adaptador.registrar_solicitud = lambda estado, duracion: registrar_consumo_tts(
+                usuario_autenticado, operacion_id, solicitud.voz, solicitud.idioma,
+                len(solicitud.texto), estado, duracion, repositorio=repositorio,
+            )
+        contenido = adaptador.sintetizar(solicitud)
         if not isinstance(contenido, bytes) or not contenido or len(contenido) > MAX_BYTES_AUDIO:
             resultado = fallo(CODIGO_RESPUESTA_INVALIDA, "No se recibió un audio válido.", True)
         else:

@@ -336,6 +336,7 @@ class TestConsumoIA(unittest.TestCase):
             candidates_tokens=500,
             total_tokens=1500,
             costo_estimado=Decimal("0.002625"),
+            metadatos={"tipo_operacion": "analisis_exploracion_gemini"},
         )
         r2 = RegistroConsumoIA(
             id=uuid4(),
@@ -559,19 +560,19 @@ class TestConsumoDetalladoYFiltros(unittest.TestCase):
             id=uuid4(), operacion_id=uuid4(), user_id=UUID_TEST_PATRICIA,
             fecha=datetime.now(timezone.utc), modelo="gemini-3.6-flash",
             estado="EXITO", duracion_ms=1000, numero_llamadas=1, numero_reintentos=0,
-            costo_estimado=Decimal("0.001000"),
+            costo_estimado=Decimal("0.001000"), metadatos={"tipo_operacion": "analisis_exploracion_gemini"},
         )
         op2 = RegistroConsumoIA(
             id=uuid4(), operacion_id=uuid4(), user_id=UUID_TEST_PATRICIA,
             fecha=datetime.now(timezone.utc), modelo="gemini-3.6-flash",
             estado="EXITO", duracion_ms=1500, numero_llamadas=2, numero_reintentos=1,
-            costo_estimado=Decimal("0.001500"),
+            costo_estimado=Decimal("0.001500"), metadatos={"tipo_operacion": "analisis_exploracion_gemini"},
         )
         op3 = RegistroConsumoIA(
             id=uuid4(), operacion_id=uuid4(), user_id=UUID_TEST_LUCAS,
             fecha=datetime.now(timezone.utc), modelo="gemini-3.6-flash",
             estado="EXITO", duracion_ms=1000, numero_llamadas=1, numero_reintentos=0,
-            costo_estimado=Decimal("0.001000"),
+            costo_estimado=Decimal("0.001000"), metadatos={"tipo_operacion": "analisis_exploracion_gemini"},
         )
         op4 = RegistroConsumoIA(
             id=uuid4(), operacion_id=uuid4(), user_id=UUID_TEST_VICTORIA,
