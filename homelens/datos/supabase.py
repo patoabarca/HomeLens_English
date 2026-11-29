@@ -436,7 +436,7 @@ class RepositorioSupabase(RepositorioHomeLens):
             )
 
     def listar_exploraciones(
-        self, usuario: ContextoUsuario, limite: int = 50
+        self, usuario: ContextoUsuario, limite: Optional[int] = 50
     ) -> Resultado[List[ResumenExploracion]]:
         """Lista los resúmenes de exploraciones guardadas por el usuario, ordenadas de más reciente a más antigua."""
         err_usuario = self._validar_contexto_usuario(
@@ -449,7 +449,7 @@ class RepositorioSupabase(RepositorioHomeLens):
         if usuario.es_demo:
             resumenes_demo: List[ResumenExploracion] = []
             for exp in sorted(
-                self._almacen_demo.values(), key=lambda e: e.creada_en, reverse=True
+                self._almacen_demo.values(), key=lambda e: (e.creada_en, e.exploracion_id), reverse=True
             ):
                 if exp.user_id == usuario.user_id:
                     resumenes_demo.append(
@@ -471,15 +471,7 @@ class RepositorioSupabase(RepositorioHomeLens):
             )
 
         try:
-            res = (
-                cliente.table("exploraciones")
-                .select("id, creada_en, objetos")
-                .eq("user_id", str(usuario.user_id))
-                .order("creada_en", desc=True)
-                .limit(limite)
-                .execute()
-            )
-            data = getattr(res, "data", []) or []
+            data = self._paginar_usuario(cliente, "exploraciones", "id, creada_en, objetos", usuario, "creada_en", limite=limite)
             resumenes: List[ResumenExploracion] = []
             for fila in data:
                 raw_objs = fila.get("objetos") or []
@@ -526,7 +518,7 @@ class RepositorioSupabase(RepositorioHomeLens):
             vocabulario_demo: List[ObjetoEducativo] = []
             vistos_ids = set()
             for exp in sorted(
-                self._almacen_demo.values(), key=lambda e: e.creada_en, reverse=True
+                self._almacen_demo.values(), key=lambda e: (e.creada_en, e.exploracion_id), reverse=True
             ):
                 if exp.user_id == usuario.user_id:
                     for obj in exp.objetos:
@@ -544,14 +536,7 @@ class RepositorioSupabase(RepositorioHomeLens):
             )
 
         try:
-            res = (
-                cliente.table("exploraciones")
-                .select("objetos")
-                .eq("user_id", str(usuario.user_id))
-                .order("creada_en", desc=True)
-                .execute()
-            )
-            data = getattr(res, "data", []) or []
+            data = self._paginar_usuario(cliente, "exploraciones", "id, creada_en, objetos", usuario, "creada_en")
             vocabulario: List[ObjetoEducativo] = []
             vistos_obj_ids = set()
 
@@ -865,7 +850,7 @@ class RepositorioSupabase(RepositorioHomeLens):
                     continue
                 intentos_demo.append(it)
             intentos_demo.sort(
-                key=lambda x: x.fecha if x.fecha.tzinfo is not None else x.fecha.replace(tzinfo=timezone.utc),
+                key=lambda x: (x.fecha if x.fecha.tzinfo is not None else x.fecha.replace(tzinfo=timezone.utc), x.intento_id),
                 reverse=True,
             )
             return Resultado.exito(intentos_demo)
@@ -880,16 +865,7 @@ class RepositorioSupabase(RepositorioHomeLens):
             )
 
         try:
-            query = (
-                cliente.table("intentos_practica")
-                .select("*")
-                .eq("user_id", str(usuario.user_id))
-            )
-            if desde_utc is not None and hasattr(query, "gte"):
-                query = query.gte("fecha", desde_utc.isoformat())
-
-            res = query.order("fecha", desc=True).execute()
-            data = getattr(res, "data", []) or []
+            data = self._paginar_usuario(cliente, "intentos_practica", "*", usuario, "fecha", desde=desde_utc)
 
             intentos: List[IntentoPractica] = []
             for fila in data:
@@ -901,7 +877,7 @@ class RepositorioSupabase(RepositorioHomeLens):
                     continue
                 intentos.append(intento)
 
-            intentos.sort(key=lambda x: x.fecha, reverse=True)
+            intentos.sort(key=lambda x: (x.fecha, x.intento_id), reverse=True)
             return Resultado.exito(intentos)
 
         except Exception as e:
@@ -909,6 +885,31 @@ class RepositorioSupabase(RepositorioHomeLens):
                 e,
                 "Error al obtener los intentos de práctica desde la base de datos.",
             )
+
+    @staticmethod
+    def _paginar_usuario(cliente, tabla, columnas, usuario, campo_fecha, desde=None, limite=None):
+        """Recorre con cursor estable por fecha e ID, sin devolver páginas parciales."""
+        filas = []
+        cursor = None
+        while limite is None or len(filas) < limite:
+            query = (cliente.table(tabla).select(columnas)
+                     .eq("user_id", str(usuario.user_id))
+                     .order(campo_fecha, desc=True).order("id", desc=True))
+            if desde is not None:
+                query = query.gte(campo_fecha, desde.isoformat())
+            if cursor is not None:
+                fecha, identificador = cursor
+                query = query.or_(f'{campo_fecha}.lt."{fecha}",and({campo_fecha}.eq."{fecha}",id.lt.{identificador})')
+            tamano = 1000 if limite is None else min(1000, limite - len(filas))
+            pagina = query.limit(tamano).execute().data or []
+            if not pagina:
+                break
+            nuevo = (str(pagina[-1][campo_fecha]), str(UUID(str(pagina[-1]["id"]))))
+            if nuevo == cursor:
+                raise ValueError("La paginación no avanzó")
+            filas.extend(pagina)
+            cursor = nuevo
+        return filas
 
     # =====================================================================
     # Panel de Consumo de IA (Gemini) — Métricas y Costos Centralizados
