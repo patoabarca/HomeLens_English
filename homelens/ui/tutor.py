@@ -113,7 +113,7 @@ def renderizar_seccion_tutor_en_exploracion(
         st.divider()
         col_intro, col_btn = st.columns([3, 1], vertical_alignment="center")
         with col_intro:
-            st.markdown("#### 🎓 Práctica Guiada con el Agente Tutor (Opcional)")
+            st.markdown("#### 🎓 Práctica Guiada con el Agente Tutor")
             st.caption(
                 "Activa al tutor para practicar el vocabulario de esta fotografía con consignas breves, "
                 "pistas progresivas y ejercicios de refuerzo."

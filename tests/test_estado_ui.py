@@ -323,10 +323,10 @@ class TestEstadoUI(unittest.TestCase):
         self.assertEqual(len(at.exception), 0, "Excepción al pulsar Enfocar #1")
         self.assertEqual(str(at.session_state.objeto_seleccionado_id), "00000000-0000-0000-0000-000000000001")
 
-        # 2. Pulsar botón 'Enfocar #2' desde la tarjeta 2
-        btn2 = next(b for b in at.button if "00000000-0000-0000-0000-000000000002" in b.key)
+        # 2. Pasar a la tarjeta 2 con el carrusel
+        btn2 = next(b for b in at.button if "btn_carrusel_sig" in b.key)
         btn2.click().run()
-        self.assertEqual(len(at.exception), 0, "Excepción al pulsar Enfocar #2")
+        self.assertEqual(len(at.exception), 0, "Excepción al pulsar Siguiente")
         self.assertEqual(str(at.session_state.objeto_seleccionado_id), "00000000-0000-0000-0000-000000000002")
 
         # 3. Cambiar opción desde el selector superior

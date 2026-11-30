@@ -41,6 +41,11 @@ def boton(app, tipo="palabra", numero=0):
     return [b for b in app.button if b.key.startswith("audio_") and b.key.endswith(tipo)][numero]
 
 
+def mover_carrusel(app, etiqueta="Siguiente"):
+    next(b for b in app.button if etiqueta in b.label).click().run()
+    assert not app.exception
+
+
 def llamadas(app):
     try:
         return app.session_state["sim_llamadas"]
@@ -51,7 +56,7 @@ def llamadas(app):
 def test_tarjetas_no_sintetizan_y_click_generacion_cache(sin_red):
     app = iniciar()
     assert llamadas(app) == 0 and not app.get("audio")
-    assert len([b for b in app.button if b.key.startswith("audio_")]) == 4
+    assert len([b for b in app.button if b.key.startswith("audio_")]) == 2
     boton(app).click().run()
     assert not app.exception and llamadas(app) == 1
     assert app.session_state.sim_ultimo_texto == "Chair"
@@ -62,9 +67,11 @@ def test_tarjetas_no_sintetizan_y_click_generacion_cache(sin_red):
     boton(app, "frase").click().run()
     assert not app.exception and llamadas(app) == 2
     assert app.session_state.sim_ultimo_texto == "This is a comfortable chair."
-    # Enfocar otro objeto y redibujar no consulta TTS ni Gemini.
-    next(b for b in app.button if "Enfocar #2" in b.label).click().run()
-    assert not app.exception and llamadas(app) == 2
+    # Cambiar de tarjeta y volver no consulta TTS ni Gemini.
+    mover_carrusel(app)
+    assert llamadas(app) == 2 and not app.get("audio")
+    mover_carrusel(app, "Anterior")
+    assert llamadas(app) == 2
     assert len(app.get("audio")) == 1
 
 
@@ -76,8 +83,10 @@ def test_error_no_bloquea_tarjetas_ni_expone_detalles(modo):
     assert not app.exception and llamadas(app) == 1
     assert app.warning and not app.get("audio")
     assert "datos privados" not in app.warning[0].value
-    texto = " ".join(m.value for m in app.markdown)
-    assert "Chair" in texto and "Table" in texto
+    assert "Chair" in " ".join(m.value for m in app.markdown)
+    mover_carrusel(app)
+    assert "Table" in " ".join(m.value for m in app.markdown)
+    mover_carrusel(app, "Anterior")
     app.selectbox(key="sim_modo").select("Normal").run()
     boton(app).click().run()
     assert not app.exception and len(app.get("audio")) == 1
@@ -184,16 +193,16 @@ def test_tres_velocidades_frase_y_reutilizacion_cache(sin_red):
 
 def test_seleccion_velocidad_se_mantiene_entre_tarjetas(sin_red):
     app = iniciar()
-    assert selector_velocidad(app, 0).value == "Lenta (0.8x)"
-    assert selector_velocidad(app, 1).value == "Lenta (0.8x)"
+    assert selector_velocidad(app).value == "Lenta (0.8x)"
 
     # Cambiar velocidad en tarjeta 1
-    selector_velocidad(app, 0).set_value("Muy lenta (0.65x)").run()
+    selector_velocidad(app).set_value("Muy lenta (0.65x)").run()
     # Tarjeta 2 debe reflejar la misma selección sincronizada
-    assert selector_velocidad(app, 1).value == "Muy lenta (0.65x)"
+    mover_carrusel(app)
+    assert selector_velocidad(app).value == "Muy lenta (0.65x)"
 
     # Al pedir frase en tarjeta 2, se sintetiza a 0.65x
-    boton(app, "frase", numero=1).click().run()
+    boton(app, "frase").click().run()
     assert not app.exception
     assert app.session_state.sim_ultimo_texto == "The table is next to the chair."
     assert app.session_state.sim_ultima_velocidad == 0.65

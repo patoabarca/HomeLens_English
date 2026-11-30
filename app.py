@@ -19,6 +19,7 @@ from homelens.ui.tema import inyectar_estilos, obtener_logo_svg
 from homelens.ui.acceso import renderizar_pantalla_acceso
 from homelens.ui.navegador import identificar_navegador
 from homelens.ui.inicio import renderizar_pantalla_inicio
+from homelens.ui.portada import renderizar_portada
 from homelens.ui.captura import renderizar_pantalla_captura
 from homelens.ui.practicar import renderizar_pantalla_practicar
 from homelens.ui.historial import renderizar_pantalla_historial
@@ -65,6 +66,8 @@ def main() -> None:
     auth_error_desc = params.get("error_description")
 
     if auth_code or auth_error:
+        # Se vuelve desde Google: la portada ya se vio antes de salir
+        st.session_state.portada_vista = True
         navegador = identificar_navegador()
         if navegador is None:
             st.info("Comprobando el navegador para completar el ingreso…")
@@ -117,6 +120,13 @@ def main() -> None:
 
     usuario_autenticado = st.session_state.get("usuario") is not None
 
+    # Portada: primera pantalla al abrir la app, antes del ingreso
+    if usuario_autenticado:
+        st.session_state.portada_vista = True
+    elif not st.session_state.get("portada_vista") and not st.session_state.get("error_auth"):
+        renderizar_portada()
+        return
+
     # 4. Navegación e Interfaz
     if not usuario_autenticado:
         # Selector de estado no autenticado para compatibilidad de pruebas de acceso
@@ -164,16 +174,8 @@ def main() -> None:
             usr = st.session_state.usuario
             nombre_btn = usr.nombre.split()[0] if usr.nombre else (usr.email.split("@")[0] if usr.email else "Mi Cuenta")
 
-            col_sub_tema, col_sub_pop = st.columns([1, 3], vertical_alignment="center")
-            with col_sub_tema:
-                icono_tema = "🌙" if tema_actual == "claro" else "☀️"
-                tooltip_tema = "Cambiar a modo oscuro" if tema_actual == "claro" else "Cambiar a modo claro"
-                if st.button(icono_tema, help=tooltip_tema, key="btn_toggle_tema_rapido", use_container_width=True):
-                    cambiar_tema()
-                    st.rerun()
-
-            with col_sub_pop:
-                with st.popover(f"👤 {nombre_btn}", use_container_width=True):
+            with st.container(horizontal=True, horizontal_alignment="right"):
+                with st.popover(f"👤 {nombre_btn}", width=240):
                     st.markdown(f"**{usr.nombre or 'Estudiante'}**")
                     if usr.email:
                         st.caption(f"📧 {usr.email}")

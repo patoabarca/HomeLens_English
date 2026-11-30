@@ -69,10 +69,14 @@ def test_texto_literal_en_inicio_historial_y_reapertura():
         at.button(key=f"btn_recuperar_{exp_id}").click().run()
         assert not at.exception
         assert [o.nombre_en for o in at.session_state.exploracion_actual.objetos] == nombres
-        otros = next(m.value for m in at.markdown if "#2 —" in m.value and "hl-card-word" in m.value)
-        assert "salt &amp; pepper" in otros and "&amp;amp;" not in otros
-        otros_caja = next(m.value for m in at.markdown if "#3 —" in m.value and "hl-card-word" in m.value)
-        assert "Caja &lt;azul&gt;" in otros_caja and "<azul>" not in otros_caja
+        at.button(key=f"btn_carrusel_sig_{exp_id}").click().run()
+        assert not at.exception
+        segunda = next(m.value for m in at.markdown if "OBJETO #2" in m.value)
+        assert "salt &amp; pepper" in segunda and "&amp;amp;" not in segunda
+        at.button(key=f"btn_carrusel_sig_{exp_id}").click().run()
+        assert not at.exception
+        tercera = next(m.value for m in at.markdown if "OBJETO #3" in m.value)
+        assert "Caja &lt;azul&gt;" in tercera and "<azul>" not in tercera
 
         at.button(key="btn_nav_item_Historial").click().run()
         tarjetas = _tarjetas(at)

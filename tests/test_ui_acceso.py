@@ -30,6 +30,7 @@ class TestUIAcceso(unittest.TestCase):
     def test_app_sin_autenticar_muestra_pantalla_acceso_y_bloquea_rutas(self) -> None:
         """Verifica que sin sesión activa, la app muestre la pantalla de acceso y bloquee navegación."""
         at = AppTest.from_file(RUTA_APP, default_timeout=15)
+        at.session_state.portada_vista = True
         at.run()
 
         self.assertEqual(len(at.exception), 0, "Fallo al renderizar app sin autenticar")

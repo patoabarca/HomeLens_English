@@ -71,6 +71,22 @@ def clasificar_consumo(registro: RegistroConsumoIA) -> tuple[str, str]:
     return TIPOS_ACTIVIDAD.get(tipo, ("Sin clasificar", "Sin clasificar"))
 
 
+_COLUMNAS_NUMERICAS = {
+    "Llamadas", "Tokens informados", "Costo estimado (US$)", "Operaciones sin tokens",
+    "Operaciones sin costo", "Operaciones", "Tokens sin informar", "Costos sin informar",
+    "Tokens Entrada", "Tokens Salida", "Tokens Razonamiento", "Tokens Totales", "Reintentos",
+    "Costo Estimado (USD)", "Solicitudes", "Caracteres enviados", "Costo estimado a tarifa de lista",
+}
+
+
+def _alinear_columnas(tabla) -> dict:
+    """Centra las columnas numéricas y alinea a la izquierda las de texto."""
+    return {
+        columna: st.column_config.Column(alignment="center" if columna in _COLUMNAS_NUMERICAS else "left")
+        for columna in tabla.columns
+    }
+
+
 def desglosar_consumo(registros: List[RegistroConsumoIA]) -> List[dict]:
     """Suma solo datos informados y muestra la cobertura de cada subtotal."""
     grupos: dict[tuple[str, str], list[RegistroConsumoIA]] = {}
@@ -602,11 +618,13 @@ def renderizar_pantalla_consumo(
                 "Tokens informados": str(sum(tokens)) if tokens else "N/D",
                 "Costo estimado (US$)": f"{sum(costos, Decimal(0)):.6f}" if costos else "N/D",
                 "Operaciones sin tokens": len(items) - len(tokens), "Operaciones sin costo": len(items) - len(costos)})
-    st.dataframe(pd.DataFrame(resumen_actividades), hide_index=True, width="stretch")
+    tabla_actividades = pd.DataFrame(resumen_actividades)
+    st.dataframe(tabla_actividades, hide_index=True, width="stretch", column_config=_alinear_columnas(tabla_actividades))
     tutor_filas = [fila for fila in filas if fila["Actividad"] == "Agente Tutor"]
     if tutor_filas:
         with st.expander("Desglose del Agente Tutor"):
-            st.dataframe(pd.DataFrame([{**fila, "Tokens informados": str(fila["Tokens informados"]) if fila["Tokens informados"] is not None else "N/D", "Costo estimado (US$)": f"{fila['Costo estimado (US$)']:.6f}" if fila["Costo estimado (US$)"] is not None else "N/D"} for fila in tutor_filas]), hide_index=True, width="stretch")
+            tabla_tutor = pd.DataFrame([{**fila, "Tokens informados": str(fila["Tokens informados"]) if fila["Tokens informados"] is not None else "N/D", "Costo estimado (US$)": f"{fila['Costo estimado (US$)']:.6f}" if fila["Costo estimado (US$)"] is not None else "N/D"} for fila in tutor_filas])
+            st.dataframe(tabla_tutor, hide_index=True, width="stretch", column_config=_alinear_columnas(tabla_tutor))
 
     st.divider()
 
@@ -830,6 +848,7 @@ def renderizar_pantalla_consumo(
         df_mostrar,
         use_container_width=True,
         hide_index=True,
+        column_config=_alinear_columnas(df_mostrar),
     )
 
     # 9. Botón de exportación a CSV (excluye identificadores privados y secretos)
@@ -912,4 +931,4 @@ def _renderizar_consumo_audio(
                     "Solicitudes": 1, "Caracteres enviados": r.caracteres,
                     "Costo estimado a tarifa de lista": formatear_costo_audio(costo_lista_audio(r)),
                 } for r in audio_registros])
-                st.dataframe(audio_detalle, hide_index=True, width="stretch")
+                st.dataframe(audio_detalle, hide_index=True, width="stretch", column_config=_alinear_columnas(audio_detalle))

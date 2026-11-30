@@ -131,7 +131,9 @@ def test_render_de_acceso_reutiliza_solicitud_y_otro_visitante_no_la_invalida():
     with patch("homelens.config.cargar_configuracion", return_value=Resultado.exito(config)), \
          patch("homelens.ui.acceso.identificar_navegador", return_value="a" * 64), \
          patch("homelens.ui.acceso.iniciar_acceso", wraps=lambda **kwargs: iniciar_acceso(adaptador=adaptador, **kwargs)) as inicio:
-        app = AppTest.from_file(RUTA_APP, default_timeout=15).run()
+        app = AppTest.from_file(RUTA_APP, default_timeout=15)
+        app.session_state.portada_vista = True
+        app.run()
         solicitud = app.session_state._solicitud_acceso.valor
         app.run()
         assert inicio.call_count == 1

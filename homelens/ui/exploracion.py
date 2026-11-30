@@ -45,15 +45,21 @@ def _cb_mover_carrusel(
     st.session_state[key_widget] = opcion_widget
 
 
-def _cb_cambio_selector_superior(
+def _cb_cambio_selector(
     key_widget: str,
     mapa_opcion_a_id: dict[str, Optional[UUID]],
 ) -> None:
-    """Callback invocado al cambiar manualmente la opción del selector superior."""
+    """Callback invocado al cambiar manualmente la opción del selector de objetos."""
     opcion_elegida = st.session_state.get(key_widget)
     id_elegido = mapa_opcion_a_id.get(opcion_elegida)
     st.session_state.objeto_seleccionado_id = id_elegido
     st.session_state.scroll_hacia_foto = True
+
+
+def _cb_abrir_cuestionario() -> None:
+    """Abre Practicar y pide desplazar la pantalla al inicio del cuestionario."""
+    st.session_state.seccion_navegacion = "Practicar"
+    st.session_state.scroll_hacia_cuestionario = True
 
 
 def mostrar_exploracion(
@@ -153,7 +159,7 @@ def mostrar_exploracion(
             renderizar_seccion_tutor_en_exploracion(exploracion)
         return
 
-    # 3. Determinación de objeto enfocado y selector accesible
+    # 3. Determinación de objeto enfocado y estado del selector
     objeto_enfocado_id = st.session_state.get("objeto_seleccionado_id")
 
     opciones_seleccion = ["👁️ Ver todos"] + [
@@ -183,39 +189,6 @@ def mostrar_exploracion(
     elif key_widget not in st.session_state:
         st.session_state[key_widget] = opcion_sincronizada
 
-    # 4. Selector de Objeto Accesible Superior (Ancho completo con wrap para no cortarse)
-    st.markdown("#### Selección de objeto:")
-    if hasattr(st, "segmented_control"):
-        st.segmented_control(
-            "Selecciona un objeto para enfocarlo:",
-            options=opciones_seleccion,
-            key=key_widget,
-            on_change=_cb_cambio_selector_superior,
-            args=(key_widget, mapa_opcion_a_id),
-            label_visibility="collapsed",
-        )
-    elif hasattr(st, "pills"):
-        st.pills(
-            "Selecciona un objeto para enfocarlo:",
-            options=opciones_seleccion,
-            key=key_widget,
-            on_change=_cb_cambio_selector_superior,
-            args=(key_widget, mapa_opcion_a_id),
-            label_visibility="collapsed",
-        )
-    else:
-        st.radio(
-            "Selecciona un objeto para enfocarlo:",
-            options=opciones_seleccion,
-            key=key_widget,
-            horizontal=True,
-            on_change=_cb_cambio_selector_superior,
-            args=(key_widget, mapa_opcion_a_id),
-            label_visibility="collapsed",
-        )
-
-    st.markdown("<div style='height: 12px;'></div>", unsafe_allow_html=True)
-
     # 5. Distribución en 2 Columnas (Izquierda: Foto, Derecha: Tarjeta Educativa)
     col_foto, col_tarjeta = st.columns([1.1, 1], gap="medium")
 
@@ -232,9 +205,15 @@ def mostrar_exploracion(
                     <script>
                         setTimeout(function() {
                             const doc = window.parent.document;
-                            const target = doc.getElementById("visor-fotografia");
+                            const target = doc.querySelector(".st-key-visor_foto_exploracion")
+                                || doc.getElementById("visor-fotografia");
                             if (target) {
-                                target.scrollIntoView({behavior: "smooth", block: "start"});
+                                const caja = target.getBoundingClientRect();
+                                const alto = window.parent.innerHeight;
+                                const visible = Math.min(caja.bottom, alto) - Math.max(caja.top, 0);
+                                if (visible < caja.height * 0.6) {
+                                    target.scrollIntoView({behavior: "smooth", block: "nearest"});
+                                }
                             }
                         }, 100);
                     </script>
@@ -444,14 +423,14 @@ def mostrar_exploracion(
             col_titulo, col_accion = st.columns([2.8, 1.2], vertical_alignment="center")
             with col_titulo:
                 badge_enfocado = (
-                    f"<span class='hl-badge-enfocado'>⭐ OBJETO ENFOCADO</span><br>"
+                    f"<span class='hl-badge-enfocado'>⭐ OBJETO ENFOCADO</span>"
                     if es_activo
                     else ""
                 )
                 st.markdown(
                     f"<div style='border-left: 5px solid {borde_hex}; padding-left: 10px; margin-bottom: 6px;'>"
-                    f"{badge_enfocado}"
-                    f"<span class='hl-card-num'>OBJETO #{numero_original}</span><br>"
+                    f"<span class='hl-card-num'>OBJETO #{numero_original}</span> "
+                    f"{badge_enfocado}<br>"
                     f"<span class='hl-card-word'>"
                     f"<span class='hl-badge-en' title='Inglés estadounidense'>EN · US</span>"
                     f"{nombre_en_esc}</span> "
@@ -497,34 +476,38 @@ def mostrar_exploracion(
             # Acceso directo a la práctica
             if exploracion.actividades:
                 st.markdown("<div style='height: 8px;'></div>", unsafe_allow_html=True)
-                if st.button("🚀 Practicar estas palabras", type="primary", use_container_width=True, key=f"btn_practicar_tarjeta_{obj.objeto_id}"):
-                    st.session_state.seccion_navegacion = "Practicar"
-                    st.rerun()
+                st.button("🚀 Practicar estas palabras", type="primary", use_container_width=True, key=f"btn_practicar_tarjeta_{obj.objeto_id}", on_click=_cb_abrir_cuestionario)
 
-        # 4. Expander accesible con los demás objetos para preservar foco rápido y tests de audio
-        if total_objetos > 1:
-            otros = [o for o in exploracion.objetos if str(o.objeto_id) != str(obj.objeto_id)]
-            with st.expander(f"📋 Ver los otros objetos en esta foto ({len(otros)})", expanded=False):
-                for obj_otro in otros:
-                    num_otro = exploracion.objetos.index(obj_otro) + 1
-                    co1, co2 = st.columns([3, 1], vertical_alignment="center")
-                    with co1:
-                        st.markdown(
-                            f"<span class='hl-card-word' style='font-size: 1.05rem;'>#{num_otro} — {html.escape(obj_otro.nombre_en)}</span> "
-                            f"<span class='hl-card-sep'>/</span> "
-                            f"<span class='hl-card-trans' style='font-size: 0.95rem;'>{html.escape(obj_otro.nombre_es)}</span>",
-                            unsafe_allow_html=True,
-                        )
-                        mostrar_controles_audio(exploracion, obj_otro)
-                    with co2:
-                        etiqueta_otro = mapa_id_a_opcion.get(str(obj_otro.objeto_id), "👁️ Ver todos")
-                        st.button(
-                            f"Enfocar #{num_otro}",
-                            key=f"btn_focus_{obj_otro.objeto_id}",
-                            on_click=_cb_enfocar_objeto_tarjeta,
-                            args=(obj_otro.objeto_id, etiqueta_otro, key_widget),
-                            use_container_width=True,
-                        )
+        # 4. Selector de objeto junto a la foto y la tarjeta, para no tener que desplazarse
+        st.markdown("**Selección de objeto:**")
+        if hasattr(st, "segmented_control"):
+            st.segmented_control(
+                "Selecciona un objeto para enfocarlo:",
+                options=opciones_seleccion,
+                key=key_widget,
+                on_change=_cb_cambio_selector,
+                args=(key_widget, mapa_opcion_a_id),
+                label_visibility="collapsed",
+            )
+        elif hasattr(st, "pills"):
+            st.pills(
+                "Selecciona un objeto para enfocarlo:",
+                options=opciones_seleccion,
+                key=key_widget,
+                on_change=_cb_cambio_selector,
+                args=(key_widget, mapa_opcion_a_id),
+                label_visibility="collapsed",
+            )
+        else:
+            st.radio(
+                "Selecciona un objeto para enfocarlo:",
+                options=opciones_seleccion,
+                key=key_widget,
+                horizontal=True,
+                on_change=_cb_cambio_selector,
+                args=(key_widget, mapa_opcion_a_id),
+                label_visibility="collapsed",
+            )
 
     # 5. Práctica opcional de vocabulario con el Agente Tutor
     renderizar_seccion_tutor_en_exploracion(exploracion)
@@ -541,6 +524,7 @@ def mostrar_exploracion(
             """,
             unsafe_allow_html=True,
         )
-        if st.button("🚀 Comenzar Cuestionario Interactivo", type="primary", use_container_width=True, key="btn_iniciar_cuestionario_desde_exploracion"):
-            st.session_state.seccion_navegacion = "Practicar"
-            st.rerun()
+        st.markdown("<div style='height: 28px;'></div>", unsafe_allow_html=True)
+        _, col_cuestionario, _ = st.columns([1, 1.2, 1])
+        with col_cuestionario:
+            st.button("🚀 Comenzar Cuestionario Interactivo", type="primary", use_container_width=True, key="btn_iniciar_cuestionario_desde_exploracion", on_click=_cb_abrir_cuestionario)
