@@ -9,3 +9,4 @@ textColor = "#1E1B4B"
 headless = true
 enableCORS = false
 enableXsrfProtection = true
+maxUploadSize = 10
