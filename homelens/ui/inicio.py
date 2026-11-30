@@ -40,21 +40,22 @@ def renderizar_pantalla_inicio(config: Configuracion) -> None:
 
     # 1. Encabezado de Bienvenida y Hero Card
     with st.container(border=True, key="tarjeta_bienvenida"):
-        st.markdown(
-            f"""
-            <div style="padding: 0.5rem 0.25rem;">
-                <h1 style="font-size: 1.85rem; font-weight: 800; margin-bottom: 0.25rem;">
-                    ¡Hola, {nombre_mostrar}! 👋
-                </h1>
-                <p style="font-size: 1.05rem; opacity: 0.85; margin-bottom: 1.25rem;">
-                    Aprendé vocabulario y gramática en inglés a partir de los objetos reales de tu casa.
-                </p>
-            </div>
-            """,
-            unsafe_allow_html=True,
-        )
-
-        col_cta, _ = st.columns([1.5, 1])
+        # Misma proporción que la tarjeta de última exploración: los botones quedan alineados
+        col_texto, col_cta = st.columns([3, 1], vertical_alignment="center")
+        with col_texto:
+            st.markdown(
+                f"""
+                <div style="padding: 0.5rem 0.25rem;">
+                    <h1 style="font-size: 1.85rem; font-weight: 800; margin-bottom: 0.25rem;">
+                        ¡Hola, {nombre_mostrar}! 👋
+                    </h1>
+                    <p style="font-size: 1.05rem; opacity: 0.85; margin-bottom: 1.25rem;">
+                        Aprendé vocabulario y gramática en inglés a partir de los objetos reales de tu casa.
+                    </p>
+                </div>
+                """,
+                unsafe_allow_html=True,
+            )
         with col_cta:
             if st.button("📸 Explorar una foto", type="primary", use_container_width=True, key="btn_inicio_explorar"):
                 st.session_state.seccion_navegacion = "Explorar"

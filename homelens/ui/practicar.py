@@ -36,6 +36,10 @@ def renderizar_pantalla_practicar(config: Configuracion) -> None:
         st.session_state.tabs_practicar = pestanas[1]
         st.session_state.seccion_navegacion = "Practicar"
 
+    # Se pidió empezar el cuestionario: asegurar que su pestaña sea la activa
+    if st.session_state.get("scroll_hacia_cuestionario"):
+        st.session_state.tabs_practicar = pestanas[0]
+
     tab_cuestionario, tab_find_it, tab_progreso = st.tabs(
         pestanas,
         key="tabs_practicar",

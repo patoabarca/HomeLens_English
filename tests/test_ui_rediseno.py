@@ -49,6 +49,7 @@ class TestUIRediseno(unittest.TestCase):
     def test_01_pantalla_ingreso_muestra_marca_y_voseo(self) -> None:
         """La pantalla de ingreso muestra el logo SVG, voseo natural y botón de Google."""
         at = AppTest.from_file(RUTA_APP, default_timeout=15)
+        at.session_state.portada_vista = True
         at.run()
         self.assertEqual(len(at.exception), 0)
 
@@ -89,16 +90,13 @@ class TestUIRediseno(unittest.TestCase):
             # El tema inicial por defecto es claro
             self.assertEqual(at.session_state.tema, "claro")
 
-            # Presionar botón de alternancia rápida de tema (luna para pasar a oscuro)
-            btn_tema = next((b for b in at.button if b.key == "btn_toggle_tema_rapido"), None)
-            self.assertIsNotNone(btn_tema)
-            btn_tema.click().run()
+            # El selector de tema vive solo dentro del menú de cuenta
+            self.assertNotIn("btn_toggle_tema_rapido", [b.key for b in at.button])
+
+            at.button(key="btn_tema_oscuro_popover").click().run()
             self.assertEqual(at.session_state.tema, "oscuro")
 
-            # Volver a presionar (sol para pasar a claro)
-            btn_tema_2 = next((b for b in at.button if b.key == "btn_toggle_tema_rapido"), None)
-            self.assertIsNotNone(btn_tema_2)
-            btn_tema_2.click().run()
+            at.button(key="btn_tema_claro_popover").click().run()
             self.assertEqual(at.session_state.tema, "claro")
 
     def test_04_pantalla_inicio_accion_principal_explorar(self) -> None:

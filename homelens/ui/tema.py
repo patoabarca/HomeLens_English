@@ -362,6 +362,7 @@ def inyectar_estilos(tema: str = "claro") -> None:
         color: {violet_primary} !important;
     }}
 
+    div[data-testid="stButtonGroup"] button[aria-checked="true"],
     div[data-testid="stButtonGroup"] button[aria-selected="true"],
     div[data-testid="stButtonGroup"] button[data-checked="true"],
     button[data-testid="stBaseButton-segmented_controlActive"],
@@ -375,6 +376,8 @@ def inyectar_estilos(tema: str = "claro") -> None:
         font-weight: 700 !important;
         box-shadow: 0 2px 8px rgba(124, 58, 237, 0.35) !important;
     }}
+    div[data-testid="stButtonGroup"] button[aria-checked="true"] p,
+    div[data-testid="stButtonGroup"] button[aria-checked="true"] span,
     div[data-testid="stButtonGroup"] button[aria-selected="true"] p,
     div[data-testid="stButtonGroup"] button[data-checked="true"] p,
     div[data-testid="stButtonGroup"] button[aria-selected="true"] span,
@@ -388,6 +391,17 @@ def inyectar_estilos(tema: str = "claro") -> None:
     div[data-testid="stPills"] button[aria-selected="true"] p,
     div[data-testid="stPills"] button[data-checked="true"] p {{
         color: #FFFFFF !important;
+    }}
+
+    /* Selector de objetos compacto: debe entrar junto a la foto y la tarjeta */
+    .stApp [class*="st-key-selector_objeto_activo"] div[data-testid="stButtonGroup"] button {{
+        min-height: 32px !important;
+        padding: 3px 10px !important;
+        margin: 0 !important;
+        font-size: 0.84rem !important;
+    }}
+    .stApp [class*="st-key-selector_objeto_activo"] div[data-testid="stButtonGroup"] button p {{
+        font-size: 0.84rem !important;
     }}
 
     /* Toggles (interruptores) con texto completo y legible */
@@ -460,23 +474,23 @@ def inyectar_estilos(tema: str = "claro") -> None:
     }}
 
     /* Expanders */
-    details[data-testid="stExpander"] {{
+    div[data-testid="stExpander"] details {{
         background-color: {bg_card} !important;
         border: 1px solid {border_color} !important;
         border-radius: 12px !important;
     }}
-    details[data-testid="stExpander"] summary {{
+    div[data-testid="stExpander"] details summary {{
         color: {text_primary} !important;
         font-weight: 600 !important;
     }}
-    details[data-testid="stExpander"] summary p,
-    details[data-testid="stExpander"] summary span {{
+    div[data-testid="stExpander"] details summary p,
+    div[data-testid="stExpander"] details summary span {{
         color: {text_primary} !important;
     }}
-    details[data-testid="stExpander"] summary:hover {{
+    div[data-testid="stExpander"] details summary:hover {{
         color: {violet_primary} !important;
     }}
-    details[data-testid="stExpander"] div[data-testid="stExpanderDetails"] {{
+    div[data-testid="stExpander"] details div[data-testid="stExpanderDetails"] {{
         color: {text_primary} !important;
     }}
 
@@ -717,6 +731,18 @@ def inyectar_estilos(tema: str = "claro") -> None:
     /* El menú emergente se dibuja fuera de .stApp: necesita su propio color de texto */
     div[data-testid="stPopoverBody"] :where(p, span, strong, li, a) {{
         color: {text_primary} !important;
+    }}
+
+    /* Historial de intentos: plegado, pero fácil de encontrar */
+    .st-key-historial_cuestionario div[data-testid="stExpander"] details {{
+        border: 2px solid {violet_primary} !important;
+        background-color: {bg_card} !important;
+    }}
+    .st-key-historial_cuestionario details summary {{
+        background-color: {violet_light} !important;
+    }}
+    .st-key-historial_cuestionario details summary p {{
+        font-size: 1.05rem !important;
     }}
 
     /* En dos columnas, ambas cabeceras miden lo mismo para alinear foto y tarjeta */

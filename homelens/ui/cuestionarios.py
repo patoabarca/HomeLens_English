@@ -14,6 +14,7 @@ from uuid import UUID, uuid4
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 import html
 import streamlit as st
+import streamlit.components.v1 as components
 
 from homelens.config import Configuracion, cargar_configuracion
 from homelens.datos.repositorio import RepositorioHomeLens
@@ -170,37 +171,38 @@ def _renderizar_repaso_intentos_cuestionario(
             if obj.objeto_id not in mapa_objetos:
                 mapa_objetos[obj.objeto_id] = f"{obj.nombre_en} ({obj.nombre_es})"
 
-    with st.expander(
-        f"📖 Ver historial de intentos de cuestionarios ({len(intentos_cuestionario)})",
-        expanded=True,
-    ):
-        for n, it in enumerate(intentos_cuestionario):
-            es_correcto = it.resultado == ResultadoIntento.CORRECTO
-            icono = "✅" if es_correcto else "❌"
-            etiqueta_res = "Correcto" if es_correcto else "Incorrecto"
-            fecha_str = _formatear_fecha_intento(it.fecha)
+    with st.container(key="historial_cuestionario"):
+        with st.expander(
+            f"📖 **Ver historial de intentos de cuestionarios ({len(intentos_cuestionario)})**",
+            expanded=False,
+        ):
+            for n, it in enumerate(intentos_cuestionario):
+                es_correcto = it.resultado == ResultadoIntento.CORRECTO
+                icono = "✅" if es_correcto else "❌"
+                etiqueta_res = "Correcto" if es_correcto else "Incorrecto"
+                fecha_str = _formatear_fecha_intento(it.fecha)
 
-            act_conocida = mapa_actividades.get(it.actividad_id) if it.actividad_id else None
-            nombres_obj = [
-                mapa_objetos[oid] for oid in it.objeto_ids if oid in mapa_objetos
-            ]
-            vocab_str = ", ".join(nombres_obj) if nombres_obj else "Vocabulario practicado"
+                act_conocida = mapa_actividades.get(it.actividad_id) if it.actividad_id else None
+                nombres_obj = [
+                    mapa_objetos[oid] for oid in it.objeto_ids if oid in mapa_objetos
+                ]
+                vocab_str = ", ".join(nombres_obj) if nombres_obj else "Vocabulario practicado"
 
-            with st.container(border=True, key=f"tarjeta_intento_cuestionario_{n}"):
-                st.markdown(f"{icono} **{etiqueta_res}** · 📅 `{fecha_str}`")
-                if act_conocida is not None:
-                    st.markdown(f"**Pregunta:** {act_conocida.pregunta}")
-                    if it.opcion_elegida_id:
-                        txt_opc = next(
-                            (o.texto for o in act_conocida.opciones if o.opcion_id == it.opcion_elegida_id),
-                            it.opcion_elegida_id,
-                        )
-                        st.caption(f"Opción elegida: {txt_opc} · Objetos: {vocab_str}")
-                else:
-                    detalles = [f"Objetos: {vocab_str}"]
-                    if it.opcion_elegida_id:
-                        detalles.append(f"Opción elegida: {it.opcion_elegida_id}")
-                    st.caption(" · ".join(detalles))
+                with st.container(border=True, key=f"tarjeta_intento_cuestionario_{n}"):
+                    st.markdown(f"{icono} **{etiqueta_res}** · 📅 `{fecha_str}`")
+                    if act_conocida is not None:
+                        st.markdown(f"**Pregunta:** {act_conocida.pregunta}")
+                        if it.opcion_elegida_id:
+                            txt_opc = next(
+                                (o.texto for o in act_conocida.opciones if o.opcion_id == it.opcion_elegida_id),
+                                it.opcion_elegida_id,
+                            )
+                            st.caption(f"Opción elegida: {txt_opc} · Objetos: {vocab_str}")
+                    else:
+                        detalles = [f"Objetos: {vocab_str}"]
+                        if it.opcion_elegida_id:
+                            detalles.append(f"Opción elegida: {it.opcion_elegida_id}")
+                        st.caption(" · ".join(detalles))
 
 
 def renderizar_pantalla_cuestionarios(
@@ -209,6 +211,23 @@ def renderizar_pantalla_cuestionarios(
 ) -> None:
     """Renderiza la experiencia completa de cuestionarios interactivos y el repaso de intentos."""
     inicializar_estado_sesion()
+
+    st.markdown('<div id="inicio-cuestionario"></div>', unsafe_allow_html=True)
+    if st.session_state.pop("scroll_hacia_cuestionario", False):
+        components.html(
+            """
+            <script>
+                setTimeout(function() {
+                    const target = window.parent.document.getElementById("inicio-cuestionario");
+                    if (target) {
+                        target.scrollIntoView({behavior: "smooth", block: "start"});
+                    }
+                }, 300);
+            </script>
+            """,
+            height=0,
+            width=0,
+        )
 
     st.header("📝 Prácticas y Cuestionarios")
     st.caption("Responde preguntas contextualizadas sobre los objetos cotidianos de tu hogar.")
