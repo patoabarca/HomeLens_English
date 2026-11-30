@@ -172,6 +172,8 @@ def renderizar_pantalla_captura(config: Configuracion) -> None:
                         caption="Foto lista para analizar",
                         use_container_width=True,
                     )
+                    st.markdown(":green[**✅ Imagen preparada correctamente**]")
+                    st.caption("Formato validado · Orientación revisada · Metadatos saneados · Lista para analizar con IA")
 
                 with col_prev_accion:
                     st.markdown("### ¿Listo para descubrir los objetos?")
