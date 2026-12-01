@@ -36,7 +36,9 @@ from homelens.practicas import (
     mezclar_opciones_actividad,
     validar_y_responder_actividad,
 )
+from homelens.ui.desplazamiento import desplazar_si_corresponde, pedir_desplazamiento
 from homelens.ui.estado import inicializar_estado_sesion, limpiar_datos_cuestionario
+from homelens.ui.globos import festejar_una_vez
 from homelens.ui.texto import _texto_literal_markdown
 
 try:
@@ -128,6 +130,81 @@ def guardar_intentos_cuestionario_finalizado(
 
     st.session_state.cuestionario_error_guardado = None
     return True
+
+
+def _cb_ir_a_exploracion() -> None:
+    st.session_state.seccion_navegacion = "Exploración Visual"
+    pedir_desplazamiento("vista_exploracion")
+
+
+def _cb_confirmar_respuesta(
+    usuario: ContextoUsuario,
+    actividad: Actividad,
+    mapa_etiqueta_a_id: dict[str, str],
+    clave_radio: str,
+) -> None:
+    """Evalúa la opción elegida y deja preparada la devolución."""
+    id_opcion = mapa_etiqueta_a_id.get(st.session_state.get(clave_radio), "")
+    if not id_opcion:
+        st.session_state.cuestionario_aviso = (
+            "warning", "⚠️ Debes seleccionar una de las tres opciones antes de confirmar tu respuesta.",
+        )
+        pedir_desplazamiento("aviso_cuestionario")
+        return
+
+    # Doble verificación contra respuestas duplicadas
+    if actividad.actividad_id in st.session_state.cuestionario_respuestas:
+        return
+
+    res_evaluacion = validar_y_responder_actividad(
+        usuario=usuario,
+        actividad=actividad,
+        opcion_id=id_opcion,
+        intento_id=uuid4(),
+    )
+    if not res_evaluacion.ok or res_evaluacion.valor is None:
+        mensaje_error = (
+            res_evaluacion.error.mensaje_usuario
+            if res_evaluacion.error
+            else "No fue posible evaluar tu respuesta."
+        )
+        st.session_state.cuestionario_aviso = ("error", f"❌ {mensaje_error}")
+        pedir_desplazamiento("aviso_cuestionario")
+        return
+
+    # Guardar respuesta, opción elegida e IntentoPractica con su intento_id único
+    st.session_state.cuestionario_respuestas[actividad.actividad_id] = res_evaluacion.valor
+    st.session_state.cuestionario_opciones_elegidas[actividad.actividad_id] = id_opcion
+    intentos_map: dict[UUID, IntentoPractica] = st.session_state.setdefault("cuestionario_intentos", {})
+    intentos_map[actividad.actividad_id] = construir_intento_cuestionario(
+        usuario=usuario,
+        actividad=actividad,
+        opcion_elegida_id=id_opcion,
+        resultado_practica=res_evaluacion.valor,
+    )
+    st.session_state.cuestionario_confirmado = True
+    pedir_desplazamiento("resultado_cuestionario")
+
+
+def _cb_avanzar(indice: int, total: int) -> None:
+    """Pasa a la siguiente pregunta o al resumen, que guarda los intentos al dibujarse."""
+    if indice + 1 >= total:
+        st.session_state.cuestionario_finalizado = True
+        pedir_desplazamiento("resumen_cuestionario")
+    else:
+        st.session_state.cuestionario_indice_actual = indice + 1
+        st.session_state.cuestionario_confirmado = False
+        pedir_desplazamiento("pregunta_cuestionario")
+
+
+def _cb_reiniciar() -> None:
+    """Empieza un intento nuevo de la misma exploración, conservando su foto."""
+    foto = st.session_state.get("cuestionario_foto_bytes")
+    limpiar_datos_cuestionario()
+    st.session_state.cuestionario_foto_bytes = foto
+    if st.session_state.get("exploracion_actual") is not None:
+        st.session_state.cuestionario_exploracion_id = st.session_state.exploracion_actual.exploracion_id
+    pedir_desplazamiento("pregunta_cuestionario")
 
 
 def _renderizar_repaso_intentos_cuestionario(
@@ -331,14 +408,14 @@ def renderizar_pantalla_cuestionarios(
     with col_foto:
         _renderizar_foto_cuestionario(st.session_state.get("cuestionario_foto_bytes"))
     with col_pregunta:
-        _renderizar_actividad_individual(
-            usuario=usuario,
-            actividad=actividad_actual,
-            actividades=actividades,
-            indice=indice,
-            total=total_actividades,
-            repositorio=repo,
-        )
+        with st.container(key="pregunta_cuestionario"):
+            _renderizar_actividad_individual(
+                usuario=usuario,
+                actividad=actividad_actual,
+                indice=indice,
+                total=total_actividades,
+            )
+            desplazar_si_corresponde("pregunta_cuestionario")
 
     _renderizar_repaso_intentos_cuestionario(
         usuario=usuario,
@@ -374,10 +451,8 @@ def _renderizar_foto_cuestionario(foto: Optional[bytes]) -> None:
 def _renderizar_actividad_individual(
     usuario: ContextoUsuario,
     actividad: Actividad,
-    actividades: List[Actividad],
     indice: int,
     total: int,
-    repositorio: RepositorioHomeLens,
 ) -> None:
     """Muestra una única actividad interactiva con sus opciones y feedback pedagógico."""
     actividad_pub = obtener_actividad_publica(actividad)
@@ -390,9 +465,12 @@ def _renderizar_actividad_individual(
     with col_progreso:
         st.caption(f"Pregunta **{indice + 1}** de **{total}**")
     with col_nav:
-        if st.button("📸 Ver exploración", key=f"btn_ir_exploracion_{actividad.actividad_id}", use_container_width=True):
-            st.session_state.seccion_navegacion = "Exploración Visual"
-            st.rerun()
+        st.button(
+            "📸 Ver exploración",
+            key=f"btn_ir_exploracion_{actividad.actividad_id}",
+            use_container_width=True,
+            on_click=_cb_ir_a_exploracion,
+        )
 
     # Contenedor visual de la pregunta (estilo tarjeta clara y accesible)
     st.markdown(
@@ -441,16 +519,15 @@ def _renderizar_actividad_individual(
 
     # Selector de opciones de respuesta
     st.markdown("**Selecciona tu respuesta:**")
-    etiqueta_seleccionada = st.radio(
+    clave_radio = f"radio_actividad_{actividad.actividad_id}"
+    st.radio(
         label=f"Opciones para la actividad {indice + 1}",
         options=lista_etiquetas,
         index=index_seleccion,
-        key=f"radio_actividad_{actividad.actividad_id}",
+        key=clave_radio,
         disabled=ha_sido_confirmada,
         label_visibility="collapsed",
     )
-
-    id_opcion_seleccionada = mapa_etiqueta_a_id.get(etiqueta_seleccionada, "") if etiqueta_seleccionada else ""
 
     st.markdown("<div style='height: 10px;'></div>", unsafe_allow_html=True)
 
@@ -458,77 +535,54 @@ def _renderizar_actividad_individual(
     if not ha_sido_confirmada:
         col_btn, _ = st.columns([1, 1])
         with col_btn:
-            if st.button("✅ Confirmar respuesta", type="primary", use_container_width=True, key=f"btn_confirmar_{actividad.actividad_id}"):
-                # Validar que el usuario haya seleccionado efectivamente una opción
-                if not etiqueta_seleccionada or not id_opcion_seleccionada:
-                    st.warning("⚠️ Debes seleccionar una de las tres opciones antes de confirmar tu respuesta.")
-                    return
-
-                # Doble verificación contra respuestas duplicadas
-                if actividad.actividad_id in st.session_state.cuestionario_respuestas:
-                    st.rerun()
-                    return
-
-                res_evaluacion = validar_y_responder_actividad(
-                    usuario=usuario,
-                    actividad=actividad,
-                    opcion_id=id_opcion_seleccionada,
-                    intento_id=uuid4(),
-                )
-
-                if res_evaluacion.ok and res_evaluacion.valor is not None:
-                    # Guardar respuesta, opción elegida e IntentoPractica con su intento_id único
-                    st.session_state.cuestionario_respuestas[actividad.actividad_id] = res_evaluacion.valor
-                    st.session_state.cuestionario_opciones_elegidas[actividad.actividad_id] = id_opcion_seleccionada
-                    intentos_map: dict[UUID, IntentoPractica] = st.session_state.setdefault("cuestionario_intentos", {})
-                    intentos_map[actividad.actividad_id] = construir_intento_cuestionario(
-                        usuario=usuario,
-                        actividad=actividad,
-                        opcion_elegida_id=id_opcion_seleccionada,
-                        resultado_practica=res_evaluacion.valor,
-                    )
-                    st.session_state.cuestionario_confirmado = True
-                    st.rerun()
-                else:
-                    mensaje_error = (
-                        res_evaluacion.error.mensaje_usuario
-                        if res_evaluacion.error
-                        else "No fue posible evaluar tu respuesta."
-                    )
-                    st.error(f"❌ {mensaje_error}")
+            st.button(
+                "✅ Confirmar respuesta",
+                type="primary",
+                use_container_width=True,
+                key=f"btn_confirmar_{actividad.actividad_id}",
+                on_click=_cb_confirmar_respuesta,
+                args=(usuario, actividad, mapa_etiqueta_a_id, clave_radio),
+            )
+        aviso = st.session_state.pop("cuestionario_aviso", None)
+        if aviso is not None:
+            tipo, mensaje = aviso
+            with st.container(key="aviso_cuestionario"):
+                (st.warning if tipo == "warning" else st.error)(mensaje)
+                desplazar_si_corresponde("aviso_cuestionario")
 
     # 2. Caso: Respuesta confirmada -> Mostrar devolución didáctica inmediata
     else:
         es_acierto = (resultado_previo.resultado == ResultadoIntento.CORRECTO)
 
-        if es_acierto:
-            st.success("🎉 **¡Excelente! Tu respuesta es correcta.**")
-        else:
-            texto_correcta = next(
-                (o.texto for o in actividad.opciones if o.opcion_id == actividad.opcion_correcta_id),
-                actividad.opcion_correcta_id,
-            )
-            st.error(f"❌ **Respuesta incorrecta.** La opción correcta era: **{texto_correcta}**")
+        with st.container(key="resultado_cuestionario"):
+            if es_acierto:
+                st.success("🎉 **¡Excelente! Tu respuesta es correcta.**")
+            else:
+                texto_correcta = next(
+                    (o.texto for o in actividad.opciones if o.opcion_id == actividad.opcion_correcta_id),
+                    actividad.opcion_correcta_id,
+                )
+                st.error(f"❌ **Respuesta incorrecta.** La opción correcta era: **{texto_correcta}**")
 
-        # Explicación educativa recibida del servidor
-        st.info(f"💡 **Explicación pedagógica:**\n\n{resultado_previo.explicacion}")
+            # Explicación educativa recibida del servidor
+            st.info(f"💡 **Explicación pedagógica:**\n\n{resultado_previo.explicacion}")
 
-        st.divider()
+            st.divider()
 
-        # Botón de avance
-        col_next, _ = st.columns([1, 1])
-        with col_next:
-            es_ultima = (indice + 1 >= total)
-            etiqueta_boton_siguiente = "🎉 Ver resumen final" if es_ultima else "Siguiente actividad ➡️"
-
-            if st.button(etiqueta_boton_siguiente, type="primary", use_container_width=True, key=f"btn_sig_{actividad.actividad_id}"):
-                if es_ultima:
-                    st.session_state.cuestionario_finalizado = True
-                    guardar_intentos_cuestionario_finalizado(usuario, actividades, repositorio)
-                else:
-                    st.session_state.cuestionario_indice_actual = indice + 1
-                    st.session_state.cuestionario_confirmado = False
-                st.rerun()
+            # Botón de avance
+            col_next, _ = st.columns([1, 1])
+            with col_next:
+                es_ultima = (indice + 1 >= total)
+                etiqueta_boton_siguiente = "🎉 Ver resumen final" if es_ultima else "Siguiente actividad ➡️"
+                st.button(
+                    etiqueta_boton_siguiente,
+                    type="primary",
+                    use_container_width=True,
+                    key=f"btn_sig_{actividad.actividad_id}",
+                    on_click=_cb_avanzar,
+                    args=(indice, total),
+                )
+            desplazar_si_corresponde("resultado_cuestionario")
 
 
 def _renderizar_resumen_final(
@@ -539,9 +593,12 @@ def _renderizar_resumen_final(
     repositorio: RepositorioHomeLens,
 ) -> None:
     """Muestra el reporte pedagógico final, el estado del guardado y el repaso de resultados."""
-    # Si se llegó al resumen final sin haber intentado aún el guardado automático, ejecutarlo una vez
+    # Si se llegó al resumen final sin haber intentado aún el guardado automático, ejecutarlo una vez.
+    # El lugar del aviso se reserva siempre para que el resto de la pantalla no cambie de posición.
+    zona_guardado = st.empty()
     if not st.session_state.get("cuestionario_guardado_intentado", False):
-        guardar_intentos_cuestionario_finalizado(usuario, actividades, repositorio)
+        with zona_guardado, st.spinner("Guardando tus resultados…"):
+            guardar_intentos_cuestionario_finalizado(usuario, actividades, repositorio)
 
     respuestas: dict[UUID, ResultadoPractica] = st.session_state.get("cuestionario_respuestas", {})
     opciones_elegidas: dict[UUID, str] = st.session_state.get("cuestionario_opciones_elegidas", {})
@@ -552,41 +609,47 @@ def _renderizar_resumen_final(
 
     porcentaje = int(round((total_correctas / total) * 100)) if total > 0 else 0
 
-    st.balloons() if total_correctas == total else None
+    # Cada ejecución vuelve a dibujar el resumen: el festejo debe ocurrir solo una vez
+    festejar_una_vez("cuestionario_festejado", total_correctas == total)
 
-    # Tarjeta de resumen general
-    color_borde = "#16a34a" if total_correctas == total else ("#0284c7" if total_correctas > 0 else "#ea580c")
-    st.markdown(
-        f"""
-        <div style='background-color: rgba(22, 163, 74, 0.05); border: 2px solid {color_borde}; padding: 24px; border-radius: 12px; text-align: center; margin-bottom: 24px;'>
-            <h2 style='margin: 0 0 10px 0;'>🏁 ¡Cuestionario Completado!</h2>
-            <p style='font-size: 1.15em; opacity: 0.85; margin-bottom: 12px;'>Has respondido todas las actividades de esta exploración.</p>
-            <div style='font-size: 2.5em; font-weight: bold; color: {color_borde}; margin-bottom: 8px;'>
-                {total_correctas} / {total}
+    with st.container(key="resumen_cuestionario"):
+        # Tarjeta de resumen general
+        color_borde = "#16a34a" if total_correctas == total else ("#0284c7" if total_correctas > 0 else "#ea580c")
+        st.markdown(
+            f"""
+            <div style='background-color: rgba(22, 163, 74, 0.05); border: 2px solid {color_borde}; padding: 24px; border-radius: 12px; text-align: center; margin-bottom: 24px;'>
+                <h2 style='margin: 0 0 10px 0;'>🏁 ¡Cuestionario Completado!</h2>
+                <p style='font-size: 1.15em; opacity: 0.85; margin-bottom: 12px;'>Has respondido todas las actividades de esta exploración.</p>
+                <div style='font-size: 2.5em; font-weight: bold; color: {color_borde}; margin-bottom: 8px;'>
+                    {total_correctas} / {total}
+                </div>
+                <p style='font-weight: 500; font-size: 1.1em;'>Rendimiento: <strong>{porcentaje}% de aciertos</strong></p>
             </div>
-            <p style='font-weight: 500; font-size: 1.1em;'>Rendimiento: <strong>{porcentaje}% de aciertos</strong></p>
-        </div>
-        """,
-        unsafe_allow_html=True,
-    )
+            """,
+            unsafe_allow_html=True,
+        )
 
-    # Estado de persistencia y botón de reintento con el mismo intento_id si falló
-    error_guardado = st.session_state.get("cuestionario_error_guardado")
-    if error_guardado:
-        st.error(f"❌ No se pudo guardar el resultado: {error_guardado}")
-        if st.button(
-            "💾 Reintentar guardado de resultados",
-            type="primary",
-            use_container_width=True,
-            key="btn_reintentar_guardado_cuestionario",
-        ):
-            if guardar_intentos_cuestionario_finalizado(usuario, actividades, repositorio):
-                st.toast("✅ Resultados guardados correctamente.")
-            st.rerun()
-    else:
-        todos_registrados = bool(respuestas) and all(r.registrado for r in respuestas.values())
-        if todos_registrados:
-            st.success("💾 Tus resultados de este cuestionario fueron guardados para repasar.")
+        # Estado de persistencia y botón de reintento con el mismo intento_id si falló
+        error_guardado = st.session_state.get("cuestionario_error_guardado")
+        if error_guardado:
+            st.error(f"❌ No se pudo guardar el resultado: {error_guardado}")
+            if st.button(
+                "💾 Reintentar guardado de resultados",
+                type="primary",
+                use_container_width=True,
+                key="btn_reintentar_guardado_cuestionario",
+            ):
+                with st.spinner("Guardando tus resultados…"):
+                    guardado = guardar_intentos_cuestionario_finalizado(usuario, actividades, repositorio)
+                if guardado:
+                    st.toast("✅ Resultados guardados correctamente.")
+                pedir_desplazamiento("resumen_cuestionario")
+                st.rerun()
+        else:
+            todos_registrados = bool(respuestas) and all(r.registrado for r in respuestas.values())
+            if todos_registrados:
+                st.success("💾 Tus resultados de este cuestionario fueron guardados para repasar.")
+        desplazar_si_corresponde("resumen_cuestionario")
 
     # Detalle de cada pregunta
     st.subheader("📋 Revisión de Respuestas")
@@ -614,16 +677,21 @@ def _renderizar_resumen_final(
     # Acciones posteriores (un intento nuevo iniciado por el usuario genera nuevos intento_id)
     col_reiniciar, col_volver = st.columns(2)
     with col_reiniciar:
-        if st.button("🔄 Reiniciar este cuestionario", use_container_width=True, key="btn_reiniciar_cuestionario"):
-            limpiar_datos_cuestionario()
-            if st.session_state.get("exploracion_actual") is not None:
-                st.session_state.cuestionario_exploracion_id = st.session_state.exploracion_actual.exploracion_id
-            st.rerun()
+        st.button(
+            "🔄 Reiniciar este cuestionario",
+            use_container_width=True,
+            key="btn_reiniciar_cuestionario",
+            on_click=_cb_reiniciar,
+        )
 
     with col_volver:
-        if st.button("📸 Volver a la Exploración Visual", type="primary", use_container_width=True, key="btn_volver_exploracion_cuestionario"):
-            st.session_state.seccion_navegacion = "Exploración Visual"
-            st.rerun()
+        st.button(
+            "📸 Volver a la Exploración Visual",
+            type="primary",
+            use_container_width=True,
+            key="btn_volver_exploracion_cuestionario",
+            on_click=_cb_ir_a_exploracion,
+        )
 
     _renderizar_repaso_intentos_cuestionario(
         usuario=usuario,

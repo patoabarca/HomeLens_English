@@ -14,6 +14,7 @@ import streamlit as st
 
 from homelens.config import Configuracion
 from homelens.datos.supabase import RepositorioSupabase
+from homelens.ui.desplazamiento import pedir_desplazamiento
 from homelens.ui.exploracion import mostrar_exploracion
 
 try:
@@ -125,7 +126,8 @@ def renderizar_pantalla_historial(config: Configuracion) -> None:
 
             with col_accion:
                 if st.button("📖 Abrir exploración", key=f"btn_recuperar_{exp.exploracion_id}", use_container_width=True):
-                    res_recuperar = repo.obtener_exploracion(usuario=usuario, exploracion_id=exp.exploracion_id)
+                    with st.spinner("Abriendo…"):
+                        res_recuperar = repo.obtener_exploracion(usuario=usuario, exploracion_id=exp.exploracion_id)
                     if res_recuperar.ok and res_recuperar.valor is not None:
                         st.session_state.imagen_cargada_bytes = None
                         st.session_state.imagen_preparada = None
@@ -139,6 +141,7 @@ def renderizar_pantalla_historial(config: Configuracion) -> None:
                         st.session_state.exploracion_en_vista_historial = res_recuperar.valor
                         st.session_state.seccion_navegacion = "Explorar"
                         st.toast("✅ Exploración abierta con éxito.")
+                        pedir_desplazamiento("vista_exploracion")
                         st.rerun()
                     else:
                         st.error(

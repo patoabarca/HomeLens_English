@@ -333,7 +333,8 @@ def mostrar_exploracion(
                         anon_key=cfg.supabase_anon_key if cfg else None,
                         almacen_demo=st.session_state.get("_exploraciones_demo"),
                     )
-                    res_g = repo.guardar_exploracion(usuario_actual, exploracion)
+                    with st.spinner("Guardando…"):
+                        res_g = repo.guardar_exploracion(usuario_actual, exploracion)
                     if res_g.ok:
                         guardadas.add(exploracion.exploracion_id)
                         st.session_state.exploraciones_guardadas_ids = guardadas

@@ -21,6 +21,7 @@ from homelens.agente_tutor.cargador import (
 from homelens.agente_tutor.contratos import EstadoPracticaTutor
 from homelens.integraciones.gemini import AdaptadorGemini
 from homelens.modelos import Exploracion
+from homelens.ui.desplazamiento import desplazar_si_corresponde, pedir_desplazamiento
 
 
 def _sincronizar_resaltado_foto(
@@ -67,15 +68,21 @@ def _invocar_orquestador_ui(
             adaptador_efectivo = candidato
 
     ev_id = evento_id or str(uuid4())
-    res = mod_orq.ejecutar_orquestar_practica(
-        evento=evento,
-        estado_practica=estado_tutor,
-        exploracion=exploracion,
-        respuesta_alumno=respuesta_alumno,
-        evento_id=ev_id,
-        adaptador=adaptador_efectivo,
-        policy_override=policy_override or st.session_state.get("_tutor_policy_override"),
-    )
+    # Gemini puede tardar: sin aviso parece que el botón no respondió
+    with st.spinner("El tutor está pensando…"):
+        res = mod_orq.ejecutar_orquestar_practica(
+            evento=evento,
+            estado_practica=estado_tutor,
+            exploracion=exploracion,
+            respuesta_alumno=respuesta_alumno,
+            evento_id=ev_id,
+            adaptador=adaptador_efectivo,
+            policy_override=policy_override or st.session_state.get("_tutor_policy_override"),
+        )
+    if evento == "INICIAR_PRACTICA":
+        pedir_desplazamiento("tarjeta_tutor")
+    elif evento != "CERRAR_PRACTICA":
+        pedir_desplazamiento("zona_tutor")
     st.session_state.tutor_estado = estado_tutor
 
     if res.ok and res.valor is not None:
@@ -158,7 +165,9 @@ def renderizar_seccion_tutor_en_exploracion(
     def ocultar_respuesta(texto: str) -> str:
         if not pendiente or objetivo is None or not objetivo.nombre_en.strip():
             return texto
-        return re.sub(re.escape(objetivo.nombre_en.strip()), "…", texto, flags=re.IGNORECASE)
+        # Solo la palabra entera (o su plural): «table» no debe recortar «Tablet» ni «tableta»
+        palabra = re.escape(objetivo.nombre_en.strip())
+        return re.sub(rf"(?<!\w){palabra}(?:es|s)?(?!\w)", "…", texto, flags=re.IGNORECASE)
 
     with st.container(border=True, key="tarjeta_tutor"):
         with st.container(horizontal=True, horizontal_alignment="distribute", vertical_alignment="center"):
@@ -183,126 +192,128 @@ def renderizar_seccion_tutor_en_exploracion(
             f"Refuerzos: **{estado_tutor.refuerzos_realizados}/{limites.get('max_refuerzos', 2)}**"
         )
 
-        # Mostrar error y opción de reintentar sin duplicar el intento anterior
-        op_fallida = st.session_state.get("tutor_ultima_operacion_fallida")
-        if estado_tutor.error_actual or op_fallida:
-            msg_err = estado_tutor.error_actual or (op_fallida.get("mensaje_error") if op_fallida else "")
-            st.warning(f"⚠️ {msg_err}")
-            if op_fallida:
-                if st.button(
-                    "🔄 Reintentar operación",
-                    key="btn_tutor_reintentar",
-                ):
-                    _invocar_orquestador_ui(
-                        evento=op_fallida["evento"],
-                        estado_tutor=estado_tutor,
-                        exploracion=exploracion,
-                        respuesta_alumno=op_fallida.get("respuesta_alumno"),
-                        adaptador=adaptador,
-                    )
-                    st.rerun()
-
-        # Mostrar devolución de la última evaluación si existe
-        if estado_tutor.ultima_evaluacion is not None:
-            ev = estado_tutor.ultima_evaluacion
-            if ev.valoracion == "CORRECTA":
-                st.success(f"✅ **{ev.devolucion}**")
-            elif ev.valoracion == "PARCIAL":
-                st.info(f"🟡 **{ocultar_respuesta(ev.devolucion)}**")
-            else:
-                st.warning(f"🔎 **{ocultar_respuesta(ev.devolucion)}**")
-
-            if estado_tutor.mensaje_transicion:
-                st.caption(f"🧭 *Decisión del tutor ({estado_tutor.ultima_accion_pedagogica}):* {ocultar_respuesta(estado_tutor.mensaje_transicion)}")
-
-        # Estado de cierre de la práctica
-        if estado_tutor.estado == "FINALIZADA":
-            st.info(f"🏁 {estado_tutor.mensaje_cierre or 'Práctica finalizada.'}")
-            if st.button(
-                "🔄 Iniciar nueva ronda con el tutor",
-                type="primary",
-                key="btn_tutor_reiniciar",
-            ):
-                _invocar_orquestador_ui(
-                    evento="INICIAR_PRACTICA",
-                    estado_tutor=estado_tutor,
-                    exploracion=exploracion,
-                    adaptador=adaptador,
-                )
-                st.rerun()
-        elif estado_tutor.actividad_actual is not None:
-            # Mostrar al alumno únicamente la proyección pública vista_alumno()
-            vista_publica = estado_tutor.actividad_actual.vista_alumno()
-            etiqueta_tipo = "🔁 Consigna de refuerzo" if vista_publica["es_refuerzo"] else "📝 Consigna actual"
-            st.markdown(
-                f"""
-                <div class="hl-tutor-box">
-                    <div class="hl-tutor-tag">{etiqueta_tipo}</div>
-                    <div class="hl-tutor-consigna">{html.escape(ocultar_respuesta(vista_publica["consigna"]))}</div>
-                </div>
-                """,
-                unsafe_allow_html=True,
-            )
-
-            # Mostrar pistas otorgadas para la actividad vigente
-            for pista in estado_tutor.pistas_actividad_actual:
-                origen_lbl = "Solicitada por el alumno" if pista.origen == "SOLICITUD_ALUMNO" else "Ofrecida por el tutor"
-                st.info(f"💡 **Pista #{pista.numero_pista}** (*{origen_lbl}*): {ocultar_respuesta(pista.texto_pista)}")
-
-            # Si el alumno acertó y la decisión fue AVANZAR, ofrecer botón para pasar al siguiente objeto
-            if estado_tutor.estado == "EVALUADA" and estado_tutor.ultima_accion_pedagogica == "AVANZAR":
-                if st.button(
-                    "➡️ Siguiente actividad",
-                    type="primary",
-                    use_container_width=True,
-                    key="btn_tutor_avanzar",
-                ):
-                    _invocar_orquestador_ui(
-                        evento="AVANZAR_ACTIVIDAD",
-                        estado_tutor=estado_tutor,
-                        exploracion=exploracion,
-                        adaptador=adaptador,
-                    )
-                    st.rerun()
-            else:
-                key_input = (
-                    f"input_respuesta_tutor_{vista_publica['actividad_tutor_id']}_"
-                    f"{estado_tutor.turnos_consumidos}"
-                )
-                respuesta_txt = st.text_input(
-                    "Escribe tu respuesta en inglés:",
-                    key=key_input,
-                    placeholder="Escribí tu respuesta",
-                )
-                col_env, col_pista = st.columns(2)
-                with col_env:
+        with st.container(key="zona_tutor"):
+            # Mostrar error y opción de reintentar sin duplicar el intento anterior
+            op_fallida = st.session_state.get("tutor_ultima_operacion_fallida")
+            if estado_tutor.error_actual or op_fallida:
+                msg_err = estado_tutor.error_actual or (op_fallida.get("mensaje_error") if op_fallida else "")
+                st.warning(f"⚠️ {msg_err}")
+                if op_fallida:
                     if st.button(
-                        "📨 Enviar respuesta",
+                        "🔄 Reintentar operación",
+                        key="btn_tutor_reintentar",
+                    ):
+                        _invocar_orquestador_ui(
+                            evento=op_fallida["evento"],
+                            estado_tutor=estado_tutor,
+                            exploracion=exploracion,
+                            respuesta_alumno=op_fallida.get("respuesta_alumno"),
+                            adaptador=adaptador,
+                        )
+                        st.rerun()
+
+            # Mostrar devolución de la última evaluación si existe
+            if estado_tutor.ultima_evaluacion is not None:
+                ev = estado_tutor.ultima_evaluacion
+                if ev.valoracion == "CORRECTA":
+                    st.success(f"✅ **{ev.devolucion}**")
+                elif ev.valoracion == "PARCIAL":
+                    st.info(f"🟡 **{ocultar_respuesta(ev.devolucion)}**")
+                else:
+                    st.warning(f"🔎 **{ocultar_respuesta(ev.devolucion)}**")
+
+                if estado_tutor.mensaje_transicion:
+                    st.caption(f"🧭 *Decisión del tutor ({estado_tutor.ultima_accion_pedagogica}):* {ocultar_respuesta(estado_tutor.mensaje_transicion)}")
+
+            # Estado de cierre de la práctica
+            if estado_tutor.estado == "FINALIZADA":
+                st.info(f"🏁 {estado_tutor.mensaje_cierre or 'Práctica finalizada.'}")
+                if st.button(
+                    "🔄 Iniciar nueva ronda con el tutor",
+                    type="primary",
+                    key="btn_tutor_reiniciar",
+                ):
+                    _invocar_orquestador_ui(
+                        evento="INICIAR_PRACTICA",
+                        estado_tutor=estado_tutor,
+                        exploracion=exploracion,
+                        adaptador=adaptador,
+                    )
+                    st.rerun()
+            elif estado_tutor.actividad_actual is not None:
+                # Mostrar al alumno únicamente la proyección pública vista_alumno()
+                vista_publica = estado_tutor.actividad_actual.vista_alumno()
+                etiqueta_tipo = "🔁 Consigna de refuerzo" if vista_publica["es_refuerzo"] else "📝 Consigna actual"
+                st.markdown(
+                    f"""
+                    <div class="hl-tutor-box">
+                        <div class="hl-tutor-tag">{etiqueta_tipo}</div>
+                        <div class="hl-tutor-consigna">{html.escape(ocultar_respuesta(vista_publica["consigna"]))}</div>
+                    </div>
+                    """,
+                    unsafe_allow_html=True,
+                )
+
+                # Mostrar pistas otorgadas para la actividad vigente
+                for pista in estado_tutor.pistas_actividad_actual:
+                    origen_lbl = "Solicitada por el alumno" if pista.origen == "SOLICITUD_ALUMNO" else "Ofrecida por el tutor"
+                    st.info(f"💡 **Pista #{pista.numero_pista}** (*{origen_lbl}*): {ocultar_respuesta(pista.texto_pista)}")
+
+                # Si el alumno acertó y la decisión fue AVANZAR, ofrecer botón para pasar al siguiente objeto
+                if estado_tutor.estado == "EVALUADA" and estado_tutor.ultima_accion_pedagogica == "AVANZAR":
+                    if st.button(
+                        "➡️ Siguiente actividad",
                         type="primary",
                         use_container_width=True,
-                        key="btn_tutor_enviar_respuesta",
+                        key="btn_tutor_avanzar",
                     ):
                         _invocar_orquestador_ui(
-                            evento="ENVIAR_RESPUESTA",
-                            estado_tutor=estado_tutor,
-                            exploracion=exploracion,
-                            respuesta_alumno=respuesta_txt,
-                            adaptador=adaptador,
-                        )
-                        st.rerun()
-                with col_pista:
-                    if st.button(
-                        "💡 Dame una pista",
-                        use_container_width=True,
-                        key="btn_tutor_pedir_pista",
-                    ):
-                        _invocar_orquestador_ui(
-                            evento="PEDIR_PISTA",
+                            evento="AVANZAR_ACTIVIDAD",
                             estado_tutor=estado_tutor,
                             exploracion=exploracion,
                             adaptador=adaptador,
                         )
                         st.rerun()
+                else:
+                    key_input = (
+                        f"input_respuesta_tutor_{vista_publica['actividad_tutor_id']}_"
+                        f"{estado_tutor.turnos_consumidos}"
+                    )
+                    respuesta_txt = st.text_input(
+                        "Escribe tu respuesta en inglés:",
+                        key=key_input,
+                        placeholder="Escribí tu respuesta",
+                    )
+                    col_env, col_pista = st.columns(2)
+                    with col_env:
+                        if st.button(
+                            "📨 Enviar respuesta",
+                            type="primary",
+                            use_container_width=True,
+                            key="btn_tutor_enviar_respuesta",
+                        ):
+                            _invocar_orquestador_ui(
+                                evento="ENVIAR_RESPUESTA",
+                                estado_tutor=estado_tutor,
+                                exploracion=exploracion,
+                                respuesta_alumno=respuesta_txt,
+                                adaptador=adaptador,
+                            )
+                            st.rerun()
+                    with col_pista:
+                        if st.button(
+                            "💡 Dame una pista",
+                            use_container_width=True,
+                            key="btn_tutor_pedir_pista",
+                        ):
+                            _invocar_orquestador_ui(
+                                evento="PEDIR_PISTA",
+                                estado_tutor=estado_tutor,
+                                exploracion=exploracion,
+                                adaptador=adaptador,
+                            )
+                            st.rerun()
+            desplazar_si_corresponde("zona_tutor")
 
         # Registro observable de eventos para la defensa
         with st.expander("🔎 Registro observable del Agente Tutor (Defensa)", expanded=False):
@@ -317,3 +328,5 @@ def renderizar_seccion_tutor_en_exploracion(
                         f"↳ {reg.resumen_observable} "
                         f"*(Respuestas: {reg.conteo_respuestas} · Pistas: {reg.conteo_pistas})*"
                     )
+
+        desplazar_si_corresponde("tarjeta_tutor")

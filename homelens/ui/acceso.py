@@ -6,12 +6,52 @@ con opción de reintento y el modo demostración local para desarrollo.
 """
 
 from __future__ import annotations
+import time
 import streamlit as st
 
 from homelens.config import Configuracion
 from homelens.acceso import iniciar_acceso, iniciar_acceso_demo
 from homelens.ui.tema import obtener_logo_svg
 from homelens.ui.navegador import identificar_navegador
+
+
+# El intento de ingreso se descarta a los 10 minutos: el enlace se renueva antes
+_VIGENCIA_ENLACE_S = 8 * 60
+
+
+@st.fragment(run_every=60)
+def _boton_google(config: Configuracion) -> None:
+    """Botón de ingreso con un enlace vigente aunque la pantalla quede abierta un rato."""
+    navegador = identificar_navegador()
+    res_acceso = st.session_state.get("_solicitud_acceso")
+    if res_acceso is not None:
+        creada = st.session_state.setdefault("_solicitud_acceso_creada", time.time())
+        if time.time() - creada > _VIGENCIA_ENLACE_S:
+            res_acceso = None
+    if navegador and res_acceso is None:
+        res_acceso = iniciar_acceso(
+            retorno_permitido=config.auth_redirect_url,
+            config=config,
+            navegador=navegador,
+        )
+        if res_acceso.ok:
+            st.session_state._solicitud_acceso = res_acceso
+            st.session_state._solicitud_acceso_creada = time.time()
+
+    if res_acceso is None:
+        st.caption("Preparando ingreso seguro…")
+    elif res_acceso.ok and res_acceso.valor is not None:
+        st.link_button(
+            "🌐 Continuar con Google",
+            url=res_acceso.valor.url_autorizacion,
+            type="primary",
+            use_container_width=True,
+            help="Ingresá de forma segura con tu cuenta de Google",
+        )
+        st.caption("🔒 Acceso seguro con Google. No almacenamos tus contraseñas.")
+    else:
+        error_msg = res_acceso.error.mensaje_usuario if res_acceso.error else "Error al iniciar conexión segura."
+        st.error(f"⚠️ {error_msg}")
 
 
 def renderizar_pantalla_acceso(config: Configuracion) -> None:
@@ -65,32 +105,7 @@ def renderizar_pantalla_acceso(config: Configuracion) -> None:
 
             # 2. Botón Principal: Continuar con Google vía Supabase Auth
             if config.tiene_supabase:
-                navegador = identificar_navegador()
-                res_acceso = st.session_state.get("_solicitud_acceso")
-                if navegador and res_acceso is None:
-                    res_acceso = iniciar_acceso(
-                        retorno_permitido=config.auth_redirect_url,
-                        config=config,
-                        navegador=navegador,
-                    )
-                    if res_acceso.ok:
-                        st.session_state._solicitud_acceso = res_acceso
-
-                if res_acceso is None:
-                    st.caption("Preparando ingreso seguro…")
-                elif res_acceso.ok and res_acceso.valor is not None:
-                    url_google = res_acceso.valor.url_autorizacion
-                    st.link_button(
-                        "🌐 Continuar con Google",
-                        url=url_google,
-                        type="primary",
-                        use_container_width=True,
-                        help="Ingresá de forma segura con tu cuenta de Google",
-                    )
-                    st.caption("🔒 Acceso seguro con Google. No almacenamos tus contraseñas.")
-                else:
-                    error_msg = res_acceso.error.mensaje_usuario if res_acceso.error else "Error al iniciar conexión segura."
-                    st.error(f"⚠️ {error_msg}")
+                _boton_google(config)
             else:
                 st.warning("⚠️ **Ingreso con Google pendiente de configuración en .env**")
                 st.caption("Se requiere configurar `SUPABASE_URL` y `SUPABASE_ANON_KEY` para OAuth.")

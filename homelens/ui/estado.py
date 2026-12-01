@@ -87,6 +87,8 @@ def inicializar_estado_sesion() -> None:
         st.session_state.cuestionario_guardado_intentado = False
     if "cuestionario_error_guardado" not in st.session_state:
         st.session_state.cuestionario_error_guardado = None
+    if "cuestionario_festejado" not in st.session_state:
+        st.session_state.cuestionario_festejado = False
     # Estado de desafíos Find It (M6 - Partes 10, 11 y 12)
     if "find_it_desafio_id" not in st.session_state:
         st.session_state.find_it_desafio_id = None
@@ -164,6 +166,7 @@ def limpiar_datos_cuestionario() -> None:
     st.session_state.cuestionario_intentos_guardados_ids = set()
     st.session_state.cuestionario_guardado_intentado = False
     st.session_state.cuestionario_error_guardado = None
+    st.session_state.cuestionario_festejado = False
 
     # Eliminar claves dinámicas de selección de widgets para forzar deselección limpia
     for k in list(st.session_state.keys()):

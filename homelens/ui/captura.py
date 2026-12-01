@@ -12,6 +12,7 @@ import streamlit as st
 from homelens.config import Configuracion
 from homelens.imagenes import preparar_imagen
 from homelens.analisis import analizar_exploracion
+from homelens.ui.desplazamiento import desplazar_si_corresponde, pedir_desplazamiento
 from homelens.ui.estado import (
     registrar_nueva_imagen,
     descartar_imagen_actual,
@@ -37,6 +38,7 @@ def _analizar_foto_preparada() -> None:
             st.session_state.error_analisis = None
             st.session_state.objeto_seleccionado_id = None
             st.session_state.imagen_asociada_id = hash(st.session_state.imagen_preparada.contenido)
+            pedir_desplazamiento("vista_exploracion")
             st.rerun()
         else:
             st.session_state.exploracion_actual = None
@@ -46,6 +48,7 @@ def _analizar_foto_preparada() -> None:
                 if res_analisis.error
                 else "No pudimos analizar la foto. Verificá tu conexión o probá con otra imagen más nítida."
             )
+            pedir_desplazamiento("tarjeta_error_analisis")
             st.rerun()
 
 
@@ -60,10 +63,12 @@ def renderizar_pantalla_captura(config: Configuracion) -> None:
         ):
             imagen_valida = st.session_state.imagen_preparada
 
-        mostrar_exploracion(
-            exploracion=st.session_state.exploracion_actual,
-            imagen=imagen_valida,
-        )
+        with st.container(key="vista_exploracion"):
+            mostrar_exploracion(
+                exploracion=st.session_state.exploracion_actual,
+                imagen=imagen_valida,
+            )
+            desplazar_si_corresponde("vista_exploracion")
         return
 
     # Si no hay exploración activa, mostrar la interfaz de carga / captura
@@ -91,6 +96,7 @@ def renderizar_pantalla_captura(config: Configuracion) -> None:
             index=0 if st.session_state.origen_imagen == "archivo" else 1,
             horizontal=True,
             label_visibility="collapsed",
+            key="radio_origen_imagen",
         )
     with col_limites:
         st.markdown(
@@ -144,6 +150,7 @@ def renderizar_pantalla_captura(config: Configuracion) -> None:
             if res_prep.ok and res_prep.valor is not None:
                 st.session_state.imagen_preparada = res_prep.valor
                 st.session_state.error_preparacion = None
+                pedir_desplazamiento("tarjeta_vista_previa")
             else:
                 st.session_state.imagen_preparada = None
                 st.session_state.error_preparacion = (
@@ -151,6 +158,7 @@ def renderizar_pantalla_captura(config: Configuracion) -> None:
                     if res_prep.error
                     else "No se pudo procesar la imagen seleccionada."
                 )
+                pedir_desplazamiento("tarjeta_error_preparacion")
 
         # Mostrar error de preparación si ocurrió (por ejemplo, límite de 10 MB superado)
         if st.session_state.get("error_preparacion"):
@@ -159,6 +167,7 @@ def renderizar_pantalla_captura(config: Configuracion) -> None:
                 if st.button("🔄 Probar con otra foto", key="btn_error_prep_otra"):
                     descartar_imagen_actual()
                     st.rerun()
+                desplazar_si_corresponde("tarjeta_error_preparacion")
             return
 
         # Vista previa y acción de análisis
@@ -189,6 +198,7 @@ def renderizar_pantalla_captura(config: Configuracion) -> None:
                     if st.button("🗑️ Elegir otra foto", use_container_width=True, key="btn_descartar_antes_analisis"):
                         descartar_imagen_actual()
                         st.rerun()
+                desplazar_si_corresponde("tarjeta_vista_previa")
 
         # Error en el análisis con recuperación pedagógica
         if st.session_state.get("error_analisis"):
@@ -210,3 +220,4 @@ def renderizar_pantalla_captura(config: Configuracion) -> None:
                     if st.button("📷 Cambiar foto", use_container_width=True, key="btn_cambiar_foto_tras_error"):
                         descartar_imagen_actual()
                         st.rerun()
+                desplazar_si_corresponde("tarjeta_error_analisis")

@@ -794,6 +794,18 @@ def inyectar_estilos(tema: str = "claro") -> None:
             text-align: center !important;
             justify-content: center !important;
         }}
+        /* Respuestas del cuestionario: una por renglón, para tocarlas con comodidad */
+        .st-key-pregunta_cuestionario div[data-testid="stRadio"] > div[role="radiogroup"] {{
+            display: flex !important;
+            flex-direction: column !important;
+            align-items: stretch !important;
+            border-radius: 18px !important;
+        }}
+        .st-key-pregunta_cuestionario div[data-testid="stRadio"] > div[role="radiogroup"] label {{
+            width: 100% !important;
+            padding: 11px 14px !important;
+            font-size: 0.92rem !important;
+        }}
     }}
     </style>
     """

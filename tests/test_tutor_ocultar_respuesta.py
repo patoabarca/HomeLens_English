@@ -88,3 +88,35 @@ def test_recuadro_sin_etiqueta_conserva_imagen_y_borde(ancho, alto):
     with Image.open(io.BytesIO(anotada)) as resultado:
         assert resultado.size == (ancho, alto)
         assert resultado.convert("RGB").getpixel((ancho // 10, alto // 10)) != (255, 255, 255)
+
+
+def test_ocultar_la_respuesta_no_recorta_otras_palabras():
+    exp = _crear_exploracion_prueba(1)
+    obj = replace(exp.objetos[0], nombre_en="table", nombre_es="mesa")
+    exp = replace(exp, objetos=[obj])
+    devolucion = "'Tablet' es una tableta, no una mesa. Table y tables quedan ocultas."
+
+    def respuestas(tipo, esquema):
+        if tipo == "tutor_preparar_actividad_gemini":
+            return Resultado.exito(EsquemaActividadTutorIA(consigna="¿Cómo se dice mesa?", objeto_ids_elegidos=[str(obj.objeto_id)], objeto_objetivo_id=str(obj.objeto_id), criterio_correccion="exacto", respuestas_aceptadas=["table"], es_refuerzo=False))
+        if tipo == "tutor_evaluar_respuesta_gemini":
+            return Resultado.exito(EsquemaEvaluacionTutorIA(valoracion="INCORRECTA", devolucion=devolucion))
+        return Resultado.exito(EsquemaDecisionOrquestadorIA(accion_siguiente="PERMITIR_OTRO_INTENTO", motivo="Otra oportunidad", mensaje_transicion="Intentá de nuevo."))
+
+    def app():
+        import streamlit as st
+        from homelens.ui.estado import inicializar_estado_sesion
+        from homelens.ui.tutor import renderizar_seccion_tutor_en_exploracion
+        inicializar_estado_sesion()
+        renderizar_seccion_tutor_en_exploracion(st.session_state.exp_test)
+
+    at = AppTest.from_function(app, default_timeout=30)
+    at.session_state.exp_test = exp
+    at.session_state._tutor_adaptador_override = AdaptadorGeminiTutorSimulado(resolvedor=respuestas)
+    at.run()
+    at.button(key="btn_practicar_con_tutor").click().run()
+    at.text_input[0].set_value("Tablet").run()
+    at.button(key="btn_tutor_enviar_respuesta").click().run()
+
+    assert not at.exception
+    assert at.warning[0].value == "**'Tablet' es una tableta, no una mesa. … y … quedan ocultas.**"
