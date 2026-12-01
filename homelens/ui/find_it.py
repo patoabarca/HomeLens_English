@@ -8,6 +8,8 @@ los intentos anteriores para repasar.
 """
 
 from __future__ import annotations
+import html
+import re
 from datetime import datetime, timedelta, timezone
 from typing import Callable, Dict, List, Optional
 from uuid import UUID, uuid4
@@ -51,6 +53,15 @@ def _formatear_fecha_find_it(fecha: datetime) -> str:
     """Formatea una fecha UTC en hora local de Argentina para repaso."""
     fecha_utc = fecha if fecha.tzinfo is not None else fecha.replace(tzinfo=timezone.utc)
     return fecha_utc.astimezone(_TZ_ARGENTINA).strftime("%d/%m/%Y — %H:%M ART")
+
+
+def _texto_literal_markdown(texto: str) -> str:
+    """Evita que texto externo se interprete como formato o genere enlaces."""
+    texto = html.escape(texto).replace(":", "&#58;").replace("@", "&#64;")
+    texto = re.sub(r"([\\`*_{}\[\]()+\-.!|>~$])", r"\\\1", texto)
+    # El separador invisible U+2060 impide los enlaces automáticos.
+    texto = texto.replace("&#58;", "\u2060&#58;\u2060").replace("&#64;", "\u2060&#64;\u2060")
+    return re.sub(r"(?i)(www)", "\\1\u2060", texto)
 
 
 def _obtener_repositorio_find_it(
@@ -118,7 +129,7 @@ def _renderizar_repaso_intentos_find_it(
     res_intentos = repositorio.listar_intentos(usuario)
     if not res_intentos.ok:
         st.warning(
-            f"⚠️ {res_intentos.error.mensaje_usuario if res_intentos.error else 'No se pudieron recuperar tus intentos anteriores.'}"
+            f"⚠️ {_texto_literal_markdown(res_intentos.error.mensaje_usuario) if res_intentos.error else 'No se pudieron recuperar tus intentos anteriores.'}"
         )
         return
 
@@ -169,7 +180,7 @@ def _renderizar_repaso_intentos_find_it(
 
             titulo_desafio = nombre_obj or "Desafío Find It"
             with st.container(border=True, key=f"tarjeta_intento_find_it_{n}"):
-                st.markdown(f"{icono} **{etiqueta_res}** — *{titulo_desafio}* · 📅 `{fecha_str}`")
+                st.markdown(f"{icono} **{etiqueta_res}** — *{_texto_literal_markdown(titulo_desafio)}* · 📅 `{fecha_str}`")
 
 
 def renderizar_pantalla_find_it(
@@ -229,8 +240,8 @@ def renderizar_pantalla_find_it(
         <div class="hl-tutor-box">
             <div class="hl-tutor-tag">Consigna del desafío</div>
             <div style='font-size: 1.25em; font-weight: 700; margin-top: 4px;'>
-                Find: <span style='color: #0284C7;'>{desafio_seleccionado.nombre_en}</span>
-                <span style='font-size: 0.85em; font-weight: 500; opacity: 0.85;'>({desafio_seleccionado.nombre_es})</span>
+                Find: <span style='color: #0284C7;'>{html.escape(desafio_seleccionado.nombre_en)}</span>
+                <span style='font-size: 0.85em; font-weight: 500; opacity: 0.85;'>({html.escape(desafio_seleccionado.nombre_es)})</span>
             </div>
             <div style='font-size: 0.95em; margin-top: 6px; opacity: 0.9;'>
                 Busca este objeto a tu alrededor, toma o sube una fotografía clara y presiona <strong>Verificar Desafío</strong>.
@@ -370,7 +381,7 @@ def renderizar_pantalla_find_it(
 
         visor_foto.image(
             imagen_a_mostrar,
-            caption=f"Fotografía para: {desafio_seleccionado.nombre_en}",
+            caption=f"Fotografía para: {_texto_literal_markdown(desafio_seleccionado.nombre_en)}",
             width="content",
         )
 
@@ -380,18 +391,18 @@ def renderizar_pantalla_find_it(
     error_guardado = st.session_state.get("find_it_error_guardado")
 
     if error_actual:
-        st.error(f"❌ {error_actual}")
+        st.error(f"❌ {_texto_literal_markdown(error_actual)}")
 
     if verificacion_actual is not None:
         if verificacion_actual.estado == EstadoFindIt.ENCONTRADO:
-            st.success(f"🎉 **¡Encontrado!** {verificacion_actual.mensaje}")
+            st.success(f"🎉 **¡Encontrado!** {_texto_literal_markdown(verificacion_actual.mensaje)}")
         elif verificacion_actual.estado == EstadoFindIt.NO_ENCONTRADO:
-            st.warning(f"🔎 **No encontrado:** {verificacion_actual.mensaje}")
+            st.warning(f"🔎 **No encontrado:** {_texto_literal_markdown(verificacion_actual.mensaje)}")
         else:
-            st.info(f"📷 **No se pudo determinar:** {verificacion_actual.mensaje}")
+            st.info(f"📷 **No se pudo determinar:** {_texto_literal_markdown(verificacion_actual.mensaje)}")
 
         if error_guardado:
-            st.error(f"❌ No se pudo guardar este intento: {error_guardado}")
+            st.error(f"❌ No se pudo guardar este intento: {_texto_literal_markdown(error_guardado)}")
             if st.button(
                 "💾 Reintentar guardado del intento",
                 type="primary",
