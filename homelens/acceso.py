@@ -112,10 +112,9 @@ def completar_acceso(
         Resultado[ContextoUsuario]: Identidad estable comprobada del usuario.
     """
     if respuesta_proveedor.error:
-        mensaje_error = respuesta_proveedor.error_description or respuesta_proveedor.error
         return Resultado.fallo(
             codigo=CODIGO_ACCESO_DENEGADO,
-            mensaje_usuario=f"El proveedor de autenticación reportó un error: {mensaje_error}",
+            mensaje_usuario="No se pudo completar el ingreso. Intenta nuevamente.",
         )
 
     if not respuesta_proveedor.code:

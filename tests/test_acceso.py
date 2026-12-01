@@ -9,6 +9,9 @@ import unittest
 from unittest.mock import MagicMock, patch
 from uuid import UUID, uuid4
 from datetime import datetime, timezone, timedelta
+from pathlib import Path
+
+from streamlit.testing.v1 import AppTest
 
 from homelens.acceso import (
     iniciar_acceso,
@@ -36,6 +39,17 @@ from homelens.modelos import (
     ImagenPreparada,
 )
 from homelens.analisis import analizar_exploracion
+
+
+def test_retorno_oauth_con_descripcion_maliciosa_en_url():
+    app = AppTest.from_file(str(Path(__file__).resolve().parent.parent / "app.py"), default_timeout=20)
+    app.query_params["error"] = "x"
+    app.query_params["error_description"] = "[enlace](https://ejemplo.invalid)"
+    with patch("homelens.ui.navegador.identificar_navegador", return_value="navegador-prueba"):
+        app.run()
+    assert not app.exception
+    assert any("No se pudo completar el ingreso. Intenta nuevamente." in e.value for e in app.error)
+    assert all("ejemplo.invalid" not in e.value and "enlace" not in e.value for e in app.error)
 
 
 class MockSupabaseAuthUser:
@@ -295,7 +309,13 @@ class TestAccesoUsuarios(unittest.TestCase):
         res = completar_acceso(respuesta_proveedor=resp_error, config=self.config_valida, adaptador=self.adaptador)
         self.assertFalse(res.ok)
         self.assertEqual(res.error.codigo, CODIGO_ACCESO_DENEGADO)
-        self.assertIn("canceló", res.error.mensaje_usuario)
+        self.assertEqual(res.error.mensaje_usuario, "No se pudo completar el ingreso. Intenta nuevamente.")
+
+        resp_maliciosa = RespuestaAcceso(error="error-ajeno", error_description="[enlace](https://ejemplo.invalid)")
+        res_maliciosa = completar_acceso(respuesta_proveedor=resp_maliciosa, config=self.config_valida, adaptador=self.adaptador)
+        self.assertEqual(res_maliciosa.error.mensaje_usuario, res.error.mensaje_usuario)
+        self.assertNotIn("enlace", res_maliciosa.error.mensaje_usuario)
+        self.assertNotIn("error-ajeno", res_maliciosa.error.mensaje_usuario)
 
         # 2. Falla interna durante el intercambio exchange_code_for_session
         # Iniciar primero flujo legítimo para tener state válido
