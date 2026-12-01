@@ -81,6 +81,77 @@ def _cargar_prompt_find_it(objeto_objetivo: str) -> str:
     )
 
 
+def _se_superponen(a: RecuadroNormalizado, b: RecuadroNormalizado) -> bool:
+    """True si los recuadros comparten más de la mitad del área que cubren entre ambos."""
+    alto = min(a.ymax, b.ymax) - max(a.ymin, b.ymin)
+    ancho = min(a.xmax, b.xmax) - max(a.xmin, b.xmin)
+    if alto <= 0 or ancho <= 0:
+        return False
+    comun = alto * ancho
+    union = (a.ymax - a.ymin) * (a.xmax - a.xmin) + (b.ymax - b.ymin) * (b.xmax - b.xmin) - comun
+    return comun / union > 0.5
+
+
+# Equivalencias de HLE_Evaluacion (scripts/evaluacion/metricas.py), ampliadas para Find It.
+_SINONIMOS_FIND_IT = {
+    "sofa": ("couch", "settee"),
+    "television": ("tv", "television set"),
+    "refrigerator": ("fridge",),
+    "cabinet": ("cupboard",),
+    "drape": ("curtain",),
+    "rug": ("carpet",),
+    "lamp": ("light fixture",),
+    "picture": ("painting", "framed picture"),
+    "plant": ("potted plant", "houseplant"),
+    "cushion": ("throw pillow",),
+    "cup": ("mug",),
+    "bin": ("trash can", "garbage can"),
+    "closet": ("wardrobe",),
+}
+
+
+def _tipo_de_objeto(nombre: str) -> str:
+    """Normaliza el plural y reconoce sinónimos, incluidos los de varias palabras."""
+    palabras = (nombre or "").lower().replace("-", " ").split()
+    if not palabras:
+        return ""
+    palabra = palabras[-1]
+    if palabra.endswith(("ches", "shes", "xes", "sses")):
+        palabras[-1] = palabra[:-2]
+    elif palabra.endswith("s") and not palabra.endswith("ss"):
+        palabras[-1] = palabra[:-1]
+    etiqueta = " " + " ".join(palabras)
+    for categoria, sinonimos in _SINONIMOS_FIND_IT.items():
+        if any(etiqueta.endswith(" " + termino) for termino in (categoria, *sinonimos)):
+            return categoria
+    return palabras[-1]
+
+
+def _otros_recuadros_find_it(
+    objetivo: RecuadroNormalizado, nombre_objetivo: str, candidatos: Optional[list],
+) -> tuple[RecuadroNormalizado, ...]:
+    """Deja un recuadro válido por tipo de objeto, sin repetir el buscado ni superponerse."""
+    validos: list[RecuadroNormalizado] = []
+    tipos_usados = {_tipo_de_objeto(nombre_objetivo)}
+    for candidato in candidatos or []:
+        tipo = _tipo_de_objeto(candidato.nombre_en)
+        if not tipo or tipo in tipos_usados:
+            continue
+        rec = candidato.recuadro
+        try:
+            recuadro = RecuadroNormalizado(
+                ymin=int(rec.ymin), xmin=int(rec.xmin), ymax=int(rec.ymax), xmax=int(rec.xmax),
+            )
+        except ValueError:
+            continue
+        if not any(_se_superponen(recuadro, otro) for otro in [objetivo, *validos]):
+            validos.append(recuadro)
+            tipos_usados.add(tipo)
+            if len(validos) == 3:
+                break
+    return tuple(validos)
+
+
 def obtener_actividades_publicas(actividades: list[Actividad]) -> list[ActividadPublica]:
     """Proyecta las actividades del dominio a su versión pública sin revelar la respuesta."""
     return [
@@ -653,6 +724,11 @@ def verificar_find_it(
         except ValueError:
             recuadro_dom = None
 
+    otros = (
+        _otros_recuadros_find_it(recuadro_dom, nombre_en, respuesta_ia.otros_objetos)
+        if recuadro_dom is not None else ()
+    )
+
     mensaje = (respuesta_ia.mensaje or "").strip()
     if not mensaje:
         if estado_find_it == EstadoFindIt.ENCONTRADO:
@@ -667,5 +743,6 @@ def verificar_find_it(
             estado=estado_find_it,
             mensaje=mensaje,
             recuadro_encontrado=recuadro_dom,
+            otros_recuadros=otros,
         )
     )

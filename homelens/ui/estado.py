@@ -135,6 +135,8 @@ def limpiar_resultado_find_it() -> None:
     st.session_state.find_it_verificacion = None
     st.session_state.find_it_ultimo_intento = None
     st.session_state.find_it_ultimo_desafio = None
+    st.session_state.find_it_opciones = None   # recuadros mezclados entre los que se elige
+    st.session_state.find_it_eleccion = None
     st.session_state.find_it_error = None
     st.session_state.find_it_intento_guardado = False
     st.session_state.find_it_error_guardado = None
