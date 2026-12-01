@@ -79,10 +79,12 @@ reproductor para los objetos de la exploración actual; los bytes siguen en M5.
 audio incluso si esta falla. No se cambió el manejo de errores de autenticación.
 El reproductor desaparece en el siguiente rerun si el audio expiró o fue expulsado.
 
-## Bloqueo de servicios reales y configuración futura
+## Bloqueo inicial de servicios reales y configuración para una prueba
 
-**No se hicieron llamadas reales a Google Cloud TTS, se crearon credenciales ni
-se habilitó facturación.** No se modificó `.env`.
+En la entrega inicial **no se hicieron llamadas reales a Google Cloud TTS, se
+crearon credenciales ni se habilitó facturación** y no se modificó `.env`.
+La validación real posterior se describe al final de este documento y en el
+[PR #3](https://github.com/patoabarca/HomeLens_English/pull/3).
 
 El servicio real está deshabilitado por defecto. La nueva variable optativa
 `GOOGLE_TTS_ENABLED` se comprueba en M5 y no amplía el contrato `Configuracion`.
@@ -90,7 +92,7 @@ Mientras no exista una autorización posterior, dejarla ausente o en `false`.
 El adaptador real también se bloquea en `APP_ENV=test/testing` y para usuarios
 demo, incluso si esa variable se establece en `true`.
 
-Para una prueba real futura, con autorización, harán falta:
+Para repetir una prueba real, con autorización, hacen falta:
 
 1. Un proyecto Google Cloud con API `texttospeech.googleapis.com` y facturación
    habilitadas, permisos apropiados y cuota disponible.
@@ -178,9 +180,10 @@ herramienta de control de Chrome. La prueba manual posterior informada por el
 equipo confirma la reproducción funcional. No hace falta otra simulación audible
 para cerrar esta validación de interfaz.
 
-**Pendiente exclusivo del servicio real:** configurar credenciales, comprobar la
-API y obtener autorización antes de probar pronunciación con Google Cloud TTS.
-El servicio real permanece deshabilitado por defecto.
+**Estado de la pronunciación real:** la prueba posterior del servicio con palabra
+y frase fue realizada, según el [PR #3](https://github.com/patoabarca/HomeLens_English/pull/3)
+y la sección de validación real de este documento. El servicio permanece
+deshabilitado por defecto.
 
 ## Integración con Tareas 7 y 9
 
@@ -248,8 +251,9 @@ en `.git/info/exclude` para `/data/evaluacion/`, `/data/evaluacion_domestica_*/`
 `/.aws/` y `/.codex/`, sin incluir ese archivo de metadatos en el commit ni alterar
 los datos. Estas reglas locales no se distribuyen a otros clones.
 
-Los cambios quedan preparados para un commit posterior. **No se realizó commit,
-push ni merge de ramas.** La prueba de pronunciación real continúa pendiente.
+Al cierre de esta entrega inicial, los cambios quedaron preparados para un commit
+posterior y la prueba real seguía pendiente. Esa prueba se realizó después, como
+documenta el [PR #3](https://github.com/patoabarca/HomeLens_English/pull/3).
 
 ## Validación real con Google Cloud TTS (11 de noviembre de 2026)
 
