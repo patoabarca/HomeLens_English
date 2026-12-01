@@ -46,11 +46,12 @@ def renderizar_pantalla_practicar(config: Configuracion) -> None:
         on_change="rerun",
     )
 
-    with tab_cuestionario:
-        renderizar_pantalla_cuestionarios(config)
-
-    with tab_find_it:
-        renderizar_pantalla_find_it(config)
-
-    with tab_progreso:
-        renderizar_pantalla_progreso(config)
+    # Solo se ejecuta la pestaña abierta: las otras consultan datos y demoraban cada clic
+    for pestana, renderizar in (
+        (tab_cuestionario, renderizar_pantalla_cuestionarios),
+        (tab_find_it, renderizar_pantalla_find_it),
+        (tab_progreso, renderizar_pantalla_progreso),
+    ):
+        if pestana.open:
+            with pestana:
+                renderizar(config)

@@ -11,6 +11,7 @@ import streamlit as st
 
 from homelens.audio import obtener_audio, limpiar_cache_audio, _consultar_audio_cache
 from homelens.config import cargar_configuracion
+from homelens.ui.desplazamiento import desplazar_si_corresponde, pedir_desplazamiento
 from homelens.modelos import (
     ContextoUsuario, Exploracion, ObjetoEducativo, SolicitudAudio, EstadoAnalisis,
 )
@@ -151,6 +152,7 @@ def mostrar_controles_audio(exploracion: Exploracion, objeto: ObjetoEducativo) -
             st.warning(resultado.error.mensaje_usuario)
             return
         selecciones[objeto.objeto_id] = solicitud
+        pedir_desplazamiento(f"reproductor_{objeto.objeto_id}")
 
     solicitud = selecciones.get(objeto.objeto_id)
     if solicitud is None:
@@ -161,9 +163,11 @@ def mostrar_controles_audio(exploracion: Exploracion, objeto: ObjetoEducativo) -
         st.caption("El audio temporal ya no está disponible. Pulsa Escuchar para prepararlo otra vez.")
         return
     etiqueta_tipo = f"frase ({solicitud.velocidad}x)" if solicitud.texto == objeto.frase_en else "palabra (1.0x)"
-    st.caption(f"Audio listo · {etiqueta_tipo}. Pulsa ▶ para escuchar; puedes repetirlo desde el reproductor.")
     # alt es reciente: mantener compatibilidad con el mínimo de Streamlit del repo.
     accesibilidad = {"alt": "Pronunciación del contenido educativo en inglés"} if (
         "alt" in inspect.signature(st.audio).parameters
     ) else {}
-    st.audio(audio.contenido, format=audio.mime_type, autoplay=False, **accesibilidad)
+    with st.container(key=f"reproductor_{objeto.objeto_id}"):
+        st.caption(f"Audio listo · {etiqueta_tipo}. Pulsa ▶ para escuchar; puedes repetirlo desde el reproductor.")
+        st.audio(audio.contenido, format=audio.mime_type, autoplay=False, **accesibilidad)
+        desplazar_si_corresponde(f"reproductor_{objeto.objeto_id}")

@@ -14,6 +14,7 @@ import streamlit as st
 from homelens.config import Configuracion
 from homelens.datos.supabase import RepositorioSupabase
 from homelens.modelos import ContextoUsuario
+from homelens.ui.desplazamiento import pedir_desplazamiento
 
 try:
     _TZ_ARGENTINA = ZoneInfo("America/Argentina/Buenos_Aires")
@@ -96,7 +97,8 @@ def renderizar_pantalla_inicio(config: Configuracion) -> None:
 
             with col_btn_abrir:
                 if st.button("📖 Abrir exploración", key="btn_abrir_ultima_exp", use_container_width=True):
-                    res_rec = repo.obtener_exploracion(usuario=usuario, exploracion_id=ultima_exp.exploracion_id)
+                    with st.spinner("Abriendo…"):
+                        res_rec = repo.obtener_exploracion(usuario=usuario, exploracion_id=ultima_exp.exploracion_id)
                     if res_rec.ok and res_rec.valor:
                         # Limpiar fotografía temporal para no mezclar
                         st.session_state.imagen_cargada_bytes = None
@@ -110,6 +112,7 @@ def renderizar_pantalla_inicio(config: Configuracion) -> None:
                         guardadas.add(res_rec.valor.exploracion_id)
                         st.session_state.exploraciones_guardadas_ids = guardadas
                         st.session_state.seccion_navegacion = "Explorar"
+                        pedir_desplazamiento("vista_exploracion")
                         st.rerun()
 
     st.markdown("<div style='height: 12px;'></div>", unsafe_allow_html=True)

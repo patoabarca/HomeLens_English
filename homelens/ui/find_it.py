@@ -37,6 +37,7 @@ from homelens.practicas import (
     construir_intento_find_it,
     obtener_desafios_find_it_disponibles,
 )
+from homelens.ui.desplazamiento import desplazar_si_corresponde, pedir_desplazamiento
 from homelens.ui.estado import (
     inicializar_estado_sesion,
     limpiar_resultado_find_it,
@@ -225,22 +226,24 @@ def renderizar_pantalla_find_it(
         st.session_state.find_it_desafio_id = str(desafio_seleccionado.desafio_id)
         limpiar_resultado_find_it()
 
-    # 2. Consigna del desafío
-    st.markdown(
-        f"""
-        <div class="hl-tutor-box">
-            <div class="hl-tutor-tag">Consigna del desafío</div>
-            <div style='font-size: 1.25em; font-weight: 700; margin-top: 4px;'>
-                Find: <span style='color: #0284C7;'>{html.escape(desafio_seleccionado.nombre_en)}</span>
-                <span style='font-size: 0.85em; font-weight: 500; opacity: 0.85;'>({html.escape(desafio_seleccionado.nombre_es)})</span>
+    with st.container(key="consigna_find_it"):
+        # 2. Consigna del desafío
+        st.markdown(
+            f"""
+            <div class="hl-tutor-box">
+                <div class="hl-tutor-tag">Consigna del desafío</div>
+                <div style='font-size: 1.25em; font-weight: 700; margin-top: 4px;'>
+                    Find: <span style='color: #0284C7;'>{html.escape(desafio_seleccionado.nombre_en)}</span>
+                    <span style='font-size: 0.85em; font-weight: 500; opacity: 0.85;'>({html.escape(desafio_seleccionado.nombre_es)})</span>
+                </div>
+                <div style='font-size: 0.95em; margin-top: 6px; opacity: 0.9;'>
+                    Busca este objeto a tu alrededor, toma o sube una fotografía clara y presiona <strong>Verificar Desafío</strong>.
+                </div>
             </div>
-            <div style='font-size: 0.95em; margin-top: 6px; opacity: 0.9;'>
-                Busca este objeto a tu alrededor, toma o sube una fotografía clara y presiona <strong>Verificar Desafío</strong>.
-            </div>
-        </div>
-        """,
-        unsafe_allow_html=True,
-    )
+            """,
+            unsafe_allow_html=True,
+        )
+        desplazar_si_corresponde("consigna_find_it")
 
     # 3. Carga o captura de fotografía
     origen_sel = st.radio(
@@ -351,6 +354,8 @@ def renderizar_pantalla_find_it(
                         else "No se pudo completar la verificación con Gemini."
                     )
 
+            pedir_desplazamiento("resultado_find_it")
+
         # Renderizar la foto (con recuadro si fue encontrado) después de procesar el botón
         verificacion_actual: Optional[VerificacionFindIt] = st.session_state.get("find_it_verificacion")
         imagen_a_mostrar = imagen_prep.contenido
@@ -381,43 +386,49 @@ def renderizar_pantalla_find_it(
     error_actual = st.session_state.get("find_it_error")
     error_guardado = st.session_state.get("find_it_error_guardado")
 
-    if error_actual:
-        st.error(f"❌ {_texto_literal_markdown(error_actual)}")
+    with st.container(key="resultado_find_it"):
+        if error_actual:
+            st.error(f"❌ {_texto_literal_markdown(error_actual)}")
 
-    if verificacion_actual is not None:
-        if verificacion_actual.estado == EstadoFindIt.ENCONTRADO:
-            st.success(f"🎉 **¡Encontrado!** {_texto_literal_markdown(verificacion_actual.mensaje)}")
-        elif verificacion_actual.estado == EstadoFindIt.NO_ENCONTRADO:
-            st.warning(f"🔎 **No encontrado:** {_texto_literal_markdown(verificacion_actual.mensaje)}")
-        else:
-            st.info(f"📷 **No se pudo determinar:** {_texto_literal_markdown(verificacion_actual.mensaje)}")
+        if verificacion_actual is not None:
+            if verificacion_actual.estado == EstadoFindIt.ENCONTRADO:
+                st.success(f"🎉 **¡Encontrado!** {_texto_literal_markdown(verificacion_actual.mensaje)}")
+            elif verificacion_actual.estado == EstadoFindIt.NO_ENCONTRADO:
+                st.warning(f"🔎 **No encontrado:** {_texto_literal_markdown(verificacion_actual.mensaje)}")
+            else:
+                st.info(f"📷 **No se pudo determinar:** {_texto_literal_markdown(verificacion_actual.mensaje)}")
 
-        if error_guardado:
-            st.error(f"❌ No se pudo guardar este intento: {_texto_literal_markdown(error_guardado)}")
-            if st.button(
-                "💾 Reintentar guardado del intento",
-                type="primary",
-                use_container_width=True,
-                key="btn_reintentar_guardado_find_it",
-            ):
-                if guardar_intento_actual_find_it(usuario, repo):
-                    st.toast("✅ Intento de Find It guardado correctamente.")
-                st.rerun()
-        elif st.session_state.get("find_it_intento_guardado", False):
-            st.caption("💾 Intento guardado en tu historial de práctica.")
+            if error_guardado:
+                st.error(f"❌ No se pudo guardar este intento: {_texto_literal_markdown(error_guardado)}")
+                if st.button(
+                    "💾 Reintentar guardado del intento",
+                    type="primary",
+                    use_container_width=True,
+                    key="btn_reintentar_guardado_find_it",
+                ):
+                    with st.spinner("Guardando el intento..."):
+                        guardado = guardar_intento_actual_find_it(usuario, repo)
+                    if guardado:
+                        st.toast("✅ Intento de Find It guardado correctamente.")
+                    pedir_desplazamiento("resultado_find_it")
+                    st.rerun()
+            elif st.session_state.get("find_it_intento_guardado", False):
+                st.caption("💾 Intento guardado en tu historial de práctica.")
 
-    if (
-        verificacion_actual is not None
-        or error_actual is not None
-        or st.session_state.get("find_it_imagen_bytes") is not None
-    ):
-        if st.button(
-            "🔄 Volver a intentar",
-            use_container_width=True,
-            key="btn_reintentar_find_it",
+        if (
+            verificacion_actual is not None
+            or error_actual is not None
+            or st.session_state.get("find_it_imagen_bytes") is not None
         ):
-            _reiniciar_intento_find_it()
-            st.rerun()
+            if st.button(
+                "🔄 Volver a intentar",
+                use_container_width=True,
+                key="btn_reintentar_find_it",
+            ):
+                _reiniciar_intento_find_it()
+                pedir_desplazamiento("consigna_find_it")
+                st.rerun()
+        desplazar_si_corresponde("resultado_find_it")
 
     # 6. Repaso de resultados anteriores de Find It
     _renderizar_repaso_intentos_find_it(
