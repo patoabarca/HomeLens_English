@@ -498,6 +498,81 @@ class RepositorioSupabase(RepositorioHomeLens):
                 "Error al obtener el historial de exploraciones desde la base de datos.",
             )
 
+    def buscar_datos_cuestionarios(
+        self, usuario: ContextoUsuario, actividad_ids: set[UUID], objeto_ids: set[UUID]
+    ) -> Resultado[tuple[dict[UUID, Actividad], dict[UUID, str]]]:
+        """Busca por páginas, sin consultar una exploración por cada intento."""
+        error = self._validar_contexto_usuario(usuario, "Se requiere una sesión válida para consultar el historial.")
+        if error is not None:
+            return error
+        pendientes_act = set(actividad_ids)
+        pendientes_obj = set(objeto_ids)
+        actividades: dict[UUID, Actividad] = {}
+        objetos: dict[UUID, str] = {}
+        if not pendientes_act and not pendientes_obj:
+            return Resultado.exito((actividades, objetos))
+
+        if usuario.es_demo:
+            for exp in self._almacen_demo.values():
+                if exp.user_id != usuario.user_id:
+                    continue
+                for act in exp.actividades:
+                    if act.actividad_id in pendientes_act:
+                        actividades[act.actividad_id] = act
+                        pendientes_act.discard(act.actividad_id)
+                for obj in exp.objetos:
+                    if obj.objeto_id in pendientes_obj:
+                        objetos[obj.objeto_id] = f"{obj.nombre_en} ({obj.nombre_es})"
+                        pendientes_obj.discard(obj.objeto_id)
+                if not pendientes_act and not pendientes_obj:
+                    break
+            return Resultado.exito((actividades, objetos))
+
+        cliente = self._obtener_cliente_para_usuario(usuario)
+        if cliente is None:
+            return Resultado.fallo(codigo=CODIGO_CONFIGURACION_INVALIDA, mensaje_usuario="El servicio de almacenamiento no está disponible.")
+        try:
+            cursor = None
+            while pendientes_act or pendientes_obj:
+                query = (cliente.table("exploraciones")
+                         .select("id,user_id,creada_en,actividades,objetos")
+                         .eq("user_id", str(usuario.user_id))
+                         .order("creada_en", desc=True).order("id", desc=True))
+                if cursor is not None:
+                    fecha, identificador = cursor
+                    query = query.or_(f'creada_en.lt."{fecha}",and(creada_en.eq."{fecha}",id.lt.{identificador})')
+                pagina = query.limit(1000).execute().data or []
+                for fila in pagina:
+                    if str(fila.get("user_id")) != str(usuario.user_id):
+                        continue
+                    exp_id = UUID(str(fila["id"]))
+                    for raw in fila.get("actividades") or []:
+                        act_id = UUID(str(raw["actividad_id"]))
+                        if act_id in pendientes_act:
+                            actividades[act_id] = Actividad(
+                                actividad_id=act_id, exploracion_id=exp_id,
+                                objeto_ids=[UUID(str(oid)) for oid in raw.get("objeto_ids", [])],
+                                pregunta=str(raw["pregunta"]),
+                                opciones=[Opcion(opcion_id=str(op["opcion_id"]), texto=str(op["texto"])) for op in raw.get("opciones", [])],
+                                opcion_correcta_id=str(raw["opcion_correcta_id"]),
+                                explicacion=str(raw["explicacion"]),
+                            )
+                            pendientes_act.discard(act_id)
+                    for raw in fila.get("objetos") or []:
+                        obj_id = UUID(str(raw["objeto_id"]))
+                        if obj_id in pendientes_obj:
+                            objetos[obj_id] = f"{raw['nombre_en']} ({raw['nombre_es']})"
+                            pendientes_obj.discard(obj_id)
+                if not pagina or not (pendientes_act or pendientes_obj):
+                    break
+                nuevo = (str(pagina[-1]["creada_en"]), str(UUID(str(pagina[-1]["id"]))))
+                if nuevo == cursor:
+                    raise ValueError("La paginación no avanzó")
+                cursor = nuevo
+            return Resultado.exito((actividades, objetos))
+        except Exception as exc:
+            return self._traducir_error_bd(exc, "No se pudieron recuperar los detalles de los cuestionarios.")
+
     def listar_vocabulario(
         self, usuario: ContextoUsuario
     ) -> Resultado[List[ObjetoEducativo]]:

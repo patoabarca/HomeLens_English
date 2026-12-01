@@ -9,7 +9,6 @@ los intentos anteriores para repasar.
 
 from __future__ import annotations
 import html
-import re
 from datetime import datetime, timedelta, timezone
 from typing import Callable, Dict, List, Optional
 from uuid import UUID, uuid4
@@ -42,6 +41,7 @@ from homelens.ui.estado import (
     inicializar_estado_sesion,
     limpiar_resultado_find_it,
 )
+from homelens.ui.texto import _texto_literal_markdown
 
 try:
     _TZ_ARGENTINA = ZoneInfo("America/Argentina/Buenos_Aires")
@@ -53,15 +53,6 @@ def _formatear_fecha_find_it(fecha: datetime) -> str:
     """Formatea una fecha UTC en hora local de Argentina para repaso."""
     fecha_utc = fecha if fecha.tzinfo is not None else fecha.replace(tzinfo=timezone.utc)
     return fecha_utc.astimezone(_TZ_ARGENTINA).strftime("%d/%m/%Y — %H:%M ART")
-
-
-def _texto_literal_markdown(texto: str) -> str:
-    """Evita que texto externo se interprete como formato o genere enlaces."""
-    texto = html.escape(texto).replace(":", "&#58;").replace("@", "&#64;")
-    texto = re.sub(r"([\\`*_{}\[\]()+\-.!|>~$])", r"\\\1", texto)
-    # El separador invisible U+2060 impide los enlaces automáticos.
-    texto = texto.replace("&#58;", "\u2060&#58;\u2060").replace("&#64;", "\u2060&#64;\u2060")
-    return re.sub(r"(?i)(www)", "\\1\u2060", texto)
 
 
 def _obtener_repositorio_find_it(
