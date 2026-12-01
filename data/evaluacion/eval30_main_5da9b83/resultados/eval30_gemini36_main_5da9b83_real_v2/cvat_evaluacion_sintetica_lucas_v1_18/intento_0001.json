@@ -1,0 +1,163 @@
+{
+  "run_id": "eval30_gemini36_main_5da9b83_real_v2",
+  "image_id": "cvat_evaluacion_sintetica_lucas_v1_18",
+  "sha256": "4ee2be1dc4084eae92f4fb670db349c650b3141959aa109051f37e818bb0db58",
+  "origen": "sintetica",
+  "modo": "real",
+  "conjunto": "evaluacion_final",
+  "config_sha256": "c485c5ced88d6be161e92627a491f82bba22aff01b7efb47d9733225da8b1f9f",
+  "modelo": "gemini-3.6-flash",
+  "prompt_sha256": "d94823281f279fc36402c35e6797182b3694de47e2e4d32750997c4ddff829d7",
+  "schema_version": 1,
+  "schema_sha256": "1b8cf05c163ef4c705754cbb5d40083eeb70ce753761e0ab97333f9e53fdfd41",
+  "intento": 1,
+  "inicio_utc": "2026-12-01T22:06:31.087401+00:00",
+  "estado": "valida",
+  "duracion_segundos": 14.856447800000751,
+  "respuesta": {
+    "estado": "UTILIZABLE",
+    "objetos": [
+      {
+        "id_local": "obj_1",
+        "nombre_en": "bed",
+        "nombre_es": "cama",
+        "recuadro": {
+          "ymin": 357,
+          "xmin": 189,
+          "ymax": 986,
+          "xmax": 819
+        },
+        "frase_en": "The bed has a floral blanket.",
+        "frase_es": "La cama tiene una manta floral."
+      },
+      {
+        "id_local": "obj_2",
+        "nombre_en": "lamp",
+        "nombre_es": "lámpara",
+        "recuadro": {
+          "ymin": 361,
+          "xmin": 887,
+          "ymax": 558,
+          "xmax": 993
+        },
+        "frase_en": "The lamp is on the table.",
+        "frase_es": "La lámpara está sobre la mesa."
+      },
+      {
+        "id_local": "obj_3",
+        "nombre_en": "wardrobe",
+        "nombre_es": "armario",
+        "recuadro": {
+          "ymin": 13,
+          "xmin": 0,
+          "ymax": 820,
+          "xmax": 270
+        },
+        "frase_en": "The wardrobe has a mirror.",
+        "frase_es": "El armario tiene un espejo."
+      },
+      {
+        "id_local": "obj_4",
+        "nombre_en": "pillow",
+        "nombre_es": "almohada",
+        "recuadro": {
+          "ymin": 453,
+          "xmin": 560,
+          "ymax": 556,
+          "xmax": 700
+        },
+        "frase_en": "There is a small pillow on the bed.",
+        "frase_es": "Hay una pequeña almohada en la cama."
+      },
+      {
+        "id_local": "obj_5",
+        "nombre_en": "nightstand",
+        "nombre_es": "mesita de noche",
+        "recuadro": {
+          "ymin": 530,
+          "xmin": 820,
+          "ymax": 781,
+          "xmax": 1000
+        },
+        "frase_en": "The nightstand is next to the bed.",
+        "frase_es": "La mesita de noche está al lado de la cama."
+      }
+    ],
+    "actividades": [
+      {
+        "id_local": "act_1",
+        "objetos_relacionados": [
+          "obj_1",
+          "obj_4"
+        ],
+        "pregunta": "What do you rest your head on when you sleep in bed?",
+        "opciones": [
+          {
+            "opcion_id": "A",
+            "texto": "A pillow"
+          },
+          {
+            "opcion_id": "B",
+            "texto": "A wardrobe"
+          },
+          {
+            "opcion_id": "C",
+            "texto": "A lamp"
+          }
+        ],
+        "opcion_correcta_id": "A",
+        "explicacion": "'Pillow' significa almohada, que se usa para apoyar la cabeza al dormir en la cama ('bed')."
+      },
+      {
+        "id_local": "act_2",
+        "objetos_relacionados": [
+          "obj_2",
+          "obj_5"
+        ],
+        "pregunta": "Where is the lamp located?",
+        "opciones": [
+          {
+            "opcion_id": "A",
+            "texto": "Inside the wardrobe"
+          },
+          {
+            "opcion_id": "B",
+            "texto": "On the nightstand"
+          },
+          {
+            "opcion_id": "C",
+            "texto": "Under the bed"
+          }
+        ],
+        "opcion_correcta_id": "B",
+        "explicacion": "La lámpara ('lamp') se encuentra ubicada sobre la mesita de noche ('nightstand')."
+      }
+    ]
+  },
+  "error_codigo": null,
+  "llamadas": [
+    {
+      "inicio_utc": "2026-12-01T22:06:31.949911+00:00",
+      "configuracion_enviada": {
+        "http_options": {
+          "timeout": 60000
+        },
+        "temperature": 0.2,
+        "response_mime_type": "application/json"
+      },
+      "estado": "recibida",
+      "tokens": {
+        "prompt_token_count": 1916,
+        "candidates_token_count": 1028,
+        "total_token_count": 4260,
+        "thoughts_token_count": 1316,
+        "cached_content_token_count": null
+      },
+      "respuesta_texto": "{\n  \"estado\": \"UTILIZABLE\",\n  \"objetos\": [\n    {\n      \"id_local\": \"obj_1\",\n      \"nombre_en\": \"bed\",\n      \"nombre_es\": \"cama\",\n      \"recuadro\": {\n        \"ymin\": 357,\n        \"xmin\": 189,\n        \"ymax\": 986,\n        \"xmax\": 819\n      },\n      \"frase_en\": \"The bed has a floral blanket.\",\n      \"frase_es\": \"La cama tiene una manta floral.\"\n    },\n    {\n      \"id_local\": \"obj_2\",\n      \"nombre_en\": \"lamp\",\n      \"nombre_es\": \"lámpara\",\n      \"recuadro\": {\n        \"ymin\": 361,\n        \"xmin\": 887,\n        \"ymax\": 558,\n        \"xmax\": 993\n      },\n      \"frase_en\": \"The lamp is on the table.\",\n      \"frase_es\": \"La lámpara está sobre la mesa.\"\n    },\n    {\n      \"id_local\": \"obj_3\",\n      \"nombre_en\": \"wardrobe\",\n      \"nombre_es\": \"armario\",\n      \"recuadro\": {\n        \"ymin\": 13,\n        \"xmin\": 0,\n        \"ymax\": 820,\n        \"xmax\": 270\n      },\n      \"frase_en\": \"The wardrobe has a mirror.\",\n      \"frase_es\": \"El armario tiene un espejo.\"\n    },\n    {\n      \"id_local\": \"obj_4\",\n      \"nombre_en\": \"pillow\",\n      \"nombre_es\": \"almohada\",\n      \"recuadro\": {\n        \"ymin\": 453,\n        \"xmin\": 560,\n        \"ymax\": 556,\n        \"xmax\": 700\n      },\n      \"frase_en\": \"There is a small pillow on the bed.\",\n      \"frase_es\": \"Hay una pequeña almohada en la cama.\"\n    },\n    {\n      \"id_local\": \"obj_5\",\n      \"nombre_en\": \"nightstand\",\n      \"nombre_es\": \"mesita de noche\",\n      \"recuadro\": {\n        \"ymin\": 530,\n        \"xmin\": 820,\n        \"ymax\": 781,\n        \"xmax\": 1000\n      },\n      \"frase_en\": \"The nightstand is next to the bed.\",\n      \"frase_es\": \"La mesita de noche está al lado de la cama.\"\n    }\n  ],\n  \"actividades\": [\n    {\n      \"id_local\": \"act_1\",\n      \"objetos_relacionados\": [\"obj_1\", \"obj_4\"],\n      \"pregunta\": \"What do you rest your head on when you sleep in bed?\",\n      \"opciones\": [\n        {\n          \"opcion_id\": \"A\",\n          \"texto\": \"A pillow\"\n        },\n        {\n          \"opcion_id\": \"B\",\n          \"texto\": \"A wardrobe\"\n        },\n        {\n          \"opcion_id\": \"C\",\n          \"texto\": \"A lamp\"\n        }\n      ],\n      \"opcion_correcta_id\": \"A\",\n      \"explicacion\": \"'Pillow' significa almohada, que se usa para apoyar la cabeza al dormir en la cama ('bed').\"\n    },\n    {\n      \"id_local\": \"act_2\",\n      \"objetos_relacionados\": [\"obj_2\", \"obj_5\"],\n      \"pregunta\": \"Where is the lamp located?\",\n      \"opciones\": [\n        {\n          \"opcion_id\": \"A\",\n          \"texto\": \"Inside the wardrobe\"\n        },\n        {\n          \"opcion_id\": \"B\",\n          \"texto\": \"On the nightstand\"\n        },\n        {\n          \"opcion_id\": \"C\",\n          \"texto\": \"Under the bed\"\n        }\n      ],\n      \"opcion_correcta_id\": \"B\",\n      \"explicacion\": \"La lámpara ('lamp') se encuentra ubicada sobre la mesita de noche ('nightstand').\"\n    }\n  ]\n}",
+      "modelo_version_reportada": "gemini-3.6-flash",
+      "duracion_segundos": 14.8547862000014
+    }
+  ],
+  "imagen_preparada_sha256": "f13b8b4cf8f602e3678f9f8ddeb64fd714a5b7cd6286c29979a32d9a51e3f728",
+  "fin_utc": "2026-12-01T22:06:46.805733+00:00"
+}

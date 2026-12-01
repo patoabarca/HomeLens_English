@@ -1,0 +1,24 @@
+Chair
+Table
+Couch
+Bed
+Desk
+Refrigerator
+Microwave oven
+Kitchen appliance
+Countertop
+Cupboard
+Sink
+Mug
+Toilet
+Mirror
+Towel
+Book
+Laptop
+Computer keyboard
+Computer monitor
+Lamp
+Clock
+Television
+Bottle
+Washing machine

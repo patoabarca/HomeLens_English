@@ -1,0 +1,161 @@
+{
+  "run_id": "eval30_gemini36_main_5da9b83_real_v2",
+  "image_id": "cvat_evaluacion_sintetica_lucas_v1_15",
+  "sha256": "0675fae3a8b96103d36e86b2f5688951c51e25a8e743d7b84b373c2d2fe03802",
+  "origen": "sintetica",
+  "modo": "real",
+  "conjunto": "evaluacion_final",
+  "config_sha256": "c485c5ced88d6be161e92627a491f82bba22aff01b7efb47d9733225da8b1f9f",
+  "modelo": "gemini-3.6-flash",
+  "prompt_sha256": "d94823281f279fc36402c35e6797182b3694de47e2e4d32750997c4ddff829d7",
+  "schema_version": 1,
+  "schema_sha256": "1b8cf05c163ef4c705754cbb5d40083eeb70ce753761e0ab97333f9e53fdfd41",
+  "intento": 1,
+  "inicio_utc": "2026-12-01T22:05:35.355224+00:00",
+  "estado": "valida",
+  "duracion_segundos": 24.924987399997917,
+  "respuesta": {
+    "estado": "UTILIZABLE",
+    "objetos": [
+      {
+        "id_local": "obj_1",
+        "nombre_en": "fireplace",
+        "nombre_es": "chimenea",
+        "recuadro": {
+          "ymin": 386,
+          "xmin": 27,
+          "ymax": 785,
+          "xmax": 270
+        },
+        "frase_en": "The fireplace keeps the room warm.",
+        "frase_es": "La chimenea mantiene la habitación caliente."
+      },
+      {
+        "id_local": "obj_2",
+        "nombre_en": "dining table",
+        "nombre_es": "mesa de comedor",
+        "recuadro": {
+          "ymin": 494,
+          "xmin": 295,
+          "ymax": 994,
+          "xmax": 864
+        },
+        "frase_en": "We eat dinner at the big dining table.",
+        "frase_es": "Comemos la cena en la mesa de comedor grande."
+      },
+      {
+        "id_local": "obj_3",
+        "nombre_en": "aquarium",
+        "nombre_es": "acuario",
+        "recuadro": {
+          "ymin": 299,
+          "xmin": 242,
+          "ymax": 442,
+          "xmax": 407
+        },
+        "frase_en": "The aquarium has blue lighting.",
+        "frase_es": "El acuario tiene iluminación azul."
+      },
+      {
+        "id_local": "obj_4",
+        "nombre_en": "television",
+        "nombre_es": "televisor",
+        "recuadro": {
+          "ymin": 239,
+          "xmin": 872,
+          "ymax": 421,
+          "xmax": 1000
+        },
+        "frase_en": "The television shows a beautiful landscape.",
+        "frase_es": "El televisor muestra un hermoso paisaje."
+      },
+      {
+        "id_local": "obj_5",
+        "nombre_en": "guitar",
+        "nombre_es": "guitarra",
+        "recuadro": {
+          "ymin": 337,
+          "xmin": 731,
+          "ymax": 476,
+          "xmax": 772
+        },
+        "frase_en": "There is a guitar near the wall.",
+        "frase_es": "Hay una guitarra cerca de la pared."
+      }
+    ],
+    "actividades": [
+      {
+        "id_local": "act_1",
+        "objetos_relacionados": [
+          "obj_1"
+        ],
+        "pregunta": "What object in the room provides heat and fire?",
+        "opciones": [
+          {
+            "opcion_id": "A",
+            "texto": "Aquarium"
+          },
+          {
+            "opcion_id": "B",
+            "texto": "Fireplace"
+          },
+          {
+            "opcion_id": "C",
+            "texto": "Television"
+          }
+        ],
+        "opcion_correcta_id": "B",
+        "explicacion": "'Fireplace' significa chimenea, el objeto que se usa para calentar la casa con fuego."
+      },
+      {
+        "id_local": "act_2",
+        "objetos_relacionados": [
+          "obj_5"
+        ],
+        "pregunta": "Which word refers to the musical instrument in the background?",
+        "opciones": [
+          {
+            "opcion_id": "A",
+            "texto": "Guitar"
+          },
+          {
+            "opcion_id": "B",
+            "texto": "Chair"
+          },
+          {
+            "opcion_id": "C",
+            "texto": "Lamp"
+          }
+        ],
+        "opcion_correcta_id": "A",
+        "explicacion": "'Guitar' se traduce como guitarra, que es el instrumento de cuerda que se ve al fondo."
+      }
+    ]
+  },
+  "error_codigo": null,
+  "llamadas": [
+    {
+      "inicio_utc": "2026-12-01T22:05:36.271153+00:00",
+      "configuracion_enviada": {
+        "http_options": {
+          "timeout": 60000
+        },
+        "temperature": 0.2,
+        "response_mime_type": "application/json"
+      },
+      "estado": "recibida",
+      "tokens": {
+        "prompt_token_count": 1916,
+        "candidates_token_count": 616,
+        "total_token_count": 3522,
+        "thoughts_token_count": 990,
+        "cached_content_token_count": null
+      },
+      "respuesta_texto": "{\"estado\":\"UTILIZABLE\",\"objetos\":[{\"id_local\":\"obj_1\",\"nombre_en\":\"fireplace\",\"nombre_es\":\"chimenea\",\"recuadro\":{\"ymin\":386,\"xmin\":27,\"ymax\":785,\"xmax\":270},\"frase_en\":\"The fireplace keeps the room warm.\",\"frase_es\":\"La chimenea mantiene la habitación caliente.\"},{\"id_local\":\"obj_2\",\"nombre_en\":\"dining table\",\"nombre_es\":\"mesa de comedor\",\"recuadro\":{\"ymin\":494,\"xmin\":295,\"ymax\":994,\"xmax\":864},\"frase_en\":\"We eat dinner at the big dining table.\",\"frase_es\":\"Comemos la cena en la mesa de comedor grande.\"},{\"id_local\":\"obj_3\",\"nombre_en\":\"aquarium\",\"nombre_es\":\"acuario\",\"recuadro\":{\"ymin\":299,\"xmin\":242,\"ymax\":442,\"xmax\":407},\"frase_en\":\"The aquarium has blue lighting.\",\"frase_es\":\"El acuario tiene iluminación azul.\"},{\"id_local\":\"obj_4\",\"nombre_en\":\"television\",\"nombre_es\":\"televisor\",\"recuadro\":{\"ymin\":239,\"xmin\":872,\"ymax\":421,\"xmax\":1000},\"frase_en\":\"The television shows a beautiful landscape.\",\"frase_es\":\"El televisor muestra un hermoso paisaje.\"},{\"id_local\":\"obj_5\",\"nombre_en\":\"guitar\",\"nombre_es\":\"guitarra\",\"recuadro\":{\"ymin\":337,\"xmin\":731,\"ymax\":476,\"xmax\":772},\"frase_en\":\"There is a guitar near the wall.\",\"frase_es\":\"Hay una guitarra cerca de la pared.\"}],\"actividades\":[{\"id_local\":\"act_1\",\"objetos_relacionados\":[\"obj_1\"],\"pregunta\":\"What object in the room provides heat and fire?\",\"opciones\":[{\"opcion_id\":\"A\",\"texto\":\"Aquarium\"},{\"opcion_id\":\"B\",\"texto\":\"Fireplace\"},{\"opcion_id\":\"C\",\"texto\":\"Television\"}],\"opcion_correcta_id\":\"B\",\"explicacion\":\"'Fireplace' significa chimenea, el objeto que se usa para calentar la casa con fuego.\"},{\"id_local\":\"act_2\",\"objetos_relacionados\":[\"obj_5\"],\"pregunta\":\"Which word refers to the musical instrument in the background?\",\"opciones\":[{\"opcion_id\":\"A\",\"texto\":\"Guitar\"},{\"opcion_id\":\"B\",\"texto\":\"Chair\"},{\"opcion_id\":\"C\",\"texto\":\"Lamp\"}],\"opcion_correcta_id\":\"A\",\"explicacion\":\"'Guitar' se traduce como guitarra, que es el instrumento de cuerda que se ve al fondo.\"}]}",
+      "modelo_version_reportada": "gemini-3.6-flash",
+      "duracion_segundos": 24.92283260000113
+    }
+  ],
+  "imagen_preparada_sha256": "dad70637e8d8e0136ecd79adbc54dead1f63daf7c104ae095a375cad24d5fff5",
+  "fin_utc": "2026-12-01T22:06:01.195058+00:00"
+}

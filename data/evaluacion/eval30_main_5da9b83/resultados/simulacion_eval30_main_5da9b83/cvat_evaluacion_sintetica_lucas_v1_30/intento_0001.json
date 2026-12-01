@@ -1,0 +1,21 @@
+{
+  "run_id": "simulacion_eval30_main_5da9b83",
+  "image_id": "cvat_evaluacion_sintetica_lucas_v1_30",
+  "sha256": "c4fe97dfaa07bcf1a464896c4b60210976686e3b0dcecb321f009be7a7d8fcf0",
+  "origen": "sintetica",
+  "modo": "simulado",
+  "conjunto": "evaluacion_final",
+  "config_sha256": "87c8a73293db867e520454e690cd833f6f8b4327c1e81e3580067ad06cbc141f",
+  "modelo": "gemini-3.6-flash",
+  "prompt_sha256": "d94823281f279fc36402c35e6797182b3694de47e2e4d32750997c4ddff829d7",
+  "schema_version": 1,
+  "schema_sha256": "1b8cf05c163ef4c705754cbb5d40083eeb70ce753761e0ab97333f9e53fdfd41",
+  "intento": 1,
+  "inicio_utc": "2026-12-01T21:52:18.880145+00:00",
+  "estado": "fallida_local",
+  "duracion_segundos": null,
+  "respuesta": null,
+  "error_codigo": "ERROR_LOCAL_CONTROLADO",
+  "llamadas": [],
+  "fin_utc": "2026-12-01T21:52:18.881780+00:00"
+}

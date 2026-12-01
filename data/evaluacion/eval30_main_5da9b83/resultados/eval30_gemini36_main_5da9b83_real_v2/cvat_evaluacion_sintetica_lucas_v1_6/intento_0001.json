@@ -1,0 +1,161 @@
+{
+  "run_id": "eval30_gemini36_main_5da9b83_real_v2",
+  "image_id": "cvat_evaluacion_sintetica_lucas_v1_6",
+  "sha256": "4aa6ba76b3c6231c444cb51d3da340e20897a50e9b6b17d6f11456f129a8cd0d",
+  "origen": "sintetica",
+  "modo": "real",
+  "conjunto": "evaluacion_final",
+  "config_sha256": "c485c5ced88d6be161e92627a491f82bba22aff01b7efb47d9733225da8b1f9f",
+  "modelo": "gemini-3.6-flash",
+  "prompt_sha256": "d94823281f279fc36402c35e6797182b3694de47e2e4d32750997c4ddff829d7",
+  "schema_version": 1,
+  "schema_sha256": "1b8cf05c163ef4c705754cbb5d40083eeb70ce753761e0ab97333f9e53fdfd41",
+  "intento": 1,
+  "inicio_utc": "2026-12-01T22:03:34.636388+00:00",
+  "estado": "valida",
+  "duracion_segundos": 14.533488399996713,
+  "respuesta": {
+    "estado": "UTILIZABLE",
+    "objetos": [
+      {
+        "id_local": "obj_1",
+        "nombre_en": "refrigerator",
+        "nombre_es": "refrigerador",
+        "recuadro": {
+          "ymin": 115,
+          "xmin": 782,
+          "ymax": 774,
+          "xmax": 1000
+        },
+        "frase_en": "The refrigerator keeps food cold.",
+        "frase_es": "El refrigerador mantiene la comida fría."
+      },
+      {
+        "id_local": "obj_2",
+        "nombre_en": "kettle",
+        "nombre_es": "tetera",
+        "recuadro": {
+          "ymin": 351,
+          "xmin": 583,
+          "ymax": 458,
+          "xmax": 655
+        },
+        "frase_en": "The kettle is on the stove.",
+        "frase_es": "La tetera está sobre la cocina."
+      },
+      {
+        "id_local": "obj_3",
+        "nombre_en": "faucet",
+        "nombre_es": "grifo",
+        "recuadro": {
+          "ymin": 385,
+          "xmin": 194,
+          "ymax": 562,
+          "xmax": 281
+        },
+        "frase_en": "Water comes out of the faucet.",
+        "frase_es": "El agua sale del grifo."
+      },
+      {
+        "id_local": "obj_4",
+        "nombre_en": "cutting board",
+        "nombre_es": "tabla de cortar",
+        "recuadro": {
+          "ymin": 358,
+          "xmin": 438,
+          "ymax": 494,
+          "xmax": 492
+        },
+        "frase_en": "The wooden cutting board is against the wall.",
+        "frase_es": "La tabla de cortar de madera está apoyada en la pared."
+      },
+      {
+        "id_local": "obj_5",
+        "nombre_en": "plant",
+        "nombre_es": "planta",
+        "recuadro": {
+          "ymin": 277,
+          "xmin": 0,
+          "ymax": 441,
+          "xmax": 130
+        },
+        "frase_en": "There is a green plant by the window.",
+        "frase_es": "Hay una planta verde junto a la ventana."
+      }
+    ],
+    "actividades": [
+      {
+        "id_local": "act_1",
+        "objetos_relacionados": [
+          "obj_2"
+        ],
+        "pregunta": "Which object is used to boil water for tea or coffee?",
+        "opciones": [
+          {
+            "opcion_id": "A",
+            "texto": "cutting board"
+          },
+          {
+            "opcion_id": "B",
+            "texto": "kettle"
+          },
+          {
+            "opcion_id": "C",
+            "texto": "plant"
+          }
+        ],
+        "opcion_correcta_id": "B",
+        "explicacion": "'Kettle' significa tetera, que es el objeto utilizado para hervir agua."
+      },
+      {
+        "id_local": "act_2",
+        "objetos_relacionados": [
+          "obj_1"
+        ],
+        "pregunta": "Where do you keep your fresh food cold in the kitchen?",
+        "opciones": [
+          {
+            "opcion_id": "A",
+            "texto": "refrigerator"
+          },
+          {
+            "opcion_id": "B",
+            "texto": "faucet"
+          },
+          {
+            "opcion_id": "C",
+            "texto": "stove"
+          }
+        ],
+        "opcion_correcta_id": "A",
+        "explicacion": "'Refrigerator' (o fridge) es el electrodoméstico usado para mantener la comida fría."
+      }
+    ]
+  },
+  "error_codigo": null,
+  "llamadas": [
+    {
+      "inicio_utc": "2026-12-01T22:03:35.724663+00:00",
+      "configuracion_enviada": {
+        "http_options": {
+          "timeout": 60000
+        },
+        "temperature": 0.2,
+        "response_mime_type": "application/json"
+      },
+      "estado": "recibida",
+      "tokens": {
+        "prompt_token_count": 1916,
+        "candidates_token_count": 1014,
+        "total_token_count": 4122,
+        "thoughts_token_count": 1192,
+        "cached_content_token_count": null
+      },
+      "respuesta_texto": "{\n  \"estado\": \"UTILIZABLE\",\n  \"objetos\": [\n    {\n      \"id_local\": \"obj_1\",\n      \"nombre_en\": \"refrigerator\",\n      \"nombre_es\": \"refrigerador\",\n      \"recuadro\": {\n        \"ymin\": 115,\n        \"xmin\": 782,\n        \"ymax\": 774,\n        \"xmax\": 1000\n      },\n      \"frase_en\": \"The refrigerator keeps food cold.\",\n      \"frase_es\": \"El refrigerador mantiene la comida fría.\"\n    },\n    {\n      \"id_local\": \"obj_2\",\n      \"nombre_en\": \"kettle\",\n      \"nombre_es\": \"tetera\",\n      \"recuadro\": {\n        \"ymin\": 351,\n        \"xmin\": 583,\n        \"ymax\": 458,\n        \"xmax\": 655\n      },\n      \"frase_en\": \"The kettle is on the stove.\",\n      \"frase_es\": \"La tetera está sobre la cocina.\"\n    },\n    {\n      \"id_local\": \"obj_3\",\n      \"nombre_en\": \"faucet\",\n      \"nombre_es\": \"grifo\",\n      \"recuadro\": {\n        \"ymin\": 385,\n        \"xmin\": 194,\n        \"ymax\": 562,\n        \"xmax\": 281\n      },\n      \"frase_en\": \"Water comes out of the faucet.\",\n      \"frase_es\": \"El agua sale del grifo.\"\n    },\n    {\n      \"id_local\": \"obj_4\",\n      \"nombre_en\": \"cutting board\",\n      \"nombre_es\": \"tabla de cortar\",\n      \"recuadro\": {\n        \"ymin\": 358,\n        \"xmin\": 438,\n        \"ymax\": 494,\n        \"xmax\": 492\n      },\n      \"frase_en\": \"The wooden cutting board is against the wall.\",\n      \"frase_es\": \"La tabla de cortar de madera está apoyada en la pared.\"\n    },\n    {\n      \"id_local\": \"obj_5\",\n      \"nombre_en\": \"plant\",\n      \"nombre_es\": \"planta\",\n      \"recuadro\": {\n        \"ymin\": 277,\n        \"xmin\": 0,\n        \"ymax\": 441,\n        \"xmax\": 130\n      },\n      \"frase_en\": \"There is a green plant by the window.\",\n      \"frase_es\": \"Hay una planta verde junto a la ventana.\"\n    }\n  ],\n  \"actividades\": [\n    {\n      \"id_local\": \"act_1\",\n      \"objetos_relacionados\": [\"obj_2\"],\n      \"pregunta\": \"Which object is used to boil water for tea or coffee?\",\n      \"opciones\": [\n        {\n          \"opcion_id\": \"A\",\n          \"texto\": \"cutting board\"\n        },\n        {\n          \"opcion_id\": \"B\",\n          \"texto\": \"kettle\"\n        },\n        {\n          \"opcion_id\": \"C\",\n          \"texto\": \"plant\"\n        }\n      ],\n      \"opcion_correcta_id\": \"B\",\n      \"explicacion\": \"'Kettle' significa tetera, que es el objeto utilizado para hervir agua.\"\n    },\n    {\n      \"id_local\": \"act_2\",\n      \"objetos_relacionados\": [\"obj_1\"],\n      \"pregunta\": \"Where do you keep your fresh food cold in the kitchen?\",\n      \"opciones\": [\n        {\n          \"opcion_id\": \"A\",\n          \"texto\": \"refrigerator\"\n        },\n        {\n          \"opcion_id\": \"B\",\n          \"texto\": \"faucet\"\n        },\n        {\n          \"opcion_id\": \"C\",\n          \"texto\": \"stove\"\n        }\n      ],\n      \"opcion_correcta_id\": \"A\",\n      \"explicacion\": \"'Refrigerator' (o fridge) es el electrodoméstico usado para mantener la comida fría.\"\n    }\n  ]\n}",
+      "modelo_version_reportada": "gemini-3.6-flash",
+      "duracion_segundos": 14.531840999999986
+    }
+  ],
+  "imagen_preparada_sha256": "8ae57c9689b62d43a9767ed0208cfb99638ad0f2004edcf417f9c8dd18a48c4d",
+  "fin_utc": "2026-12-01T22:03:50.257184+00:00"
+}

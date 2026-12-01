@@ -1,0 +1,161 @@
+{
+  "run_id": "eval30_gemini36_main_5da9b83_real_v2",
+  "image_id": "cvat_evaluacion_sintetica_lucas_v1_22",
+  "sha256": "cc617629184f266b1bd527ceaa34af8e258f26b34010c71b175c738832aeac72",
+  "origen": "sintetica",
+  "modo": "real",
+  "conjunto": "evaluacion_final",
+  "config_sha256": "c485c5ced88d6be161e92627a491f82bba22aff01b7efb47d9733225da8b1f9f",
+  "modelo": "gemini-3.6-flash",
+  "prompt_sha256": "d94823281f279fc36402c35e6797182b3694de47e2e4d32750997c4ddff829d7",
+  "schema_version": 1,
+  "schema_sha256": "1b8cf05c163ef4c705754cbb5d40083eeb70ce753761e0ab97333f9e53fdfd41",
+  "intento": 1,
+  "inicio_utc": "2026-12-01T22:07:24.919710+00:00",
+  "estado": "valida",
+  "duracion_segundos": 13.661921599999914,
+  "respuesta": {
+    "estado": "UTILIZABLE",
+    "objetos": [
+      {
+        "id_local": "obj_1",
+        "nombre_en": "monitor",
+        "nombre_es": "el monitor",
+        "recuadro": {
+          "ymin": 315,
+          "xmin": 327,
+          "ymax": 600,
+          "xmax": 557
+        },
+        "frase_en": "The computer monitor is on the desk.",
+        "frase_es": "El monitor de la computadora está sobre el escritorio."
+      },
+      {
+        "id_local": "obj_2",
+        "nombre_en": "lamp",
+        "nombre_es": "la lámpara",
+        "recuadro": {
+          "ymin": 360,
+          "xmin": 144,
+          "ymax": 700,
+          "xmax": 317
+        },
+        "frase_en": "The desk lamp gives warm light.",
+        "frase_es": "La lámpara de escritorio da una luz cálida."
+      },
+      {
+        "id_local": "obj_3",
+        "nombre_en": "keyboard",
+        "nombre_es": "el teclado",
+        "recuadro": {
+          "ymin": 564,
+          "xmin": 416,
+          "ymax": 675,
+          "xmax": 612
+        },
+        "frase_en": "I use a black keyboard to type.",
+        "frase_es": "Uso un teclado negro para escribir."
+      },
+      {
+        "id_local": "obj_4",
+        "nombre_en": "chair",
+        "nombre_es": "la silla",
+        "recuadro": {
+          "ymin": 317,
+          "xmin": 532,
+          "ymax": 993,
+          "xmax": 922
+        },
+        "frase_en": "The gaming chair is very comfortable.",
+        "frase_es": "La silla de juego es muy cómoda."
+      },
+      {
+        "id_local": "obj_5",
+        "nombre_en": "notebook",
+        "nombre_es": "el cuaderno",
+        "recuadro": {
+          "ymin": 695,
+          "xmin": 180,
+          "ymax": 840,
+          "xmax": 412
+        },
+        "frase_en": "There is a spiral notebook on the desk.",
+        "frase_es": "Hay un cuaderno de espiral en el escritorio."
+      }
+    ],
+    "actividades": [
+      {
+        "id_local": "act_1",
+        "objetos_relacionados": [
+          "obj_3"
+        ],
+        "pregunta": "¿Qué objeto utilizas para escribir en la computadora?",
+        "opciones": [
+          {
+            "opcion_id": "A",
+            "texto": "Keyboard"
+          },
+          {
+            "opcion_id": "B",
+            "texto": "Lamp"
+          },
+          {
+            "opcion_id": "C",
+            "texto": "Chair"
+          }
+        ],
+        "opcion_correcta_id": "A",
+        "explicacion": "'Keyboard' significa teclado, el dispositivo utilizado para escribir."
+      },
+      {
+        "id_local": "act_2",
+        "objetos_relacionados": [
+          "obj_2"
+        ],
+        "pregunta": "¿Cuál es la palabra en inglés para 'lámpara'?",
+        "opciones": [
+          {
+            "opcion_id": "A",
+            "texto": "Notebook"
+          },
+          {
+            "opcion_id": "B",
+            "texto": "Lamp"
+          },
+          {
+            "opcion_id": "C",
+            "texto": "Monitor"
+          }
+        ],
+        "opcion_correcta_id": "B",
+        "explicacion": "'Lamp' es la traducción al inglés de lámpara."
+      }
+    ]
+  },
+  "error_codigo": null,
+  "llamadas": [
+    {
+      "inicio_utc": "2026-12-01T22:07:26.024168+00:00",
+      "configuracion_enviada": {
+        "http_options": {
+          "timeout": 60000
+        },
+        "temperature": 0.2,
+        "response_mime_type": "application/json"
+      },
+      "estado": "recibida",
+      "tokens": {
+        "prompt_token_count": 1916,
+        "candidates_token_count": 604,
+        "total_token_count": 4079,
+        "thoughts_token_count": 1559,
+        "cached_content_token_count": null
+      },
+      "respuesta_texto": "{\"estado\":\"UTILIZABLE\",\"objetos\":[{\"id_local\":\"obj_1\",\"nombre_en\":\"monitor\",\"nombre_es\":\"el monitor\",\"recuadro\":{\"ymin\":315,\"xmin\":327,\"ymax\":600,\"xmax\":557},\"frase_en\":\"The computer monitor is on the desk.\",\"frase_es\":\"El monitor de la computadora está sobre el escritorio.\"},{\"id_local\":\"obj_2\",\"nombre_en\":\"lamp\",\"nombre_es\":\"la lámpara\",\"recuadro\":{\"ymin\":360,\"xmin\":144,\"ymax\":700,\"xmax\":317},\"frase_en\":\"The desk lamp gives warm light.\",\"frase_es\":\"La lámpara de escritorio da una luz cálida.\"},{\"id_local\":\"obj_3\",\"nombre_en\":\"keyboard\",\"nombre_es\":\"el teclado\",\"recuadro\":{\"ymin\":564,\"xmin\":416,\"ymax\":675,\"xmax\":612},\"frase_en\":\"I use a black keyboard to type.\",\"frase_es\":\"Uso un teclado negro para escribir.\"},{\"id_local\":\"obj_4\",\"nombre_en\":\"chair\",\"nombre_es\":\"la silla\",\"recuadro\":{\"ymin\":317,\"xmin\":532,\"ymax\":993,\"xmax\":922},\"frase_en\":\"The gaming chair is very comfortable.\",\"frase_es\":\"La silla de juego es muy cómoda.\"},{\"id_local\":\"obj_5\",\"nombre_en\":\"notebook\",\"nombre_es\":\"el cuaderno\",\"recuadro\":{\"ymin\":695,\"xmin\":180,\"ymax\":840,\"xmax\":412},\"frase_en\":\"There is a spiral notebook on the desk.\",\"frase_es\":\"Hay un cuaderno de espiral en el escritorio.\"}],\"actividades\":[{\"id_local\":\"act_1\",\"objetos_relacionados\":[\"obj_3\"],\"pregunta\":\"¿Qué objeto utilizas para escribir en la computadora?\",\"opciones\":[{\"opcion_id\":\"A\",\"texto\":\"Keyboard\"},{\"opcion_id\":\"B\",\"texto\":\"Lamp\"},{\"opcion_id\":\"C\",\"texto\":\"Chair\"}],\"opcion_correcta_id\":\"A\",\"explicacion\":\"'Keyboard' significa teclado, el dispositivo utilizado para escribir.\"},{\"id_local\":\"act_2\",\"objetos_relacionados\":[\"obj_2\"],\"pregunta\":\"¿Cuál es la palabra en inglés para 'lámpara'?\",\"opciones\":[{\"opcion_id\":\"A\",\"texto\":\"Notebook\"},{\"opcion_id\":\"B\",\"texto\":\"Lamp\"},{\"opcion_id\":\"C\",\"texto\":\"Monitor\"}],\"opcion_correcta_id\":\"B\",\"explicacion\":\"'Lamp' es la traducción al inglés de lámpara.\"}]}",
+      "modelo_version_reportada": "gemini-3.6-flash",
+      "duracion_segundos": 13.659989299998415
+    }
+  ],
+  "imagen_preparada_sha256": "cf38de69940e51e982d43ebd6fdffd4d0d1094717ea49ef9a259cffed72aade2",
+  "fin_utc": "2026-12-01T22:07:39.684959+00:00"
+}

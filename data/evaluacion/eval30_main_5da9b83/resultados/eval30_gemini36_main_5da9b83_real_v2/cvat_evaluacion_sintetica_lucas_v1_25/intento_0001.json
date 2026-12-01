@@ -1,0 +1,162 @@
+{
+  "run_id": "eval30_gemini36_main_5da9b83_real_v2",
+  "image_id": "cvat_evaluacion_sintetica_lucas_v1_25",
+  "sha256": "9ec14400e3b2fdc9cf3cdcfc5ecb85bbe53f1ed891ae5d7d9f369e90504bd9e2",
+  "origen": "sintetica",
+  "modo": "real",
+  "conjunto": "evaluacion_final",
+  "config_sha256": "c485c5ced88d6be161e92627a491f82bba22aff01b7efb47d9733225da8b1f9f",
+  "modelo": "gemini-3.6-flash",
+  "prompt_sha256": "d94823281f279fc36402c35e6797182b3694de47e2e4d32750997c4ddff829d7",
+  "schema_version": 1,
+  "schema_sha256": "1b8cf05c163ef4c705754cbb5d40083eeb70ce753761e0ab97333f9e53fdfd41",
+  "intento": 1,
+  "inicio_utc": "2026-12-01T22:08:05.847793+00:00",
+  "estado": "valida",
+  "duracion_segundos": 11.02427009999883,
+  "respuesta": {
+    "estado": "UTILIZABLE",
+    "objetos": [
+      {
+        "id_local": "obj_1",
+        "nombre_en": "chair",
+        "nombre_es": "silla",
+        "recuadro": {
+          "ymin": 498,
+          "xmin": 335,
+          "ymax": 996,
+          "xmax": 622
+        },
+        "frase_en": "I sit on a comfortable chair to work.",
+        "frase_es": "Me siento en una silla cómoda para trabajar."
+      },
+      {
+        "id_local": "obj_2",
+        "nombre_en": "monitor",
+        "nombre_es": "monitor",
+        "recuadro": {
+          "ymin": 346,
+          "xmin": 568,
+          "ymax": 563,
+          "xmax": 792
+        },
+        "frase_en": "The computer screen is large and bright.",
+        "frase_es": "La pantalla de la computadora es grande y brillante."
+      },
+      {
+        "id_local": "obj_3",
+        "nombre_en": "desk",
+        "nombre_es": "escritorio",
+        "recuadro": {
+          "ymin": 494,
+          "xmin": 321,
+          "ymax": 998,
+          "xmax": 998
+        },
+        "frase_en": "The wooden desk is very neat.",
+        "frase_es": "El escritorio de madera está muy ordenado."
+      },
+      {
+        "id_local": "obj_4",
+        "nombre_en": "lamp",
+        "nombre_es": "lámpara",
+        "recuadro": {
+          "ymin": 331,
+          "xmin": 821,
+          "ymax": 642,
+          "xmax": 966
+        },
+        "frase_en": "The lamp provides good light for reading.",
+        "frase_es": "La lámpara proporciona buena luz para leer."
+      },
+      {
+        "id_local": "obj_5",
+        "nombre_en": "plant",
+        "nombre_es": "planta",
+        "recuadro": {
+          "ymin": 385,
+          "xmin": 185,
+          "ymax": 497,
+          "xmax": 338
+        },
+        "frase_en": "The green plant is by the window.",
+        "frase_es": "La planta verde está junto a la ventana."
+      }
+    ],
+    "actividades": [
+      {
+        "id_local": "act_1",
+        "objetos_relacionados": [
+          "obj_2",
+          "obj_3"
+        ],
+        "pregunta": "Where is the computer screen located?",
+        "opciones": [
+          {
+            "opcion_id": "A",
+            "texto": "Under the chair"
+          },
+          {
+            "opcion_id": "B",
+            "texto": "On the desk"
+          },
+          {
+            "opcion_id": "C",
+            "texto": "Outside the window"
+          }
+        ],
+        "opcion_correcta_id": "B",
+        "explicacion": "'On the desk' significa 'sobre el escritorio'. El monitor está colocado encima de la superficie de la mesa."
+      },
+      {
+        "id_local": "act_2",
+        "objetos_relacionados": [
+          "obj_4"
+        ],
+        "pregunta": "Which object provides light for working at the desk?",
+        "opciones": [
+          {
+            "opcion_id": "A",
+            "texto": "The lamp"
+          },
+          {
+            "opcion_id": "B",
+            "texto": "The chair"
+          },
+          {
+            "opcion_id": "C",
+            "texto": "The plant"
+          }
+        ],
+        "opcion_correcta_id": "A",
+        "explicacion": "'Lamp' significa lámpara, que es el objeto utilizado para iluminar la zona de trabajo."
+      }
+    ]
+  },
+  "error_codigo": null,
+  "llamadas": [
+    {
+      "inicio_utc": "2026-12-01T22:08:06.833345+00:00",
+      "configuracion_enviada": {
+        "http_options": {
+          "timeout": 60000
+        },
+        "temperature": 0.2,
+        "response_mime_type": "application/json"
+      },
+      "estado": "recibida",
+      "tokens": {
+        "prompt_token_count": 1916,
+        "candidates_token_count": 629,
+        "total_token_count": 3477,
+        "thoughts_token_count": 932,
+        "cached_content_token_count": null
+      },
+      "respuesta_texto": "{\"estado\":\"UTILIZABLE\",\"objetos\":[{\"id_local\":\"obj_1\",\"nombre_en\":\"chair\",\"nombre_es\":\"silla\",\"recuadro\":{\"ymin\":498,\"xmin\":335,\"ymax\":996,\"xmax\":622},\"frase_en\":\"I sit on a comfortable chair to work.\",\"frase_es\":\"Me siento en una silla cómoda para trabajar.\"},{\"id_local\":\"obj_2\",\"nombre_en\":\"monitor\",\"nombre_es\":\"monitor\",\"recuadro\":{\"ymin\":346,\"xmin\":568,\"ymax\":563,\"xmax\":792},\"frase_en\":\"The computer screen is large and bright.\",\"frase_es\":\"La pantalla de la computadora es grande y brillante.\"},{\"id_local\":\"obj_3\",\"nombre_en\":\"desk\",\"nombre_es\":\"escritorio\",\"recuadro\":{\"ymin\":494,\"xmin\":321,\"ymax\":998,\"xmax\":998},\"frase_en\":\"The wooden desk is very neat.\",\"frase_es\":\"El escritorio de madera está muy ordenado.\"},{\"id_local\":\"obj_4\",\"nombre_en\":\"lamp\",\"nombre_es\":\"lámpara\",\"recuadro\":{\"ymin\":331,\"xmin\":821,\"ymax\":642,\"xmax\":966},\"frase_en\":\"The lamp provides good light for reading.\",\"frase_es\":\"La lámpara proporciona buena luz para leer.\"},{\"id_local\":\"obj_5\",\"nombre_en\":\"plant\",\"nombre_es\":\"planta\",\"recuadro\":{\"ymin\":385,\"xmin\":185,\"ymax\":497,\"xmax\":338},\"frase_en\":\"The green plant is by the window.\",\"frase_es\":\"La planta verde está junto a la ventana.\"}],\"actividades\":[{\"id_local\":\"act_1\",\"objetos_relacionados\":[\"obj_2\",\"obj_3\"],\"pregunta\":\"Where is the computer screen located?\",\"opciones\":[{\"opcion_id\":\"A\",\"texto\":\"Under the chair\"},{\"opcion_id\":\"B\",\"texto\":\"On the desk\"},{\"opcion_id\":\"C\",\"texto\":\"Outside the window\"}],\"opcion_correcta_id\":\"B\",\"explicacion\":\"'On the desk' significa 'sobre el escritorio'. El monitor está colocado encima de la superficie de la mesa.\"},{\"id_local\":\"act_2\",\"objetos_relacionados\":[\"obj_4\"],\"pregunta\":\"Which object provides light for working at the desk?\",\"opciones\":[{\"opcion_id\":\"A\",\"texto\":\"The lamp\"},{\"opcion_id\":\"B\",\"texto\":\"The chair\"},{\"opcion_id\":\"C\",\"texto\":\"The plant\"}],\"opcion_correcta_id\":\"A\",\"explicacion\":\"'Lamp' significa lámpara, que es el objeto utilizado para iluminar la zona de trabajo.\"}]}",
+      "modelo_version_reportada": "gemini-3.6-flash",
+      "duracion_segundos": 11.021777900001325
+    }
+  ],
+  "imagen_preparada_sha256": "0887419f0b1c8fd3e3440fe0dfe615d14d6596020d9cb12989bb1f5e391ead31",
+  "fin_utc": "2026-12-01T22:08:17.856299+00:00"
+}

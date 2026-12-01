@@ -1,0 +1,161 @@
+{
+  "run_id": "eval30_gemini36_main_5da9b83_real_v2",
+  "image_id": "cvat_evaluacion_sintetica_lucas_v1_1",
+  "sha256": "464ea94418724c7ee84fb3438efb1a85834970386e6c99e7557aa80253317e56",
+  "origen": "sintetica",
+  "modo": "real",
+  "conjunto": "evaluacion_final",
+  "config_sha256": "c485c5ced88d6be161e92627a491f82bba22aff01b7efb47d9733225da8b1f9f",
+  "modelo": "gemini-3.6-flash",
+  "prompt_sha256": "d94823281f279fc36402c35e6797182b3694de47e2e4d32750997c4ddff829d7",
+  "schema_version": 1,
+  "schema_sha256": "1b8cf05c163ef4c705754cbb5d40083eeb70ce753761e0ab97333f9e53fdfd41",
+  "intento": 1,
+  "inicio_utc": "2026-12-01T22:02:19.404256+00:00",
+  "estado": "valida",
+  "duracion_segundos": 11.067274500001076,
+  "respuesta": {
+    "estado": "UTILIZABLE",
+    "objetos": [
+      {
+        "id_local": "obj_1",
+        "nombre_en": "mirror",
+        "nombre_es": "espejo",
+        "recuadro": {
+          "ymin": 0,
+          "xmin": 0,
+          "ymax": 467,
+          "xmax": 280
+        },
+        "frase_en": "I look at myself in the mirror.",
+        "frase_es": "Me miro en el espejo."
+      },
+      {
+        "id_local": "obj_2",
+        "nombre_en": "towel",
+        "nombre_es": "toalla",
+        "recuadro": {
+          "ymin": 78,
+          "xmin": 196,
+          "ymax": 355,
+          "xmax": 262
+        },
+        "frase_en": "The blue towel is hanging on the wall.",
+        "frase_es": "La toalla azul está colgada en la pared."
+      },
+      {
+        "id_local": "obj_3",
+        "nombre_en": "sink",
+        "nombre_es": "lavabo",
+        "recuadro": {
+          "ymin": 564,
+          "xmin": 0,
+          "ymax": 785,
+          "xmax": 472
+        },
+        "frase_en": "Wash your hands in the sink.",
+        "frase_es": "Lávate las manos en el lavabo."
+      },
+      {
+        "id_local": "obj_4",
+        "nombre_en": "toilet",
+        "nombre_es": "inodoro",
+        "recuadro": {
+          "ymin": 520,
+          "xmin": 451,
+          "ymax": 995,
+          "xmax": 746
+        },
+        "frase_en": "The toilet is clean.",
+        "frase_es": "El inodoro está limpio."
+      },
+      {
+        "id_local": "obj_5",
+        "nombre_en": "shower curtain",
+        "nombre_es": "cortina de ducha",
+        "recuadro": {
+          "ymin": 10,
+          "xmin": 654,
+          "ymax": 882,
+          "xmax": 1000
+        },
+        "frase_en": "The shower curtain has nice flowers.",
+        "frase_es": "La cortina de ducha tiene flores bonitas."
+      }
+    ],
+    "actividades": [
+      {
+        "id_local": "act_1",
+        "objetos_relacionados": [
+          "obj_3"
+        ],
+        "pregunta": "What do you use to wash your hands?",
+        "opciones": [
+          {
+            "opcion_id": "A",
+            "texto": "Mirror"
+          },
+          {
+            "opcion_id": "B",
+            "texto": "Sink"
+          },
+          {
+            "opcion_id": "C",
+            "texto": "Shower curtain"
+          }
+        ],
+        "opcion_correcta_id": "B",
+        "explicacion": "Usamos el lavabo ('sink') para lavarnos las manos."
+      },
+      {
+        "id_local": "act_2",
+        "objetos_relacionados": [
+          "obj_2"
+        ],
+        "pregunta": "What color is the towel in the image?",
+        "opciones": [
+          {
+            "opcion_id": "A",
+            "texto": "Blue"
+          },
+          {
+            "opcion_id": "B",
+            "texto": "Red"
+          },
+          {
+            "opcion_id": "C",
+            "texto": "Yellow"
+          }
+        ],
+        "opcion_correcta_id": "A",
+        "explicacion": "La toalla ('towel') que se observa colgada al lado del espejo es de color azul ('blue')."
+      }
+    ]
+  },
+  "error_codigo": null,
+  "llamadas": [
+    {
+      "inicio_utc": "2026-12-01T22:02:20.653717+00:00",
+      "configuracion_enviada": {
+        "http_options": {
+          "timeout": 60000
+        },
+        "temperature": 0.2,
+        "response_mime_type": "application/json"
+      },
+      "estado": "recibida",
+      "tokens": {
+        "prompt_token_count": 1916,
+        "candidates_token_count": 603,
+        "total_token_count": 3282,
+        "thoughts_token_count": 763,
+        "cached_content_token_count": null
+      },
+      "respuesta_texto": "{\"estado\":\"UTILIZABLE\",\"objetos\":[{\"id_local\":\"obj_1\",\"nombre_en\":\"mirror\",\"nombre_es\":\"espejo\",\"recuadro\":{\"ymin\":0,\"xmin\":0,\"ymax\":467,\"xmax\":280},\"frase_en\":\"I look at myself in the mirror.\",\"frase_es\":\"Me miro en el espejo.\"},{\"id_local\":\"obj_2\",\"nombre_en\":\"towel\",\"nombre_es\":\"toalla\",\"recuadro\":{\"ymin\":78,\"xmin\":196,\"ymax\":355,\"xmax\":262},\"frase_en\":\"The blue towel is hanging on the wall.\",\"frase_es\":\"La toalla azul está colgada en la pared.\"},{\"id_local\":\"obj_3\",\"nombre_en\":\"sink\",\"nombre_es\":\"lavabo\",\"recuadro\":{\"ymin\":564,\"xmin\":0,\"ymax\":785,\"xmax\":472},\"frase_en\":\"Wash your hands in the sink.\",\"frase_es\":\"Lávate las manos en el lavabo.\"},{\"id_local\":\"obj_4\",\"nombre_en\":\"toilet\",\"nombre_es\":\"inodoro\",\"recuadro\":{\"ymin\":520,\"xmin\":451,\"ymax\":995,\"xmax\":746},\"frase_en\":\"The toilet is clean.\",\"frase_es\":\"El inodoro está limpio.\"},{\"id_local\":\"obj_5\",\"nombre_en\":\"shower curtain\",\"nombre_es\":\"cortina de ducha\",\"recuadro\":{\"ymin\":10,\"xmin\":654,\"ymax\":882,\"xmax\":1000},\"frase_en\":\"The shower curtain has nice flowers.\",\"frase_es\":\"La cortina de ducha tiene flores bonitas.\"}],\"actividades\":[{\"id_local\":\"act_1\",\"objetos_relacionados\":[\"obj_3\"],\"pregunta\":\"What do you use to wash your hands?\",\"opciones\":[{\"opcion_id\":\"A\",\"texto\":\"Mirror\"},{\"opcion_id\":\"B\",\"texto\":\"Sink\"},{\"opcion_id\":\"C\",\"texto\":\"Shower curtain\"}],\"opcion_correcta_id\":\"B\",\"explicacion\":\"Usamos el lavabo ('sink') para lavarnos las manos.\"},{\"id_local\":\"act_2\",\"objetos_relacionados\":[\"obj_2\"],\"pregunta\":\"What color is the towel in the image?\",\"opciones\":[{\"opcion_id\":\"A\",\"texto\":\"Blue\"},{\"opcion_id\":\"B\",\"texto\":\"Red\"},{\"opcion_id\":\"C\",\"texto\":\"Yellow\"}],\"opcion_correcta_id\":\"A\",\"explicacion\":\"La toalla ('towel') que se observa colgada al lado del espejo es de color azul ('blue').\"}]}",
+      "modelo_version_reportada": "gemini-3.6-flash",
+      "duracion_segundos": 11.038467700000183
+    }
+  ],
+  "imagen_preparada_sha256": "a4af298ac0486e3b169a961e7eec0a6e649d64dd30b02d75404699ecb86c215a",
+  "fin_utc": "2026-12-01T22:02:31.693341+00:00"
+}

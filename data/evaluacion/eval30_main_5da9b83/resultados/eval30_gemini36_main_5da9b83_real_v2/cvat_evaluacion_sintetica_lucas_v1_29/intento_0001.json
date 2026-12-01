@@ -1,0 +1,161 @@
+{
+  "run_id": "eval30_gemini36_main_5da9b83_real_v2",
+  "image_id": "cvat_evaluacion_sintetica_lucas_v1_29",
+  "sha256": "766fc56c283a23609e0cd2f7e21a1d177fabf4cf7755661c0ae1178deb85356b",
+  "origen": "sintetica",
+  "modo": "real",
+  "conjunto": "evaluacion_final",
+  "config_sha256": "c485c5ced88d6be161e92627a491f82bba22aff01b7efb47d9733225da8b1f9f",
+  "modelo": "gemini-3.6-flash",
+  "prompt_sha256": "d94823281f279fc36402c35e6797182b3694de47e2e4d32750997c4ddff829d7",
+  "schema_version": 1,
+  "schema_sha256": "1b8cf05c163ef4c705754cbb5d40083eeb70ce753761e0ab97333f9e53fdfd41",
+  "intento": 1,
+  "inicio_utc": "2026-12-01T22:08:54.990264+00:00",
+  "estado": "valida",
+  "duracion_segundos": 10.548398699997051,
+  "respuesta": {
+    "estado": "UTILIZABLE",
+    "objetos": [
+      {
+        "id_local": "obj_1",
+        "nombre_en": "television",
+        "nombre_es": "televisión",
+        "recuadro": {
+          "ymin": 219,
+          "xmin": 600,
+          "ymax": 441,
+          "xmax": 768
+        },
+        "frase_en": "The television is on the cabinet.",
+        "frase_es": "La televisión está sobre el mueble."
+      },
+      {
+        "id_local": "obj_2",
+        "nombre_en": "sofa",
+        "nombre_es": "sofá",
+        "recuadro": {
+          "ymin": 348,
+          "xmin": 0,
+          "ymax": 994,
+          "xmax": 336
+        },
+        "frase_en": "The sofa is soft and comfortable.",
+        "frase_es": "El sofá es suave y cómodo."
+      },
+      {
+        "id_local": "obj_3",
+        "nombre_en": "coffee table",
+        "nombre_es": "mesa de centro",
+        "recuadro": {
+          "ymin": 494,
+          "xmin": 330,
+          "ymax": 785,
+          "xmax": 603
+        },
+        "frase_en": "There are flowers on the coffee table.",
+        "frase_es": "Hay flores sobre la mesa de centro."
+      },
+      {
+        "id_local": "obj_4",
+        "nombre_en": "floor lamp",
+        "nombre_es": "lámpara de pie",
+        "recuadro": {
+          "ymin": 191,
+          "xmin": 452,
+          "ymax": 521,
+          "xmax": 528
+        },
+        "frase_en": "The floor lamp gives a warm light.",
+        "frase_es": "La lámpara de pie da una luz cálida."
+      },
+      {
+        "id_local": "obj_5",
+        "nombre_en": "painting",
+        "nombre_es": "cuadro",
+        "recuadro": {
+          "ymin": 4,
+          "xmin": 796,
+          "ymax": 258,
+          "xmax": 1000
+        },
+        "frase_en": "A beautiful painting hangs on the wall.",
+        "frase_es": "Un hermoso cuadro cuelga de la pared."
+      }
+    ],
+    "actividades": [
+      {
+        "id_local": "act_1",
+        "objetos_relacionados": [
+          "obj_4"
+        ],
+        "pregunta": "¿Cómo se dice 'lámpara de pie' en inglés?",
+        "opciones": [
+          {
+            "opcion_id": "A",
+            "texto": "coffee table"
+          },
+          {
+            "opcion_id": "B",
+            "texto": "floor lamp"
+          },
+          {
+            "opcion_id": "C",
+            "texto": "sofa"
+          }
+        ],
+        "opcion_correcta_id": "B",
+        "explicacion": "'Floor lamp' significa lámpara de pie en inglés."
+      },
+      {
+        "id_local": "act_2",
+        "objetos_relacionados": [
+          "obj_1"
+        ],
+        "pregunta": "Where is the television located?",
+        "opciones": [
+          {
+            "opcion_id": "A",
+            "texto": "On the wooden cabinet"
+          },
+          {
+            "opcion_id": "B",
+            "texto": "Under the coffee table"
+          },
+          {
+            "opcion_id": "C",
+            "texto": "On the sofa"
+          }
+        ],
+        "opcion_correcta_id": "A",
+        "explicacion": "La televisión está colocada sobre el mueble de madera."
+      }
+    ]
+  },
+  "error_codigo": null,
+  "llamadas": [
+    {
+      "inicio_utc": "2026-12-01T22:08:56.000921+00:00",
+      "configuracion_enviada": {
+        "http_options": {
+          "timeout": 60000
+        },
+        "temperature": 0.2,
+        "response_mime_type": "application/json"
+      },
+      "estado": "recibida",
+      "tokens": {
+        "prompt_token_count": 1916,
+        "candidates_token_count": 611,
+        "total_token_count": 3555,
+        "thoughts_token_count": 1028,
+        "cached_content_token_count": null
+      },
+      "respuesta_texto": "{\"estado\":\"UTILIZABLE\",\"objetos\":[{\"id_local\":\"obj_1\",\"nombre_en\":\"television\",\"nombre_es\":\"televisión\",\"recuadro\":{\"ymin\":219,\"xmin\":600,\"ymax\":441,\"xmax\":768},\"frase_en\":\"The television is on the cabinet.\",\"frase_es\":\"La televisión está sobre el mueble.\"},{\"id_local\":\"obj_2\",\"nombre_en\":\"sofa\",\"nombre_es\":\"sofá\",\"recuadro\":{\"ymin\":348,\"xmin\":0,\"ymax\":994,\"xmax\":336},\"frase_en\":\"The sofa is soft and comfortable.\",\"frase_es\":\"El sofá es suave y cómodo.\"},{\"id_local\":\"obj_3\",\"nombre_en\":\"coffee table\",\"nombre_es\":\"mesa de centro\",\"recuadro\":{\"ymin\":494,\"xmin\":330,\"ymax\":785,\"xmax\":603},\"frase_en\":\"There are flowers on the coffee table.\",\"frase_es\":\"Hay flores sobre la mesa de centro.\"},{\"id_local\":\"obj_4\",\"nombre_en\":\"floor lamp\",\"nombre_es\":\"lámpara de pie\",\"recuadro\":{\"ymin\":191,\"xmin\":452,\"ymax\":521,\"xmax\":528},\"frase_en\":\"The floor lamp gives a warm light.\",\"frase_es\":\"La lámpara de pie da una luz cálida.\"},{\"id_local\":\"obj_5\",\"nombre_en\":\"painting\",\"nombre_es\":\"cuadro\",\"recuadro\":{\"ymin\":4,\"xmin\":796,\"ymax\":258,\"xmax\":1000},\"frase_en\":\"A beautiful painting hangs on the wall.\",\"frase_es\":\"Un hermoso cuadro cuelga de la pared.\"}],\"actividades\":[{\"id_local\":\"act_1\",\"objetos_relacionados\":[\"obj_4\"],\"pregunta\":\"¿Cómo se dice 'lámpara de pie' en inglés?\",\"opciones\":[{\"opcion_id\":\"A\",\"texto\":\"coffee table\"},{\"opcion_id\":\"B\",\"texto\":\"floor lamp\"},{\"opcion_id\":\"C\",\"texto\":\"sofa\"}],\"opcion_correcta_id\":\"B\",\"explicacion\":\"'Floor lamp' significa lámpara de pie en inglés.\"},{\"id_local\":\"act_2\",\"objetos_relacionados\":[\"obj_1\"],\"pregunta\":\"Where is the television located?\",\"opciones\":[{\"opcion_id\":\"A\",\"texto\":\"On the wooden cabinet\"},{\"opcion_id\":\"B\",\"texto\":\"Under the coffee table\"},{\"opcion_id\":\"C\",\"texto\":\"On the sofa\"}],\"opcion_correcta_id\":\"A\",\"explicacion\":\"La televisión está colocada sobre el mueble de madera.\"}]}",
+      "modelo_version_reportada": "gemini-3.6-flash",
+      "duracion_segundos": 10.54629439999917
+    }
+  ],
+  "imagen_preparada_sha256": "fef3e418e82e87a546d199b19edeaa993122e9649c266fbb30a21ea7f9282e95",
+  "fin_utc": "2026-12-01T22:09:06.547942+00:00"
+}

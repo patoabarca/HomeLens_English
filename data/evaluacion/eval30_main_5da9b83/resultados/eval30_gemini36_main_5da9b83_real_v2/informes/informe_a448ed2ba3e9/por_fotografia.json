@@ -1,0 +1,2072 @@
+[
+  {
+    "image_id": "cvat_evaluacion_sintetica_lucas_v1_1",
+    "origen": "sintetica",
+    "estado": "valida",
+    "referencias_cvat": 13,
+    "referencias_no_emparejadas": 9,
+    "duracion_segundos": 11.067274500001076,
+    "metricas": {
+      "detecciones": 5,
+      "pendientes_identificacion": 1,
+      "precision_revisadas": {
+        "numerador": 4,
+        "denominador": 4,
+        "valor": 1.0
+      },
+      "fraccion_confirmada_total": {
+        "numerador": 4,
+        "denominador": 5,
+        "valor": 0.8
+      },
+      "cobertura_referencias": {
+        "numerador": 4,
+        "denominador": 13,
+        "valor": 0.3076923076923077
+      },
+      "iou": {
+        "promedio": 0.7737113266011265,
+        "emparejados": 4,
+        "suma": 3.094845306404506,
+        "al_menos_050": 3
+      },
+      "deteccion_localizacion_revisadas": {
+        "numerador": 3,
+        "denominador": 4,
+        "valor": 0.75
+      },
+      "sin_emparejar": 1,
+      "traduccion": {
+        "numerador": 0,
+        "denominador": 0,
+        "valor": null,
+        "pendientes": 5
+      },
+      "gramatica_en": {
+        "numerador": 0,
+        "denominador": 0,
+        "valor": null,
+        "pendientes": 5
+      },
+      "pertinencia_en": {
+        "numerador": 0,
+        "denominador": 0,
+        "valor": null,
+        "pendientes": 5
+      },
+      "gramatica_es": {
+        "numerador": 0,
+        "denominador": 0,
+        "valor": null,
+        "pendientes": 5
+      },
+      "pertinencia_es": {
+        "numerador": 0,
+        "denominador": 0,
+        "valor": null,
+        "pendientes": 5
+      }
+    }
+  },
+  {
+    "image_id": "cvat_evaluacion_sintetica_lucas_v1_2",
+    "origen": "sintetica",
+    "estado": "valida",
+    "referencias_cvat": 15,
+    "referencias_no_emparejadas": 11,
+    "duracion_segundos": 16.02570460000061,
+    "metricas": {
+      "detecciones": 5,
+      "pendientes_identificacion": 1,
+      "precision_revisadas": {
+        "numerador": 4,
+        "denominador": 4,
+        "valor": 1.0
+      },
+      "fraccion_confirmada_total": {
+        "numerador": 4,
+        "denominador": 5,
+        "valor": 0.8
+      },
+      "cobertura_referencias": {
+        "numerador": 4,
+        "denominador": 15,
+        "valor": 0.26666666666666666
+      },
+      "iou": {
+        "promedio": 0.8927064548859114,
+        "emparejados": 4,
+        "suma": 3.5708258195436455,
+        "al_menos_050": 4
+      },
+      "deteccion_localizacion_revisadas": {
+        "numerador": 4,
+        "denominador": 4,
+        "valor": 1.0
+      },
+      "sin_emparejar": 1,
+      "traduccion": {
+        "numerador": 0,
+        "denominador": 0,
+        "valor": null,
+        "pendientes": 5
+      },
+      "gramatica_en": {
+        "numerador": 0,
+        "denominador": 0,
+        "valor": null,
+        "pendientes": 5
+      },
+      "pertinencia_en": {
+        "numerador": 0,
+        "denominador": 0,
+        "valor": null,
+        "pendientes": 5
+      },
+      "gramatica_es": {
+        "numerador": 0,
+        "denominador": 0,
+        "valor": null,
+        "pendientes": 5
+      },
+      "pertinencia_es": {
+        "numerador": 0,
+        "denominador": 0,
+        "valor": null,
+        "pendientes": 5
+      }
+    }
+  },
+  {
+    "image_id": "cvat_evaluacion_sintetica_lucas_v1_3",
+    "origen": "sintetica",
+    "estado": "valida",
+    "referencias_cvat": 14,
+    "referencias_no_emparejadas": 10,
+    "duracion_segundos": 13.400217400001566,
+    "metricas": {
+      "detecciones": 5,
+      "pendientes_identificacion": 1,
+      "precision_revisadas": {
+        "numerador": 4,
+        "denominador": 4,
+        "valor": 1.0
+      },
+      "fraccion_confirmada_total": {
+        "numerador": 4,
+        "denominador": 5,
+        "valor": 0.8
+      },
+      "cobertura_referencias": {
+        "numerador": 4,
+        "denominador": 14,
+        "valor": 0.2857142857142857
+      },
+      "iou": {
+        "promedio": 0.6522137053322032,
+        "emparejados": 4,
+        "suma": 2.608854821328813,
+        "al_menos_050": 3
+      },
+      "deteccion_localizacion_revisadas": {
+        "numerador": 3,
+        "denominador": 4,
+        "valor": 0.75
+      },
+      "sin_emparejar": 1,
+      "traduccion": {
+        "numerador": 0,
+        "denominador": 0,
+        "valor": null,
+        "pendientes": 5
+      },
+      "gramatica_en": {
+        "numerador": 0,
+        "denominador": 0,
+        "valor": null,
+        "pendientes": 5
+      },
+      "pertinencia_en": {
+        "numerador": 0,
+        "denominador": 0,
+        "valor": null,
+        "pendientes": 5
+      },
+      "gramatica_es": {
+        "numerador": 0,
+        "denominador": 0,
+        "valor": null,
+        "pendientes": 5
+      },
+      "pertinencia_es": {
+        "numerador": 0,
+        "denominador": 0,
+        "valor": null,
+        "pendientes": 5
+      }
+    }
+  },
+  {
+    "image_id": "cvat_evaluacion_sintetica_lucas_v1_4",
+    "origen": "sintetica",
+    "estado": "valida",
+    "referencias_cvat": 15,
+    "referencias_no_emparejadas": 10,
+    "duracion_segundos": 14.567549399998825,
+    "metricas": {
+      "detecciones": 5,
+      "pendientes_identificacion": 0,
+      "precision_revisadas": {
+        "numerador": 5,
+        "denominador": 5,
+        "valor": 1.0
+      },
+      "fraccion_confirmada_total": {
+        "numerador": 5,
+        "denominador": 5,
+        "valor": 1.0
+      },
+      "cobertura_referencias": {
+        "numerador": 5,
+        "denominador": 15,
+        "valor": 0.3333333333333333
+      },
+      "iou": {
+        "promedio": 0.8365046210718299,
+        "emparejados": 5,
+        "suma": 4.182523105359149,
+        "al_menos_050": 5
+      },
+      "deteccion_localizacion_revisadas": {
+        "numerador": 5,
+        "denominador": 5,
+        "valor": 1.0
+      },
+      "sin_emparejar": 0,
+      "traduccion": {
+        "numerador": 0,
+        "denominador": 0,
+        "valor": null,
+        "pendientes": 5
+      },
+      "gramatica_en": {
+        "numerador": 0,
+        "denominador": 0,
+        "valor": null,
+        "pendientes": 5
+      },
+      "pertinencia_en": {
+        "numerador": 0,
+        "denominador": 0,
+        "valor": null,
+        "pendientes": 5
+      },
+      "gramatica_es": {
+        "numerador": 0,
+        "denominador": 0,
+        "valor": null,
+        "pendientes": 5
+      },
+      "pertinencia_es": {
+        "numerador": 0,
+        "denominador": 0,
+        "valor": null,
+        "pendientes": 5
+      }
+    }
+  },
+  {
+    "image_id": "cvat_evaluacion_sintetica_lucas_v1_5",
+    "origen": "sintetica",
+    "estado": "valida",
+    "referencias_cvat": 17,
+    "referencias_no_emparejadas": 12,
+    "duracion_segundos": 15.357629499998438,
+    "metricas": {
+      "detecciones": 5,
+      "pendientes_identificacion": 0,
+      "precision_revisadas": {
+        "numerador": 5,
+        "denominador": 5,
+        "valor": 1.0
+      },
+      "fraccion_confirmada_total": {
+        "numerador": 5,
+        "denominador": 5,
+        "valor": 1.0
+      },
+      "cobertura_referencias": {
+        "numerador": 5,
+        "denominador": 17,
+        "valor": 0.29411764705882354
+      },
+      "iou": {
+        "promedio": 0.7668366375735953,
+        "emparejados": 5,
+        "suma": 3.8341831878679766,
+        "al_menos_050": 4
+      },
+      "deteccion_localizacion_revisadas": {
+        "numerador": 4,
+        "denominador": 5,
+        "valor": 0.8
+      },
+      "sin_emparejar": 0,
+      "traduccion": {
+        "numerador": 0,
+        "denominador": 0,
+        "valor": null,
+        "pendientes": 5
+      },
+      "gramatica_en": {
+        "numerador": 0,
+        "denominador": 0,
+        "valor": null,
+        "pendientes": 5
+      },
+      "pertinencia_en": {
+        "numerador": 0,
+        "denominador": 0,
+        "valor": null,
+        "pendientes": 5
+      },
+      "gramatica_es": {
+        "numerador": 0,
+        "denominador": 0,
+        "valor": null,
+        "pendientes": 5
+      },
+      "pertinencia_es": {
+        "numerador": 0,
+        "denominador": 0,
+        "valor": null,
+        "pendientes": 5
+      }
+    }
+  },
+  {
+    "image_id": "cvat_evaluacion_sintetica_lucas_v1_6",
+    "origen": "sintetica",
+    "estado": "valida",
+    "referencias_cvat": 22,
+    "referencias_no_emparejadas": 17,
+    "duracion_segundos": 14.533488399996713,
+    "metricas": {
+      "detecciones": 5,
+      "pendientes_identificacion": 0,
+      "precision_revisadas": {
+        "numerador": 5,
+        "denominador": 5,
+        "valor": 1.0
+      },
+      "fraccion_confirmada_total": {
+        "numerador": 5,
+        "denominador": 5,
+        "valor": 1.0
+      },
+      "cobertura_referencias": {
+        "numerador": 5,
+        "denominador": 22,
+        "valor": 0.22727272727272727
+      },
+      "iou": {
+        "promedio": 0.9178038741293143,
+        "emparejados": 5,
+        "suma": 4.589019370646572,
+        "al_menos_050": 5
+      },
+      "deteccion_localizacion_revisadas": {
+        "numerador": 5,
+        "denominador": 5,
+        "valor": 1.0
+      },
+      "sin_emparejar": 0,
+      "traduccion": {
+        "numerador": 0,
+        "denominador": 0,
+        "valor": null,
+        "pendientes": 5
+      },
+      "gramatica_en": {
+        "numerador": 0,
+        "denominador": 0,
+        "valor": null,
+        "pendientes": 5
+      },
+      "pertinencia_en": {
+        "numerador": 0,
+        "denominador": 0,
+        "valor": null,
+        "pendientes": 5
+      },
+      "gramatica_es": {
+        "numerador": 0,
+        "denominador": 0,
+        "valor": null,
+        "pendientes": 5
+      },
+      "pertinencia_es": {
+        "numerador": 0,
+        "denominador": 0,
+        "valor": null,
+        "pendientes": 5
+      }
+    }
+  },
+  {
+    "image_id": "cvat_evaluacion_sintetica_lucas_v1_7",
+    "origen": "sintetica",
+    "estado": "valida",
+    "referencias_cvat": 25,
+    "referencias_no_emparejadas": 21,
+    "duracion_segundos": 13.032503200000065,
+    "metricas": {
+      "detecciones": 5,
+      "pendientes_identificacion": 1,
+      "precision_revisadas": {
+        "numerador": 4,
+        "denominador": 4,
+        "valor": 1.0
+      },
+      "fraccion_confirmada_total": {
+        "numerador": 4,
+        "denominador": 5,
+        "valor": 0.8
+      },
+      "cobertura_referencias": {
+        "numerador": 4,
+        "denominador": 25,
+        "valor": 0.16
+      },
+      "iou": {
+        "promedio": 0.7051293198980428,
+        "emparejados": 4,
+        "suma": 2.8205172795921714,
+        "al_menos_050": 3
+      },
+      "deteccion_localizacion_revisadas": {
+        "numerador": 3,
+        "denominador": 4,
+        "valor": 0.75
+      },
+      "sin_emparejar": 1,
+      "traduccion": {
+        "numerador": 0,
+        "denominador": 0,
+        "valor": null,
+        "pendientes": 5
+      },
+      "gramatica_en": {
+        "numerador": 0,
+        "denominador": 0,
+        "valor": null,
+        "pendientes": 5
+      },
+      "pertinencia_en": {
+        "numerador": 0,
+        "denominador": 0,
+        "valor": null,
+        "pendientes": 5
+      },
+      "gramatica_es": {
+        "numerador": 0,
+        "denominador": 0,
+        "valor": null,
+        "pendientes": 5
+      },
+      "pertinencia_es": {
+        "numerador": 0,
+        "denominador": 0,
+        "valor": null,
+        "pendientes": 5
+      }
+    }
+  },
+  {
+    "image_id": "cvat_evaluacion_sintetica_lucas_v1_8",
+    "origen": "sintetica",
+    "estado": "valida",
+    "referencias_cvat": 20,
+    "referencias_no_emparejadas": 15,
+    "duracion_segundos": 11.940400200001022,
+    "metricas": {
+      "detecciones": 5,
+      "pendientes_identificacion": 0,
+      "precision_revisadas": {
+        "numerador": 5,
+        "denominador": 5,
+        "valor": 1.0
+      },
+      "fraccion_confirmada_total": {
+        "numerador": 5,
+        "denominador": 5,
+        "valor": 1.0
+      },
+      "cobertura_referencias": {
+        "numerador": 5,
+        "denominador": 20,
+        "valor": 0.25
+      },
+      "iou": {
+        "promedio": 0.8862298159367289,
+        "emparejados": 5,
+        "suma": 4.431149079683644,
+        "al_menos_050": 5
+      },
+      "deteccion_localizacion_revisadas": {
+        "numerador": 5,
+        "denominador": 5,
+        "valor": 1.0
+      },
+      "sin_emparejar": 0,
+      "traduccion": {
+        "numerador": 0,
+        "denominador": 0,
+        "valor": null,
+        "pendientes": 5
+      },
+      "gramatica_en": {
+        "numerador": 0,
+        "denominador": 0,
+        "valor": null,
+        "pendientes": 5
+      },
+      "pertinencia_en": {
+        "numerador": 0,
+        "denominador": 0,
+        "valor": null,
+        "pendientes": 5
+      },
+      "gramatica_es": {
+        "numerador": 0,
+        "denominador": 0,
+        "valor": null,
+        "pendientes": 5
+      },
+      "pertinencia_es": {
+        "numerador": 0,
+        "denominador": 0,
+        "valor": null,
+        "pendientes": 5
+      }
+    }
+  },
+  {
+    "image_id": "cvat_evaluacion_sintetica_lucas_v1_9",
+    "origen": "sintetica",
+    "estado": "valida",
+    "referencias_cvat": 21,
+    "referencias_no_emparejadas": 17,
+    "duracion_segundos": 12.536277100000007,
+    "metricas": {
+      "detecciones": 5,
+      "pendientes_identificacion": 1,
+      "precision_revisadas": {
+        "numerador": 4,
+        "denominador": 4,
+        "valor": 1.0
+      },
+      "fraccion_confirmada_total": {
+        "numerador": 4,
+        "denominador": 5,
+        "valor": 0.8
+      },
+      "cobertura_referencias": {
+        "numerador": 4,
+        "denominador": 21,
+        "valor": 0.19047619047619047
+      },
+      "iou": {
+        "promedio": 0.9146053698182177,
+        "emparejados": 4,
+        "suma": 3.658421479272871,
+        "al_menos_050": 4
+      },
+      "deteccion_localizacion_revisadas": {
+        "numerador": 4,
+        "denominador": 4,
+        "valor": 1.0
+      },
+      "sin_emparejar": 1,
+      "traduccion": {
+        "numerador": 0,
+        "denominador": 0,
+        "valor": null,
+        "pendientes": 5
+      },
+      "gramatica_en": {
+        "numerador": 0,
+        "denominador": 0,
+        "valor": null,
+        "pendientes": 5
+      },
+      "pertinencia_en": {
+        "numerador": 0,
+        "denominador": 0,
+        "valor": null,
+        "pendientes": 5
+      },
+      "gramatica_es": {
+        "numerador": 0,
+        "denominador": 0,
+        "valor": null,
+        "pendientes": 5
+      },
+      "pertinencia_es": {
+        "numerador": 0,
+        "denominador": 0,
+        "valor": null,
+        "pendientes": 5
+      }
+    }
+  },
+  {
+    "image_id": "cvat_evaluacion_sintetica_lucas_v1_10",
+    "origen": "sintetica",
+    "estado": "valida",
+    "referencias_cvat": 19,
+    "referencias_no_emparejadas": 16,
+    "duracion_segundos": 12.4633974999997,
+    "metricas": {
+      "detecciones": 5,
+      "pendientes_identificacion": 2,
+      "precision_revisadas": {
+        "numerador": 3,
+        "denominador": 3,
+        "valor": 1.0
+      },
+      "fraccion_confirmada_total": {
+        "numerador": 3,
+        "denominador": 5,
+        "valor": 0.6
+      },
+      "cobertura_referencias": {
+        "numerador": 3,
+        "denominador": 19,
+        "valor": 0.15789473684210525
+      },
+      "iou": {
+        "promedio": 0.9367629497112595,
+        "emparejados": 3,
+        "suma": 2.8102888491337787,
+        "al_menos_050": 3
+      },
+      "deteccion_localizacion_revisadas": {
+        "numerador": 3,
+        "denominador": 3,
+        "valor": 1.0
+      },
+      "sin_emparejar": 2,
+      "traduccion": {
+        "numerador": 0,
+        "denominador": 0,
+        "valor": null,
+        "pendientes": 5
+      },
+      "gramatica_en": {
+        "numerador": 0,
+        "denominador": 0,
+        "valor": null,
+        "pendientes": 5
+      },
+      "pertinencia_en": {
+        "numerador": 0,
+        "denominador": 0,
+        "valor": null,
+        "pendientes": 5
+      },
+      "gramatica_es": {
+        "numerador": 0,
+        "denominador": 0,
+        "valor": null,
+        "pendientes": 5
+      },
+      "pertinencia_es": {
+        "numerador": 0,
+        "denominador": 0,
+        "valor": null,
+        "pendientes": 5
+      }
+    }
+  },
+  {
+    "image_id": "cvat_evaluacion_sintetica_lucas_v1_11",
+    "origen": "sintetica",
+    "estado": "valida",
+    "referencias_cvat": 17,
+    "referencias_no_emparejadas": 12,
+    "duracion_segundos": 11.909121600001527,
+    "metricas": {
+      "detecciones": 5,
+      "pendientes_identificacion": 0,
+      "precision_revisadas": {
+        "numerador": 5,
+        "denominador": 5,
+        "valor": 1.0
+      },
+      "fraccion_confirmada_total": {
+        "numerador": 5,
+        "denominador": 5,
+        "valor": 1.0
+      },
+      "cobertura_referencias": {
+        "numerador": 5,
+        "denominador": 17,
+        "valor": 0.29411764705882354
+      },
+      "iou": {
+        "promedio": 0.8119518046565048,
+        "emparejados": 5,
+        "suma": 4.059759023282524,
+        "al_menos_050": 4
+      },
+      "deteccion_localizacion_revisadas": {
+        "numerador": 4,
+        "denominador": 5,
+        "valor": 0.8
+      },
+      "sin_emparejar": 0,
+      "traduccion": {
+        "numerador": 0,
+        "denominador": 0,
+        "valor": null,
+        "pendientes": 5
+      },
+      "gramatica_en": {
+        "numerador": 0,
+        "denominador": 0,
+        "valor": null,
+        "pendientes": 5
+      },
+      "pertinencia_en": {
+        "numerador": 0,
+        "denominador": 0,
+        "valor": null,
+        "pendientes": 5
+      },
+      "gramatica_es": {
+        "numerador": 0,
+        "denominador": 0,
+        "valor": null,
+        "pendientes": 5
+      },
+      "pertinencia_es": {
+        "numerador": 0,
+        "denominador": 0,
+        "valor": null,
+        "pendientes": 5
+      }
+    }
+  },
+  {
+    "image_id": "cvat_evaluacion_sintetica_lucas_v1_12",
+    "origen": "sintetica",
+    "estado": "valida",
+    "referencias_cvat": 20,
+    "referencias_no_emparejadas": 17,
+    "duracion_segundos": 9.186283199996979,
+    "metricas": {
+      "detecciones": 5,
+      "pendientes_identificacion": 2,
+      "precision_revisadas": {
+        "numerador": 3,
+        "denominador": 3,
+        "valor": 1.0
+      },
+      "fraccion_confirmada_total": {
+        "numerador": 3,
+        "denominador": 5,
+        "valor": 0.6
+      },
+      "cobertura_referencias": {
+        "numerador": 3,
+        "denominador": 20,
+        "valor": 0.15
+      },
+      "iou": {
+        "promedio": 0.820564173986282,
+        "emparejados": 3,
+        "suma": 2.461692521958846,
+        "al_menos_050": 3
+      },
+      "deteccion_localizacion_revisadas": {
+        "numerador": 3,
+        "denominador": 3,
+        "valor": 1.0
+      },
+      "sin_emparejar": 2,
+      "traduccion": {
+        "numerador": 0,
+        "denominador": 0,
+        "valor": null,
+        "pendientes": 5
+      },
+      "gramatica_en": {
+        "numerador": 0,
+        "denominador": 0,
+        "valor": null,
+        "pendientes": 5
+      },
+      "pertinencia_en": {
+        "numerador": 0,
+        "denominador": 0,
+        "valor": null,
+        "pendientes": 5
+      },
+      "gramatica_es": {
+        "numerador": 0,
+        "denominador": 0,
+        "valor": null,
+        "pendientes": 5
+      },
+      "pertinencia_es": {
+        "numerador": 0,
+        "denominador": 0,
+        "valor": null,
+        "pendientes": 5
+      }
+    }
+  },
+  {
+    "image_id": "cvat_evaluacion_sintetica_lucas_v1_13",
+    "origen": "sintetica",
+    "estado": "valida",
+    "referencias_cvat": 20,
+    "referencias_no_emparejadas": 16,
+    "duracion_segundos": 12.555184500000905,
+    "metricas": {
+      "detecciones": 5,
+      "pendientes_identificacion": 1,
+      "precision_revisadas": {
+        "numerador": 4,
+        "denominador": 4,
+        "valor": 1.0
+      },
+      "fraccion_confirmada_total": {
+        "numerador": 4,
+        "denominador": 5,
+        "valor": 0.8
+      },
+      "cobertura_referencias": {
+        "numerador": 4,
+        "denominador": 20,
+        "valor": 0.2
+      },
+      "iou": {
+        "promedio": 0.7883257266081611,
+        "emparejados": 4,
+        "suma": 3.1533029064326445,
+        "al_menos_050": 4
+      },
+      "deteccion_localizacion_revisadas": {
+        "numerador": 4,
+        "denominador": 4,
+        "valor": 1.0
+      },
+      "sin_emparejar": 1,
+      "traduccion": {
+        "numerador": 0,
+        "denominador": 0,
+        "valor": null,
+        "pendientes": 5
+      },
+      "gramatica_en": {
+        "numerador": 0,
+        "denominador": 0,
+        "valor": null,
+        "pendientes": 5
+      },
+      "pertinencia_en": {
+        "numerador": 0,
+        "denominador": 0,
+        "valor": null,
+        "pendientes": 5
+      },
+      "gramatica_es": {
+        "numerador": 0,
+        "denominador": 0,
+        "valor": null,
+        "pendientes": 5
+      },
+      "pertinencia_es": {
+        "numerador": 0,
+        "denominador": 0,
+        "valor": null,
+        "pendientes": 5
+      }
+    }
+  },
+  {
+    "image_id": "cvat_evaluacion_sintetica_lucas_v1_14",
+    "origen": "sintetica",
+    "estado": "valida",
+    "referencias_cvat": 16,
+    "referencias_no_emparejadas": 12,
+    "duracion_segundos": 11.857728799997858,
+    "metricas": {
+      "detecciones": 5,
+      "pendientes_identificacion": 1,
+      "precision_revisadas": {
+        "numerador": 4,
+        "denominador": 4,
+        "valor": 1.0
+      },
+      "fraccion_confirmada_total": {
+        "numerador": 4,
+        "denominador": 5,
+        "valor": 0.8
+      },
+      "cobertura_referencias": {
+        "numerador": 4,
+        "denominador": 16,
+        "valor": 0.25
+      },
+      "iou": {
+        "promedio": 0.6802586357655218,
+        "emparejados": 4,
+        "suma": 2.7210345430620873,
+        "al_menos_050": 4
+      },
+      "deteccion_localizacion_revisadas": {
+        "numerador": 4,
+        "denominador": 4,
+        "valor": 1.0
+      },
+      "sin_emparejar": 1,
+      "traduccion": {
+        "numerador": 0,
+        "denominador": 0,
+        "valor": null,
+        "pendientes": 5
+      },
+      "gramatica_en": {
+        "numerador": 0,
+        "denominador": 0,
+        "valor": null,
+        "pendientes": 5
+      },
+      "pertinencia_en": {
+        "numerador": 0,
+        "denominador": 0,
+        "valor": null,
+        "pendientes": 5
+      },
+      "gramatica_es": {
+        "numerador": 0,
+        "denominador": 0,
+        "valor": null,
+        "pendientes": 5
+      },
+      "pertinencia_es": {
+        "numerador": 0,
+        "denominador": 0,
+        "valor": null,
+        "pendientes": 5
+      }
+    }
+  },
+  {
+    "image_id": "cvat_evaluacion_sintetica_lucas_v1_15",
+    "origen": "sintetica",
+    "estado": "valida",
+    "referencias_cvat": 16,
+    "referencias_no_emparejadas": 15,
+    "duracion_segundos": 24.924987399997917,
+    "metricas": {
+      "detecciones": 5,
+      "pendientes_identificacion": 4,
+      "precision_revisadas": {
+        "numerador": 1,
+        "denominador": 1,
+        "valor": 1.0
+      },
+      "fraccion_confirmada_total": {
+        "numerador": 1,
+        "denominador": 5,
+        "valor": 0.2
+      },
+      "cobertura_referencias": {
+        "numerador": 1,
+        "denominador": 16,
+        "valor": 0.0625
+      },
+      "iou": {
+        "promedio": 0.9430051813471503,
+        "emparejados": 1,
+        "suma": 0.9430051813471503,
+        "al_menos_050": 1
+      },
+      "deteccion_localizacion_revisadas": {
+        "numerador": 1,
+        "denominador": 1,
+        "valor": 1.0
+      },
+      "sin_emparejar": 4,
+      "traduccion": {
+        "numerador": 0,
+        "denominador": 0,
+        "valor": null,
+        "pendientes": 5
+      },
+      "gramatica_en": {
+        "numerador": 0,
+        "denominador": 0,
+        "valor": null,
+        "pendientes": 5
+      },
+      "pertinencia_en": {
+        "numerador": 0,
+        "denominador": 0,
+        "valor": null,
+        "pendientes": 5
+      },
+      "gramatica_es": {
+        "numerador": 0,
+        "denominador": 0,
+        "valor": null,
+        "pendientes": 5
+      },
+      "pertinencia_es": {
+        "numerador": 0,
+        "denominador": 0,
+        "valor": null,
+        "pendientes": 5
+      }
+    }
+  },
+  {
+    "image_id": "cvat_evaluacion_sintetica_lucas_v1_16",
+    "origen": "sintetica",
+    "estado": "valida",
+    "referencias_cvat": 18,
+    "referencias_no_emparejadas": 14,
+    "duracion_segundos": 16.005380700000387,
+    "metricas": {
+      "detecciones": 5,
+      "pendientes_identificacion": 1,
+      "precision_revisadas": {
+        "numerador": 4,
+        "denominador": 4,
+        "valor": 1.0
+      },
+      "fraccion_confirmada_total": {
+        "numerador": 4,
+        "denominador": 5,
+        "valor": 0.8
+      },
+      "cobertura_referencias": {
+        "numerador": 4,
+        "denominador": 18,
+        "valor": 0.2222222222222222
+      },
+      "iou": {
+        "promedio": 0.785701114498137,
+        "emparejados": 4,
+        "suma": 3.142804457992548,
+        "al_menos_050": 4
+      },
+      "deteccion_localizacion_revisadas": {
+        "numerador": 4,
+        "denominador": 4,
+        "valor": 1.0
+      },
+      "sin_emparejar": 1,
+      "traduccion": {
+        "numerador": 0,
+        "denominador": 0,
+        "valor": null,
+        "pendientes": 5
+      },
+      "gramatica_en": {
+        "numerador": 0,
+        "denominador": 0,
+        "valor": null,
+        "pendientes": 5
+      },
+      "pertinencia_en": {
+        "numerador": 0,
+        "denominador": 0,
+        "valor": null,
+        "pendientes": 5
+      },
+      "gramatica_es": {
+        "numerador": 0,
+        "denominador": 0,
+        "valor": null,
+        "pendientes": 5
+      },
+      "pertinencia_es": {
+        "numerador": 0,
+        "denominador": 0,
+        "valor": null,
+        "pendientes": 5
+      }
+    }
+  },
+  {
+    "image_id": "cvat_evaluacion_sintetica_lucas_v1_17",
+    "origen": "sintetica",
+    "estado": "valida",
+    "referencias_cvat": 17,
+    "referencias_no_emparejadas": 12,
+    "duracion_segundos": 11.505631800002448,
+    "metricas": {
+      "detecciones": 5,
+      "pendientes_identificacion": 0,
+      "precision_revisadas": {
+        "numerador": 5,
+        "denominador": 5,
+        "valor": 1.0
+      },
+      "fraccion_confirmada_total": {
+        "numerador": 5,
+        "denominador": 5,
+        "valor": 1.0
+      },
+      "cobertura_referencias": {
+        "numerador": 5,
+        "denominador": 17,
+        "valor": 0.29411764705882354
+      },
+      "iou": {
+        "promedio": 0.6823206701023853,
+        "emparejados": 5,
+        "suma": 3.4116033505119265,
+        "al_menos_050": 3
+      },
+      "deteccion_localizacion_revisadas": {
+        "numerador": 3,
+        "denominador": 5,
+        "valor": 0.6
+      },
+      "sin_emparejar": 0,
+      "traduccion": {
+        "numerador": 0,
+        "denominador": 0,
+        "valor": null,
+        "pendientes": 5
+      },
+      "gramatica_en": {
+        "numerador": 0,
+        "denominador": 0,
+        "valor": null,
+        "pendientes": 5
+      },
+      "pertinencia_en": {
+        "numerador": 0,
+        "denominador": 0,
+        "valor": null,
+        "pendientes": 5
+      },
+      "gramatica_es": {
+        "numerador": 0,
+        "denominador": 0,
+        "valor": null,
+        "pendientes": 5
+      },
+      "pertinencia_es": {
+        "numerador": 0,
+        "denominador": 0,
+        "valor": null,
+        "pendientes": 5
+      }
+    }
+  },
+  {
+    "image_id": "cvat_evaluacion_sintetica_lucas_v1_18",
+    "origen": "sintetica",
+    "estado": "valida",
+    "referencias_cvat": 16,
+    "referencias_no_emparejadas": 12,
+    "duracion_segundos": 14.856447800000751,
+    "metricas": {
+      "detecciones": 5,
+      "pendientes_identificacion": 1,
+      "precision_revisadas": {
+        "numerador": 4,
+        "denominador": 4,
+        "valor": 1.0
+      },
+      "fraccion_confirmada_total": {
+        "numerador": 4,
+        "denominador": 5,
+        "valor": 0.8
+      },
+      "cobertura_referencias": {
+        "numerador": 4,
+        "denominador": 16,
+        "valor": 0.25
+      },
+      "iou": {
+        "promedio": 0.6871054605489397,
+        "emparejados": 4,
+        "suma": 2.748421842195759,
+        "al_menos_050": 3
+      },
+      "deteccion_localizacion_revisadas": {
+        "numerador": 3,
+        "denominador": 4,
+        "valor": 0.75
+      },
+      "sin_emparejar": 1,
+      "traduccion": {
+        "numerador": 0,
+        "denominador": 0,
+        "valor": null,
+        "pendientes": 5
+      },
+      "gramatica_en": {
+        "numerador": 0,
+        "denominador": 0,
+        "valor": null,
+        "pendientes": 5
+      },
+      "pertinencia_en": {
+        "numerador": 0,
+        "denominador": 0,
+        "valor": null,
+        "pendientes": 5
+      },
+      "gramatica_es": {
+        "numerador": 0,
+        "denominador": 0,
+        "valor": null,
+        "pendientes": 5
+      },
+      "pertinencia_es": {
+        "numerador": 0,
+        "denominador": 0,
+        "valor": null,
+        "pendientes": 5
+      }
+    }
+  },
+  {
+    "image_id": "cvat_evaluacion_sintetica_lucas_v1_19",
+    "origen": "sintetica",
+    "estado": "valida",
+    "referencias_cvat": 18,
+    "referencias_no_emparejadas": 13,
+    "duracion_segundos": 10.279125299999578,
+    "metricas": {
+      "detecciones": 5,
+      "pendientes_identificacion": 0,
+      "precision_revisadas": {
+        "numerador": 5,
+        "denominador": 5,
+        "valor": 1.0
+      },
+      "fraccion_confirmada_total": {
+        "numerador": 5,
+        "denominador": 5,
+        "valor": 1.0
+      },
+      "cobertura_referencias": {
+        "numerador": 5,
+        "denominador": 18,
+        "valor": 0.2777777777777778
+      },
+      "iou": {
+        "promedio": 0.7614918159101933,
+        "emparejados": 5,
+        "suma": 3.807459079550967,
+        "al_menos_050": 4
+      },
+      "deteccion_localizacion_revisadas": {
+        "numerador": 4,
+        "denominador": 5,
+        "valor": 0.8
+      },
+      "sin_emparejar": 0,
+      "traduccion": {
+        "numerador": 0,
+        "denominador": 0,
+        "valor": null,
+        "pendientes": 5
+      },
+      "gramatica_en": {
+        "numerador": 0,
+        "denominador": 0,
+        "valor": null,
+        "pendientes": 5
+      },
+      "pertinencia_en": {
+        "numerador": 0,
+        "denominador": 0,
+        "valor": null,
+        "pendientes": 5
+      },
+      "gramatica_es": {
+        "numerador": 0,
+        "denominador": 0,
+        "valor": null,
+        "pendientes": 5
+      },
+      "pertinencia_es": {
+        "numerador": 0,
+        "denominador": 0,
+        "valor": null,
+        "pendientes": 5
+      }
+    }
+  },
+  {
+    "image_id": "cvat_evaluacion_sintetica_lucas_v1_20",
+    "origen": "sintetica",
+    "estado": "valida",
+    "referencias_cvat": 15,
+    "referencias_no_emparejadas": 11,
+    "duracion_segundos": 12.777571599999646,
+    "metricas": {
+      "detecciones": 5,
+      "pendientes_identificacion": 1,
+      "precision_revisadas": {
+        "numerador": 4,
+        "denominador": 4,
+        "valor": 1.0
+      },
+      "fraccion_confirmada_total": {
+        "numerador": 4,
+        "denominador": 5,
+        "valor": 0.8
+      },
+      "cobertura_referencias": {
+        "numerador": 4,
+        "denominador": 15,
+        "valor": 0.26666666666666666
+      },
+      "iou": {
+        "promedio": 0.671175385054117,
+        "emparejados": 4,
+        "suma": 2.684701540216468,
+        "al_menos_050": 3
+      },
+      "deteccion_localizacion_revisadas": {
+        "numerador": 3,
+        "denominador": 4,
+        "valor": 0.75
+      },
+      "sin_emparejar": 1,
+      "traduccion": {
+        "numerador": 0,
+        "denominador": 0,
+        "valor": null,
+        "pendientes": 5
+      },
+      "gramatica_en": {
+        "numerador": 0,
+        "denominador": 0,
+        "valor": null,
+        "pendientes": 5
+      },
+      "pertinencia_en": {
+        "numerador": 0,
+        "denominador": 0,
+        "valor": null,
+        "pendientes": 5
+      },
+      "gramatica_es": {
+        "numerador": 0,
+        "denominador": 0,
+        "valor": null,
+        "pendientes": 5
+      },
+      "pertinencia_es": {
+        "numerador": 0,
+        "denominador": 0,
+        "valor": null,
+        "pendientes": 5
+      }
+    }
+  },
+  {
+    "image_id": "cvat_evaluacion_sintetica_lucas_v1_21",
+    "origen": "sintetica",
+    "estado": "valida",
+    "referencias_cvat": 16,
+    "referencias_no_emparejadas": 14,
+    "duracion_segundos": 11.780907800002751,
+    "metricas": {
+      "detecciones": 5,
+      "pendientes_identificacion": 3,
+      "precision_revisadas": {
+        "numerador": 2,
+        "denominador": 2,
+        "valor": 1.0
+      },
+      "fraccion_confirmada_total": {
+        "numerador": 2,
+        "denominador": 5,
+        "valor": 0.4
+      },
+      "cobertura_referencias": {
+        "numerador": 2,
+        "denominador": 16,
+        "valor": 0.125
+      },
+      "iou": {
+        "promedio": 0.8774727309364087,
+        "emparejados": 2,
+        "suma": 1.7549454618728173,
+        "al_menos_050": 2
+      },
+      "deteccion_localizacion_revisadas": {
+        "numerador": 2,
+        "denominador": 2,
+        "valor": 1.0
+      },
+      "sin_emparejar": 3,
+      "traduccion": {
+        "numerador": 0,
+        "denominador": 0,
+        "valor": null,
+        "pendientes": 5
+      },
+      "gramatica_en": {
+        "numerador": 0,
+        "denominador": 0,
+        "valor": null,
+        "pendientes": 5
+      },
+      "pertinencia_en": {
+        "numerador": 0,
+        "denominador": 0,
+        "valor": null,
+        "pendientes": 5
+      },
+      "gramatica_es": {
+        "numerador": 0,
+        "denominador": 0,
+        "valor": null,
+        "pendientes": 5
+      },
+      "pertinencia_es": {
+        "numerador": 0,
+        "denominador": 0,
+        "valor": null,
+        "pendientes": 5
+      }
+    }
+  },
+  {
+    "image_id": "cvat_evaluacion_sintetica_lucas_v1_22",
+    "origen": "sintetica",
+    "estado": "valida",
+    "referencias_cvat": 13,
+    "referencias_no_emparejadas": 10,
+    "duracion_segundos": 13.661921599999914,
+    "metricas": {
+      "detecciones": 5,
+      "pendientes_identificacion": 2,
+      "precision_revisadas": {
+        "numerador": 3,
+        "denominador": 3,
+        "valor": 1.0
+      },
+      "fraccion_confirmada_total": {
+        "numerador": 3,
+        "denominador": 5,
+        "valor": 0.6
+      },
+      "cobertura_referencias": {
+        "numerador": 3,
+        "denominador": 13,
+        "valor": 0.23076923076923078
+      },
+      "iou": {
+        "promedio": 0.7416405640294482,
+        "emparejados": 3,
+        "suma": 2.2249216920883446,
+        "al_menos_050": 3
+      },
+      "deteccion_localizacion_revisadas": {
+        "numerador": 3,
+        "denominador": 3,
+        "valor": 1.0
+      },
+      "sin_emparejar": 2,
+      "traduccion": {
+        "numerador": 0,
+        "denominador": 0,
+        "valor": null,
+        "pendientes": 5
+      },
+      "gramatica_en": {
+        "numerador": 0,
+        "denominador": 0,
+        "valor": null,
+        "pendientes": 5
+      },
+      "pertinencia_en": {
+        "numerador": 0,
+        "denominador": 0,
+        "valor": null,
+        "pendientes": 5
+      },
+      "gramatica_es": {
+        "numerador": 0,
+        "denominador": 0,
+        "valor": null,
+        "pendientes": 5
+      },
+      "pertinencia_es": {
+        "numerador": 0,
+        "denominador": 0,
+        "valor": null,
+        "pendientes": 5
+      }
+    }
+  },
+  {
+    "image_id": "cvat_evaluacion_sintetica_lucas_v1_23",
+    "origen": "sintetica",
+    "estado": "valida",
+    "referencias_cvat": 17,
+    "referencias_no_emparejadas": 13,
+    "duracion_segundos": 11.528332499998214,
+    "metricas": {
+      "detecciones": 5,
+      "pendientes_identificacion": 1,
+      "precision_revisadas": {
+        "numerador": 4,
+        "denominador": 4,
+        "valor": 1.0
+      },
+      "fraccion_confirmada_total": {
+        "numerador": 4,
+        "denominador": 5,
+        "valor": 0.8
+      },
+      "cobertura_referencias": {
+        "numerador": 4,
+        "denominador": 17,
+        "valor": 0.23529411764705882
+      },
+      "iou": {
+        "promedio": 0.8407208358800592,
+        "emparejados": 4,
+        "suma": 3.3628833435202368,
+        "al_menos_050": 4
+      },
+      "deteccion_localizacion_revisadas": {
+        "numerador": 4,
+        "denominador": 4,
+        "valor": 1.0
+      },
+      "sin_emparejar": 1,
+      "traduccion": {
+        "numerador": 0,
+        "denominador": 0,
+        "valor": null,
+        "pendientes": 5
+      },
+      "gramatica_en": {
+        "numerador": 0,
+        "denominador": 0,
+        "valor": null,
+        "pendientes": 5
+      },
+      "pertinencia_en": {
+        "numerador": 0,
+        "denominador": 0,
+        "valor": null,
+        "pendientes": 5
+      },
+      "gramatica_es": {
+        "numerador": 0,
+        "denominador": 0,
+        "valor": null,
+        "pendientes": 5
+      },
+      "pertinencia_es": {
+        "numerador": 0,
+        "denominador": 0,
+        "valor": null,
+        "pendientes": 5
+      }
+    }
+  },
+  {
+    "image_id": "cvat_evaluacion_sintetica_lucas_v1_24",
+    "origen": "sintetica",
+    "estado": "valida",
+    "referencias_cvat": 15,
+    "referencias_no_emparejadas": 12,
+    "duracion_segundos": 12.681355100001383,
+    "metricas": {
+      "detecciones": 5,
+      "pendientes_identificacion": 2,
+      "precision_revisadas": {
+        "numerador": 3,
+        "denominador": 3,
+        "valor": 1.0
+      },
+      "fraccion_confirmada_total": {
+        "numerador": 3,
+        "denominador": 5,
+        "valor": 0.6
+      },
+      "cobertura_referencias": {
+        "numerador": 3,
+        "denominador": 15,
+        "valor": 0.2
+      },
+      "iou": {
+        "promedio": 0.8149325011339928,
+        "emparejados": 3,
+        "suma": 2.4447975034019787,
+        "al_menos_050": 3
+      },
+      "deteccion_localizacion_revisadas": {
+        "numerador": 3,
+        "denominador": 3,
+        "valor": 1.0
+      },
+      "sin_emparejar": 2,
+      "traduccion": {
+        "numerador": 0,
+        "denominador": 0,
+        "valor": null,
+        "pendientes": 5
+      },
+      "gramatica_en": {
+        "numerador": 0,
+        "denominador": 0,
+        "valor": null,
+        "pendientes": 5
+      },
+      "pertinencia_en": {
+        "numerador": 0,
+        "denominador": 0,
+        "valor": null,
+        "pendientes": 5
+      },
+      "gramatica_es": {
+        "numerador": 0,
+        "denominador": 0,
+        "valor": null,
+        "pendientes": 5
+      },
+      "pertinencia_es": {
+        "numerador": 0,
+        "denominador": 0,
+        "valor": null,
+        "pendientes": 5
+      }
+    }
+  },
+  {
+    "image_id": "cvat_evaluacion_sintetica_lucas_v1_25",
+    "origen": "sintetica",
+    "estado": "valida",
+    "referencias_cvat": 22,
+    "referencias_no_emparejadas": 18,
+    "duracion_segundos": 11.02427009999883,
+    "metricas": {
+      "detecciones": 5,
+      "pendientes_identificacion": 1,
+      "precision_revisadas": {
+        "numerador": 4,
+        "denominador": 4,
+        "valor": 1.0
+      },
+      "fraccion_confirmada_total": {
+        "numerador": 4,
+        "denominador": 5,
+        "valor": 0.8
+      },
+      "cobertura_referencias": {
+        "numerador": 4,
+        "denominador": 22,
+        "valor": 0.18181818181818182
+      },
+      "iou": {
+        "promedio": 0.8647314915468464,
+        "emparejados": 4,
+        "suma": 3.4589259661873855,
+        "al_menos_050": 4
+      },
+      "deteccion_localizacion_revisadas": {
+        "numerador": 4,
+        "denominador": 4,
+        "valor": 1.0
+      },
+      "sin_emparejar": 1,
+      "traduccion": {
+        "numerador": 0,
+        "denominador": 0,
+        "valor": null,
+        "pendientes": 5
+      },
+      "gramatica_en": {
+        "numerador": 0,
+        "denominador": 0,
+        "valor": null,
+        "pendientes": 5
+      },
+      "pertinencia_en": {
+        "numerador": 0,
+        "denominador": 0,
+        "valor": null,
+        "pendientes": 5
+      },
+      "gramatica_es": {
+        "numerador": 0,
+        "denominador": 0,
+        "valor": null,
+        "pendientes": 5
+      },
+      "pertinencia_es": {
+        "numerador": 0,
+        "denominador": 0,
+        "valor": null,
+        "pendientes": 5
+      }
+    }
+  },
+  {
+    "image_id": "cvat_evaluacion_sintetica_lucas_v1_26",
+    "origen": "sintetica",
+    "estado": "valida",
+    "referencias_cvat": 21,
+    "referencias_no_emparejadas": 17,
+    "duracion_segundos": 10.706272999999783,
+    "metricas": {
+      "detecciones": 5,
+      "pendientes_identificacion": 1,
+      "precision_revisadas": {
+        "numerador": 4,
+        "denominador": 4,
+        "valor": 1.0
+      },
+      "fraccion_confirmada_total": {
+        "numerador": 4,
+        "denominador": 5,
+        "valor": 0.8
+      },
+      "cobertura_referencias": {
+        "numerador": 4,
+        "denominador": 21,
+        "valor": 0.19047619047619047
+      },
+      "iou": {
+        "promedio": 0.8465486169483881,
+        "emparejados": 4,
+        "suma": 3.3861944677935525,
+        "al_menos_050": 4
+      },
+      "deteccion_localizacion_revisadas": {
+        "numerador": 4,
+        "denominador": 4,
+        "valor": 1.0
+      },
+      "sin_emparejar": 1,
+      "traduccion": {
+        "numerador": 0,
+        "denominador": 0,
+        "valor": null,
+        "pendientes": 5
+      },
+      "gramatica_en": {
+        "numerador": 0,
+        "denominador": 0,
+        "valor": null,
+        "pendientes": 5
+      },
+      "pertinencia_en": {
+        "numerador": 0,
+        "denominador": 0,
+        "valor": null,
+        "pendientes": 5
+      },
+      "gramatica_es": {
+        "numerador": 0,
+        "denominador": 0,
+        "valor": null,
+        "pendientes": 5
+      },
+      "pertinencia_es": {
+        "numerador": 0,
+        "denominador": 0,
+        "valor": null,
+        "pendientes": 5
+      }
+    }
+  },
+  {
+    "image_id": "cvat_evaluacion_sintetica_lucas_v1_27",
+    "origen": "sintetica",
+    "estado": "valida",
+    "referencias_cvat": 17,
+    "referencias_no_emparejadas": 12,
+    "duracion_segundos": 11.38917020000008,
+    "metricas": {
+      "detecciones": 5,
+      "pendientes_identificacion": 0,
+      "precision_revisadas": {
+        "numerador": 5,
+        "denominador": 5,
+        "valor": 1.0
+      },
+      "fraccion_confirmada_total": {
+        "numerador": 5,
+        "denominador": 5,
+        "valor": 1.0
+      },
+      "cobertura_referencias": {
+        "numerador": 5,
+        "denominador": 17,
+        "valor": 0.29411764705882354
+      },
+      "iou": {
+        "promedio": 0.8123241079252645,
+        "emparejados": 5,
+        "suma": 4.061620539626323,
+        "al_menos_050": 5
+      },
+      "deteccion_localizacion_revisadas": {
+        "numerador": 5,
+        "denominador": 5,
+        "valor": 1.0
+      },
+      "sin_emparejar": 0,
+      "traduccion": {
+        "numerador": 0,
+        "denominador": 0,
+        "valor": null,
+        "pendientes": 5
+      },
+      "gramatica_en": {
+        "numerador": 0,
+        "denominador": 0,
+        "valor": null,
+        "pendientes": 5
+      },
+      "pertinencia_en": {
+        "numerador": 0,
+        "denominador": 0,
+        "valor": null,
+        "pendientes": 5
+      },
+      "gramatica_es": {
+        "numerador": 0,
+        "denominador": 0,
+        "valor": null,
+        "pendientes": 5
+      },
+      "pertinencia_es": {
+        "numerador": 0,
+        "denominador": 0,
+        "valor": null,
+        "pendientes": 5
+      }
+    }
+  },
+  {
+    "image_id": "cvat_evaluacion_sintetica_lucas_v1_28",
+    "origen": "sintetica",
+    "estado": "valida",
+    "referencias_cvat": 24,
+    "referencias_no_emparejadas": 19,
+    "duracion_segundos": 11.32123440000214,
+    "metricas": {
+      "detecciones": 5,
+      "pendientes_identificacion": 0,
+      "precision_revisadas": {
+        "numerador": 5,
+        "denominador": 5,
+        "valor": 1.0
+      },
+      "fraccion_confirmada_total": {
+        "numerador": 5,
+        "denominador": 5,
+        "valor": 1.0
+      },
+      "cobertura_referencias": {
+        "numerador": 5,
+        "denominador": 24,
+        "valor": 0.20833333333333334
+      },
+      "iou": {
+        "promedio": 0.8961069973082825,
+        "emparejados": 5,
+        "suma": 4.480534986541413,
+        "al_menos_050": 5
+      },
+      "deteccion_localizacion_revisadas": {
+        "numerador": 5,
+        "denominador": 5,
+        "valor": 1.0
+      },
+      "sin_emparejar": 0,
+      "traduccion": {
+        "numerador": 0,
+        "denominador": 0,
+        "valor": null,
+        "pendientes": 5
+      },
+      "gramatica_en": {
+        "numerador": 0,
+        "denominador": 0,
+        "valor": null,
+        "pendientes": 5
+      },
+      "pertinencia_en": {
+        "numerador": 0,
+        "denominador": 0,
+        "valor": null,
+        "pendientes": 5
+      },
+      "gramatica_es": {
+        "numerador": 0,
+        "denominador": 0,
+        "valor": null,
+        "pendientes": 5
+      },
+      "pertinencia_es": {
+        "numerador": 0,
+        "denominador": 0,
+        "valor": null,
+        "pendientes": 5
+      }
+    }
+  },
+  {
+    "image_id": "cvat_evaluacion_sintetica_lucas_v1_29",
+    "origen": "sintetica",
+    "estado": "valida",
+    "referencias_cvat": 19,
+    "referencias_no_emparejadas": 15,
+    "duracion_segundos": 10.548398699997051,
+    "metricas": {
+      "detecciones": 5,
+      "pendientes_identificacion": 1,
+      "precision_revisadas": {
+        "numerador": 4,
+        "denominador": 4,
+        "valor": 1.0
+      },
+      "fraccion_confirmada_total": {
+        "numerador": 4,
+        "denominador": 5,
+        "valor": 0.8
+      },
+      "cobertura_referencias": {
+        "numerador": 4,
+        "denominador": 19,
+        "valor": 0.21052631578947367
+      },
+      "iou": {
+        "promedio": 0.8496279106915062,
+        "emparejados": 4,
+        "suma": 3.398511642766025,
+        "al_menos_050": 4
+      },
+      "deteccion_localizacion_revisadas": {
+        "numerador": 4,
+        "denominador": 4,
+        "valor": 1.0
+      },
+      "sin_emparejar": 1,
+      "traduccion": {
+        "numerador": 0,
+        "denominador": 0,
+        "valor": null,
+        "pendientes": 5
+      },
+      "gramatica_en": {
+        "numerador": 0,
+        "denominador": 0,
+        "valor": null,
+        "pendientes": 5
+      },
+      "pertinencia_en": {
+        "numerador": 0,
+        "denominador": 0,
+        "valor": null,
+        "pendientes": 5
+      },
+      "gramatica_es": {
+        "numerador": 0,
+        "denominador": 0,
+        "valor": null,
+        "pendientes": 5
+      },
+      "pertinencia_es": {
+        "numerador": 0,
+        "denominador": 0,
+        "valor": null,
+        "pendientes": 5
+      }
+    }
+  },
+  {
+    "image_id": "cvat_evaluacion_sintetica_lucas_v1_30",
+    "origen": "sintetica",
+    "estado": "valida",
+    "referencias_cvat": 23,
+    "referencias_no_emparejadas": 18,
+    "duracion_segundos": 10.885951299998851,
+    "metricas": {
+      "detecciones": 5,
+      "pendientes_identificacion": 0,
+      "precision_revisadas": {
+        "numerador": 5,
+        "denominador": 5,
+        "valor": 1.0
+      },
+      "fraccion_confirmada_total": {
+        "numerador": 5,
+        "denominador": 5,
+        "valor": 1.0
+      },
+      "cobertura_referencias": {
+        "numerador": 5,
+        "denominador": 23,
+        "valor": 0.21739130434782608
+      },
+      "iou": {
+        "promedio": 0.8216150774228888,
+        "emparejados": 5,
+        "suma": 4.108075387114444,
+        "al_menos_050": 5
+      },
+      "deteccion_localizacion_revisadas": {
+        "numerador": 5,
+        "denominador": 5,
+        "valor": 1.0
+      },
+      "sin_emparejar": 0,
+      "traduccion": {
+        "numerador": 0,
+        "denominador": 0,
+        "valor": null,
+        "pendientes": 5
+      },
+      "gramatica_en": {
+        "numerador": 0,
+        "denominador": 0,
+        "valor": null,
+        "pendientes": 5
+      },
+      "pertinencia_en": {
+        "numerador": 0,
+        "denominador": 0,
+        "valor": null,
+        "pendientes": 5
+      },
+      "gramatica_es": {
+        "numerador": 0,
+        "denominador": 0,
+        "valor": null,
+        "pendientes": 5
+      },
+      "pertinencia_es": {
+        "numerador": 0,
+        "denominador": 0,
+        "valor": null,
+        "pendientes": 5
+      }
+    }
+  }
+]

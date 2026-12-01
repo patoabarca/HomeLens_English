@@ -1,0 +1,162 @@
+{
+  "run_id": "eval30_gemini36_main_5da9b83_real_v2",
+  "image_id": "cvat_evaluacion_sintetica_lucas_v1_16",
+  "sha256": "a2f58d75c6c8f115f2760efeda62e14e3fc58c572de67e6a9c0a74f32fc989bf",
+  "origen": "sintetica",
+  "modo": "real",
+  "conjunto": "evaluacion_final",
+  "config_sha256": "c485c5ced88d6be161e92627a491f82bba22aff01b7efb47d9733225da8b1f9f",
+  "modelo": "gemini-3.6-flash",
+  "prompt_sha256": "d94823281f279fc36402c35e6797182b3694de47e2e4d32750997c4ddff829d7",
+  "schema_version": 1,
+  "schema_sha256": "1b8cf05c163ef4c705754cbb5d40083eeb70ce753761e0ab97333f9e53fdfd41",
+  "intento": 1,
+  "inicio_utc": "2026-12-01T22:06:01.219695+00:00",
+  "estado": "valida",
+  "duracion_segundos": 16.005380700000387,
+  "respuesta": {
+    "estado": "UTILIZABLE",
+    "objetos": [
+      {
+        "id_local": "obj_1",
+        "nombre_en": "bed",
+        "nombre_es": "cama",
+        "recuadro": {
+          "ymin": 407,
+          "xmin": 182,
+          "ymax": 1000,
+          "xmax": 995
+        },
+        "frase_en": "The bed is very comfortable.",
+        "frase_es": "La cama es muy cómoda."
+      },
+      {
+        "id_local": "obj_2",
+        "nombre_en": "pillow",
+        "nombre_es": "almohada",
+        "recuadro": {
+          "ymin": 462,
+          "xmin": 321,
+          "ymax": 603,
+          "xmax": 538
+        },
+        "frase_en": "There is a soft pillow on the bed.",
+        "frase_es": "Hay una almohada suave en la cama."
+      },
+      {
+        "id_local": "obj_3",
+        "nombre_en": "lamp",
+        "nombre_es": "lámpara",
+        "recuadro": {
+          "ymin": 388,
+          "xmin": 47,
+          "ymax": 601,
+          "xmax": 149
+        },
+        "frase_en": "The lamp is turned on.",
+        "frase_es": "La lámpara está encendida."
+      },
+      {
+        "id_local": "obj_4",
+        "nombre_en": "nightstand",
+        "nombre_es": "mesita de noche",
+        "recuadro": {
+          "ymin": 560,
+          "xmin": 0,
+          "ymax": 937,
+          "xmax": 238
+        },
+        "frase_en": "The nightstand has three drawers.",
+        "frase_es": "La mesita de noche tiene tres cajones."
+      },
+      {
+        "id_local": "obj_5",
+        "nombre_en": "plant",
+        "nombre_es": "planta",
+        "recuadro": {
+          "ymin": 10,
+          "xmin": 435,
+          "ymax": 288,
+          "xmax": 536
+        },
+        "frase_en": "The green plant is on the wall shelf.",
+        "frase_es": "La planta verde está en el estante de la pared."
+      }
+    ],
+    "actividades": [
+      {
+        "id_local": "act_1",
+        "objetos_relacionados": [
+          "obj_2",
+          "obj_1"
+        ],
+        "pregunta": "Where is the pillow?",
+        "opciones": [
+          {
+            "opcion_id": "A",
+            "texto": "Under the nightstand"
+          },
+          {
+            "opcion_id": "B",
+            "texto": "On the bed"
+          },
+          {
+            "opcion_id": "C",
+            "texto": "Inside the lamp"
+          }
+        ],
+        "opcion_correcta_id": "B",
+        "explicacion": "La preposición 'on' indica que un objeto está apoyado sobre una superficie, como la almohada sobre la cama."
+      },
+      {
+        "id_local": "act_2",
+        "objetos_relacionados": [
+          "obj_3"
+        ],
+        "pregunta": "What do you use a lamp for?",
+        "opciones": [
+          {
+            "opcion_id": "A",
+            "texto": "To light up a room"
+          },
+          {
+            "opcion_id": "B",
+            "texto": "To sleep on"
+          },
+          {
+            "opcion_id": "C",
+            "texto": "To wash dishes"
+          }
+        ],
+        "opcion_correcta_id": "A",
+        "explicacion": "'Lamp' significa lámpara y se utiliza para iluminar una habitación ('to light up a room')."
+      }
+    ]
+  },
+  "error_codigo": null,
+  "llamadas": [
+    {
+      "inicio_utc": "2026-12-01T22:06:02.325192+00:00",
+      "configuracion_enviada": {
+        "http_options": {
+          "timeout": 60000
+        },
+        "temperature": 0.2,
+        "response_mime_type": "application/json"
+      },
+      "estado": "recibida",
+      "tokens": {
+        "prompt_token_count": 1916,
+        "candidates_token_count": 1039,
+        "total_token_count": 4384,
+        "thoughts_token_count": 1429,
+        "cached_content_token_count": null
+      },
+      "respuesta_texto": "{\n  \"estado\": \"UTILIZABLE\",\n  \"objetos\": [\n    {\n      \"id_local\": \"obj_1\",\n      \"nombre_en\": \"bed\",\n      \"nombre_es\": \"cama\",\n      \"recuadro\": {\n        \"ymin\": 407,\n        \"xmin\": 182,\n        \"ymax\": 1000,\n        \"xmax\": 995\n      },\n      \"frase_en\": \"The bed is very comfortable.\",\n      \"frase_es\": \"La cama es muy cómoda.\"\n    },\n    {\n      \"id_local\": \"obj_2\",\n      \"nombre_en\": \"pillow\",\n      \"nombre_es\": \"almohada\",\n      \"recuadro\": {\n        \"ymin\": 462,\n        \"xmin\": 321,\n        \"ymax\": 603,\n        \"xmax\": 538\n      },\n      \"frase_en\": \"There is a soft pillow on the bed.\",\n      \"frase_es\": \"Hay una almohada suave en la cama.\"\n    },\n    {\n      \"id_local\": \"obj_3\",\n      \"nombre_en\": \"lamp\",\n      \"nombre_es\": \"lámpara\",\n      \"recuadro\": {\n        \"ymin\": 388,\n        \"xmin\": 47,\n        \"ymax\": 601,\n        \"xmax\": 149\n      },\n      \"frase_en\": \"The lamp is turned on.\",\n      \"frase_es\": \"La lámpara está encendida.\"\n    },\n    {\n      \"id_local\": \"obj_4\",\n      \"nombre_en\": \"nightstand\",\n      \"nombre_es\": \"mesita de noche\",\n      \"recuadro\": {\n        \"ymin\": 560,\n        \"xmin\": 0,\n        \"ymax\": 937,\n        \"xmax\": 238\n      },\n      \"frase_en\": \"The nightstand has three drawers.\",\n      \"frase_es\": \"La mesita de noche tiene tres cajones.\"\n    },\n    {\n      \"id_local\": \"obj_5\",\n      \"nombre_en\": \"plant\",\n      \"nombre_es\": \"planta\",\n      \"recuadro\": {\n        \"ymin\": 10,\n        \"xmin\": 435,\n        \"ymax\": 288,\n        \"xmax\": 536\n      },\n      \"frase_en\": \"The green plant is on the wall shelf.\",\n      \"frase_es\": \"La planta verde está en el estante de la pared.\"\n    }\n  ],\n  \"actividades\": [\n    {\n      \"id_local\": \"act_1\",\n      \"objetos_relacionados\": [\n        \"obj_2\",\n        \"obj_1\"\n      ],\n      \"pregunta\": \"Where is the pillow?\",\n      \"opciones\": [\n        {\n          \"opcion_id\": \"A\",\n          \"texto\": \"Under the nightstand\"\n        },\n        {\n          \"opcion_id\": \"B\",\n          \"texto\": \"On the bed\"\n        },\n        {\n          \"opcion_id\": \"C\",\n          \"texto\": \"Inside the lamp\"\n        }\n      ],\n      \"opcion_correcta_id\": \"B\",\n      \"explicacion\": \"La preposición 'on' indica que un objeto está apoyado sobre una superficie, como la almohada sobre la cama.\"\n    },\n    {\n      \"id_local\": \"act_2\",\n      \"objetos_relacionados\": [\n        \"obj_3\"\n      ],\n      \"pregunta\": \"What do you use a lamp for?\",\n      \"opciones\": [\n        {\n          \"opcion_id\": \"A\",\n          \"texto\": \"To light up a room\"\n        },\n        {\n          \"opcion_id\": \"B\",\n          \"texto\": \"To sleep on\"\n        },\n        {\n          \"opcion_id\": \"C\",\n          \"texto\": \"To wash dishes\"\n        }\n      ],\n      \"opcion_correcta_id\": \"A\",\n      \"explicacion\": \"'Lamp' significa lámpara y se utiliza para iluminar una habitación ('to light up a room').\"\n    }\n  ]\n}",
+      "modelo_version_reportada": "gemini-3.6-flash",
+      "duracion_segundos": 16.002760400002444
+    }
+  ],
+  "imagen_preparada_sha256": "d41b6eb5484195837c9d1920ddda9d2ad204844eb5930439102b70c02a24e159",
+  "fin_utc": "2026-12-01T22:06:18.328956+00:00"
+}

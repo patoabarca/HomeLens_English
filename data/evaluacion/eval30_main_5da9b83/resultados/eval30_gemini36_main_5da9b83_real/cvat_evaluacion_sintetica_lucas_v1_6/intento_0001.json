@@ -1,0 +1,37 @@
+{
+  "run_id": "eval30_gemini36_main_5da9b83_real",
+  "image_id": "cvat_evaluacion_sintetica_lucas_v1_6",
+  "sha256": "4aa6ba76b3c6231c444cb51d3da340e20897a50e9b6b17d6f11456f129a8cd0d",
+  "origen": "sintetica",
+  "modo": "real",
+  "conjunto": "evaluacion_final",
+  "config_sha256": "c485c5ced88d6be161e92627a491f82bba22aff01b7efb47d9733225da8b1f9f",
+  "modelo": "gemini-3.6-flash",
+  "prompt_sha256": "d94823281f279fc36402c35e6797182b3694de47e2e4d32750997c4ddff829d7",
+  "schema_version": 1,
+  "schema_sha256": "1b8cf05c163ef4c705754cbb5d40083eeb70ce753761e0ab97333f9e53fdfd41",
+  "intento": 1,
+  "inicio_utc": "2026-12-01T21:54:28.215649+00:00",
+  "estado": "fallida_api",
+  "duracion_segundos": 0.2168072000022221,
+  "respuesta": null,
+  "error_codigo": "SERVICIO_NO_DISPONIBLE",
+  "llamadas": [
+    {
+      "inicio_utc": "2026-12-01T21:54:28.830573+00:00",
+      "configuracion_enviada": {
+        "http_options": {
+          "timeout": 60000
+        },
+        "temperature": 0.2,
+        "response_mime_type": "application/json"
+      },
+      "estado": "error_transporte",
+      "tokens": null,
+      "respuesta_texto": null,
+      "duracion_segundos": 0.21560949999911827
+    }
+  ],
+  "imagen_preparada_sha256": "8ae57c9689b62d43a9767ed0208cfb99638ad0f2004edcf417f9c8dd18a48c4d",
+  "fin_utc": "2026-12-01T21:54:29.046257+00:00"
+}

@@ -1,0 +1,161 @@
+{
+  "run_id": "eval30_gemini36_main_5da9b83_real_v2",
+  "image_id": "cvat_evaluacion_sintetica_lucas_v1_9",
+  "sha256": "603829dfb8fb2b8e6d11b1e3f4f7ac7784993bdb3b4d0e0a31fa982694887bcb",
+  "origen": "sintetica",
+  "modo": "real",
+  "conjunto": "evaluacion_final",
+  "config_sha256": "c485c5ced88d6be161e92627a491f82bba22aff01b7efb47d9733225da8b1f9f",
+  "modelo": "gemini-3.6-flash",
+  "prompt_sha256": "d94823281f279fc36402c35e6797182b3694de47e2e4d32750997c4ddff829d7",
+  "schema_version": 1,
+  "schema_sha256": "1b8cf05c163ef4c705754cbb5d40083eeb70ce753761e0ab97333f9e53fdfd41",
+  "intento": 1,
+  "inicio_utc": "2026-12-01T22:04:17.734295+00:00",
+  "estado": "valida",
+  "duracion_segundos": 12.536277100000007,
+  "respuesta": {
+    "estado": "UTILIZABLE",
+    "objetos": [
+      {
+        "id_local": "obj_1",
+        "nombre_en": "refrigerator",
+        "nombre_es": "refrigerador",
+        "recuadro": {
+          "ymin": 68,
+          "xmin": 0,
+          "ymax": 1000,
+          "xmax": 249
+        },
+        "frase_en": "The refrigerator is white.",
+        "frase_es": "El refrigerador es blanco."
+      },
+      {
+        "id_local": "obj_2",
+        "nombre_en": "microwave",
+        "nombre_es": "microondas",
+        "recuadro": {
+          "ymin": 66,
+          "xmin": 811,
+          "ymax": 230,
+          "xmax": 997
+        },
+        "frase_en": "The microwave is on the shelf.",
+        "frase_es": "El microondas está en el estante."
+      },
+      {
+        "id_local": "obj_3",
+        "nombre_en": "kettle",
+        "nombre_es": "tetera",
+        "recuadro": {
+          "ymin": 344,
+          "xmin": 631,
+          "ymax": 442,
+          "xmax": 700
+        },
+        "frase_en": "The kettle is on the stove.",
+        "frase_es": "La tetera está sobre la estufa."
+      },
+      {
+        "id_local": "obj_4",
+        "nombre_en": "mug",
+        "nombre_es": "taza",
+        "recuadro": {
+          "ymin": 642,
+          "xmin": 776,
+          "ymax": 734,
+          "xmax": 836
+        },
+        "frase_en": "There is a mug on the table.",
+        "frase_es": "Hay una taza sobre la mesa."
+      },
+      {
+        "id_local": "obj_5",
+        "nombre_en": "chair",
+        "nombre_es": "silla",
+        "recuadro": {
+          "ymin": 730,
+          "xmin": 533,
+          "ymax": 1000,
+          "xmax": 966
+        },
+        "frase_en": "This is a wooden chair.",
+        "frase_es": "Esta es una silla de madera."
+      }
+    ],
+    "actividades": [
+      {
+        "id_local": "act_1",
+        "objetos_relacionados": [
+          "obj_3"
+        ],
+        "pregunta": "¿Cómo se dice 'tetera' en inglés?",
+        "opciones": [
+          {
+            "opcion_id": "A",
+            "texto": "Kettle"
+          },
+          {
+            "opcion_id": "B",
+            "texto": "Mug"
+          },
+          {
+            "opcion_id": "C",
+            "texto": "Chair"
+          }
+        ],
+        "opcion_correcta_id": "A",
+        "explicacion": "'Kettle' es la palabra en inglés para tetera."
+      },
+      {
+        "id_local": "act_2",
+        "objetos_relacionados": [
+          "obj_1"
+        ],
+        "pregunta": "Which object is used to keep food cold?",
+        "opciones": [
+          {
+            "opcion_id": "A",
+            "texto": "Microwave"
+          },
+          {
+            "opcion_id": "B",
+            "texto": "Refrigerator"
+          },
+          {
+            "opcion_id": "C",
+            "texto": "Kettle"
+          }
+        ],
+        "opcion_correcta_id": "B",
+        "explicacion": "'Refrigerator' (refrigerador) se utiliza para mantener la comida fría."
+      }
+    ]
+  },
+  "error_codigo": null,
+  "llamadas": [
+    {
+      "inicio_utc": "2026-12-01T22:04:19.407824+00:00",
+      "configuracion_enviada": {
+        "http_options": {
+          "timeout": 60000
+        },
+        "temperature": 0.2,
+        "response_mime_type": "application/json"
+      },
+      "estado": "recibida",
+      "tokens": {
+        "prompt_token_count": 1916,
+        "candidates_token_count": 594,
+        "total_token_count": 3709,
+        "thoughts_token_count": 1199,
+        "cached_content_token_count": null
+      },
+      "respuesta_texto": "{\"estado\":\"UTILIZABLE\",\"objetos\":[{\"id_local\":\"obj_1\",\"nombre_en\":\"refrigerator\",\"nombre_es\":\"refrigerador\",\"recuadro\":{\"ymin\":68,\"xmin\":0,\"ymax\":1000,\"xmax\":249},\"frase_en\":\"The refrigerator is white.\",\"frase_es\":\"El refrigerador es blanco.\"},{\"id_local\":\"obj_2\",\"nombre_en\":\"microwave\",\"nombre_es\":\"microondas\",\"recuadro\":{\"ymin\":66,\"xmin\":811,\"ymax\":230,\"xmax\":997},\"frase_en\":\"The microwave is on the shelf.\",\"frase_es\":\"El microondas está en el estante.\"},{\"id_local\":\"obj_3\",\"nombre_en\":\"kettle\",\"nombre_es\":\"tetera\",\"recuadro\":{\"ymin\":344,\"xmin\":631,\"ymax\":442,\"xmax\":700},\"frase_en\":\"The kettle is on the stove.\",\"frase_es\":\"La tetera está sobre la estufa.\"},{\"id_local\":\"obj_4\",\"nombre_en\":\"mug\",\"nombre_es\":\"taza\",\"recuadro\":{\"ymin\":642,\"xmin\":776,\"ymax\":734,\"xmax\":836},\"frase_en\":\"There is a mug on the table.\",\"frase_es\":\"Hay una taza sobre la mesa.\"},{\"id_local\":\"obj_5\",\"nombre_en\":\"chair\",\"nombre_es\":\"silla\",\"recuadro\":{\"ymin\":730,\"xmin\":533,\"ymax\":1000,\"xmax\":966},\"frase_en\":\"This is a wooden chair.\",\"frase_es\":\"Esta es una silla de madera.\"}],\"actividades\":[{\"id_local\":\"act_1\",\"objetos_relacionados\":[\"obj_3\"],\"pregunta\":\"¿Cómo se dice 'tetera' en inglés?\",\"opciones\":[{\"opcion_id\":\"A\",\"texto\":\"Kettle\"},{\"opcion_id\":\"B\",\"texto\":\"Mug\"},{\"opcion_id\":\"C\",\"texto\":\"Chair\"}],\"opcion_correcta_id\":\"A\",\"explicacion\":\"'Kettle' es la palabra en inglés para tetera.\"},{\"id_local\":\"act_2\",\"objetos_relacionados\":[\"obj_1\"],\"pregunta\":\"Which object is used to keep food cold?\",\"opciones\":[{\"opcion_id\":\"A\",\"texto\":\"Microwave\"},{\"opcion_id\":\"B\",\"texto\":\"Refrigerator\"},{\"opcion_id\":\"C\",\"texto\":\"Kettle\"}],\"opcion_correcta_id\":\"B\",\"explicacion\":\"'Refrigerator' (refrigerador) se utiliza para mantener la comida fría.\"}]}",
+      "modelo_version_reportada": "gemini-3.6-flash",
+      "duracion_segundos": 12.532557099999394
+    }
+  ],
+  "imagen_preparada_sha256": "95d96f82fec1330b14bc7810a22a496e5c87e5001def25ebb4ad98296c23bc56",
+  "fin_utc": "2026-12-01T22:04:31.941209+00:00"
+}

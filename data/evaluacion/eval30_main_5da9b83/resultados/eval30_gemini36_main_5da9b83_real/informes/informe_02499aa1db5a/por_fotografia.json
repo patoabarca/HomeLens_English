@@ -1,0 +1,242 @@
+[
+  {
+    "image_id": "cvat_evaluacion_sintetica_lucas_v1_1",
+    "origen": "sintetica",
+    "estado": "fallida_api",
+    "referencias_cvat": 13,
+    "referencias_no_emparejadas": 13,
+    "duracion_segundos": 0.5193304999993416
+  },
+  {
+    "image_id": "cvat_evaluacion_sintetica_lucas_v1_2",
+    "origen": "sintetica",
+    "estado": "fallida_local",
+    "referencias_cvat": 15,
+    "referencias_no_emparejadas": 15,
+    "duracion_segundos": null
+  },
+  {
+    "image_id": "cvat_evaluacion_sintetica_lucas_v1_3",
+    "origen": "sintetica",
+    "estado": "fallida_local",
+    "referencias_cvat": 14,
+    "referencias_no_emparejadas": 14,
+    "duracion_segundos": null
+  },
+  {
+    "image_id": "cvat_evaluacion_sintetica_lucas_v1_4",
+    "origen": "sintetica",
+    "estado": "fallida_local",
+    "referencias_cvat": 15,
+    "referencias_no_emparejadas": 15,
+    "duracion_segundos": null
+  },
+  {
+    "image_id": "cvat_evaluacion_sintetica_lucas_v1_5",
+    "origen": "sintetica",
+    "estado": "fallida_local",
+    "referencias_cvat": 17,
+    "referencias_no_emparejadas": 17,
+    "duracion_segundos": null
+  },
+  {
+    "image_id": "cvat_evaluacion_sintetica_lucas_v1_6",
+    "origen": "sintetica",
+    "estado": "fallida_api",
+    "referencias_cvat": 22,
+    "referencias_no_emparejadas": 22,
+    "duracion_segundos": 0.2168072000022221
+  },
+  {
+    "image_id": "cvat_evaluacion_sintetica_lucas_v1_7",
+    "origen": "sintetica",
+    "estado": "fallida_local",
+    "referencias_cvat": 25,
+    "referencias_no_emparejadas": 25,
+    "duracion_segundos": null
+  },
+  {
+    "image_id": "cvat_evaluacion_sintetica_lucas_v1_8",
+    "origen": "sintetica",
+    "estado": "fallida_local",
+    "referencias_cvat": 20,
+    "referencias_no_emparejadas": 20,
+    "duracion_segundos": null
+  },
+  {
+    "image_id": "cvat_evaluacion_sintetica_lucas_v1_9",
+    "origen": "sintetica",
+    "estado": "fallida_local",
+    "referencias_cvat": 21,
+    "referencias_no_emparejadas": 21,
+    "duracion_segundos": null
+  },
+  {
+    "image_id": "cvat_evaluacion_sintetica_lucas_v1_10",
+    "origen": "sintetica",
+    "estado": "fallida_local",
+    "referencias_cvat": 19,
+    "referencias_no_emparejadas": 19,
+    "duracion_segundos": null
+  },
+  {
+    "image_id": "cvat_evaluacion_sintetica_lucas_v1_11",
+    "origen": "sintetica",
+    "estado": "fallida_local",
+    "referencias_cvat": 17,
+    "referencias_no_emparejadas": 17,
+    "duracion_segundos": null
+  },
+  {
+    "image_id": "cvat_evaluacion_sintetica_lucas_v1_12",
+    "origen": "sintetica",
+    "estado": "fallida_local",
+    "referencias_cvat": 20,
+    "referencias_no_emparejadas": 20,
+    "duracion_segundos": null
+  },
+  {
+    "image_id": "cvat_evaluacion_sintetica_lucas_v1_13",
+    "origen": "sintetica",
+    "estado": "fallida_local",
+    "referencias_cvat": 20,
+    "referencias_no_emparejadas": 20,
+    "duracion_segundos": null
+  },
+  {
+    "image_id": "cvat_evaluacion_sintetica_lucas_v1_14",
+    "origen": "sintetica",
+    "estado": "fallida_local",
+    "referencias_cvat": 16,
+    "referencias_no_emparejadas": 16,
+    "duracion_segundos": null
+  },
+  {
+    "image_id": "cvat_evaluacion_sintetica_lucas_v1_15",
+    "origen": "sintetica",
+    "estado": "fallida_local",
+    "referencias_cvat": 16,
+    "referencias_no_emparejadas": 16,
+    "duracion_segundos": null
+  },
+  {
+    "image_id": "cvat_evaluacion_sintetica_lucas_v1_16",
+    "origen": "sintetica",
+    "estado": "fallida_local",
+    "referencias_cvat": 18,
+    "referencias_no_emparejadas": 18,
+    "duracion_segundos": null
+  },
+  {
+    "image_id": "cvat_evaluacion_sintetica_lucas_v1_17",
+    "origen": "sintetica",
+    "estado": "fallida_local",
+    "referencias_cvat": 17,
+    "referencias_no_emparejadas": 17,
+    "duracion_segundos": null
+  },
+  {
+    "image_id": "cvat_evaluacion_sintetica_lucas_v1_18",
+    "origen": "sintetica",
+    "estado": "fallida_local",
+    "referencias_cvat": 16,
+    "referencias_no_emparejadas": 16,
+    "duracion_segundos": null
+  },
+  {
+    "image_id": "cvat_evaluacion_sintetica_lucas_v1_19",
+    "origen": "sintetica",
+    "estado": "fallida_local",
+    "referencias_cvat": 18,
+    "referencias_no_emparejadas": 18,
+    "duracion_segundos": null
+  },
+  {
+    "image_id": "cvat_evaluacion_sintetica_lucas_v1_20",
+    "origen": "sintetica",
+    "estado": "fallida_local",
+    "referencias_cvat": 15,
+    "referencias_no_emparejadas": 15,
+    "duracion_segundos": null
+  },
+  {
+    "image_id": "cvat_evaluacion_sintetica_lucas_v1_21",
+    "origen": "sintetica",
+    "estado": "fallida_local",
+    "referencias_cvat": 16,
+    "referencias_no_emparejadas": 16,
+    "duracion_segundos": null
+  },
+  {
+    "image_id": "cvat_evaluacion_sintetica_lucas_v1_22",
+    "origen": "sintetica",
+    "estado": "fallida_local",
+    "referencias_cvat": 13,
+    "referencias_no_emparejadas": 13,
+    "duracion_segundos": null
+  },
+  {
+    "image_id": "cvat_evaluacion_sintetica_lucas_v1_23",
+    "origen": "sintetica",
+    "estado": "fallida_local",
+    "referencias_cvat": 17,
+    "referencias_no_emparejadas": 17,
+    "duracion_segundos": null
+  },
+  {
+    "image_id": "cvat_evaluacion_sintetica_lucas_v1_24",
+    "origen": "sintetica",
+    "estado": "fallida_local",
+    "referencias_cvat": 15,
+    "referencias_no_emparejadas": 15,
+    "duracion_segundos": null
+  },
+  {
+    "image_id": "cvat_evaluacion_sintetica_lucas_v1_25",
+    "origen": "sintetica",
+    "estado": "fallida_local",
+    "referencias_cvat": 22,
+    "referencias_no_emparejadas": 22,
+    "duracion_segundos": null
+  },
+  {
+    "image_id": "cvat_evaluacion_sintetica_lucas_v1_26",
+    "origen": "sintetica",
+    "estado": "fallida_api",
+    "referencias_cvat": 21,
+    "referencias_no_emparejadas": 21,
+    "duracion_segundos": 0.2554810000001453
+  },
+  {
+    "image_id": "cvat_evaluacion_sintetica_lucas_v1_27",
+    "origen": "sintetica",
+    "estado": "fallida_local",
+    "referencias_cvat": 17,
+    "referencias_no_emparejadas": 17,
+    "duracion_segundos": null
+  },
+  {
+    "image_id": "cvat_evaluacion_sintetica_lucas_v1_28",
+    "origen": "sintetica",
+    "estado": "fallida_local",
+    "referencias_cvat": 24,
+    "referencias_no_emparejadas": 24,
+    "duracion_segundos": null
+  },
+  {
+    "image_id": "cvat_evaluacion_sintetica_lucas_v1_29",
+    "origen": "sintetica",
+    "estado": "fallida_local",
+    "referencias_cvat": 19,
+    "referencias_no_emparejadas": 19,
+    "duracion_segundos": null
+  },
+  {
+    "image_id": "cvat_evaluacion_sintetica_lucas_v1_30",
+    "origen": "sintetica",
+    "estado": "fallida_local",
+    "referencias_cvat": 23,
+    "referencias_no_emparejadas": 23,
+    "duracion_segundos": null
+  }
+]

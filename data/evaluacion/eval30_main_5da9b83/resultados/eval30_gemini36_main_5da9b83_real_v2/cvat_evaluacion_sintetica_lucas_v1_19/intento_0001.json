@@ -1,0 +1,161 @@
+{
+  "run_id": "eval30_gemini36_main_5da9b83_real_v2",
+  "image_id": "cvat_evaluacion_sintetica_lucas_v1_19",
+  "sha256": "be3c1287b72b2c31072ea976d61a52272efec3e0b102817a5bcb821ed1dfd446",
+  "origen": "sintetica",
+  "modo": "real",
+  "conjunto": "evaluacion_final",
+  "config_sha256": "c485c5ced88d6be161e92627a491f82bba22aff01b7efb47d9733225da8b1f9f",
+  "modelo": "gemini-3.6-flash",
+  "prompt_sha256": "d94823281f279fc36402c35e6797182b3694de47e2e4d32750997c4ddff829d7",
+  "schema_version": 1,
+  "schema_sha256": "1b8cf05c163ef4c705754cbb5d40083eeb70ce753761e0ab97333f9e53fdfd41",
+  "intento": 1,
+  "inicio_utc": "2026-12-01T22:06:46.832320+00:00",
+  "estado": "valida",
+  "duracion_segundos": 10.279125299999578,
+  "respuesta": {
+    "estado": "UTILIZABLE",
+    "objetos": [
+      {
+        "id_local": "obj_1",
+        "nombre_en": "bed",
+        "nombre_es": "cama",
+        "recuadro": {
+          "ymin": 338,
+          "xmin": 274,
+          "ymax": 990,
+          "xmax": 991
+        },
+        "frase_en": "The bed is big and comfortable.",
+        "frase_es": "La cama es grande y cómoda."
+      },
+      {
+        "id_local": "obj_2",
+        "nombre_en": "lamp",
+        "nombre_es": "lámpara",
+        "recuadro": {
+          "ymin": 458,
+          "xmin": 122,
+          "ymax": 632,
+          "xmax": 216
+        },
+        "frase_en": "The lamp is on the nightstand.",
+        "frase_es": "La lámpara está sobre la mesita de noche."
+      },
+      {
+        "id_local": "obj_3",
+        "nombre_en": "pillow",
+        "nombre_es": "almohada",
+        "recuadro": {
+          "ymin": 476,
+          "xmin": 377,
+          "ymax": 610,
+          "xmax": 520
+        },
+        "frase_en": "There is a blue pillow on the bed.",
+        "frase_es": "Hay una almohada azul en la cama."
+      },
+      {
+        "id_local": "obj_4",
+        "nombre_en": "plant",
+        "nombre_es": "planta",
+        "recuadro": {
+          "ymin": 0,
+          "xmin": 293,
+          "ymax": 288,
+          "xmax": 449
+        },
+        "frase_en": "The green plant hangs from the shelf.",
+        "frase_es": "La planta verde cuelga del estante."
+      },
+      {
+        "id_local": "obj_5",
+        "nombre_en": "curtain",
+        "nombre_es": "cortina",
+        "recuadro": {
+          "ymin": 0,
+          "xmin": 141,
+          "ymax": 597,
+          "xmax": 315
+        },
+        "frase_en": "The curtain is next to the window.",
+        "frase_es": "La cortina está al lado de la ventana."
+      }
+    ],
+    "actividades": [
+      {
+        "id_local": "act_1",
+        "objetos_relacionados": [
+          "obj_2"
+        ],
+        "pregunta": "Where is the lamp located?",
+        "opciones": [
+          {
+            "opcion_id": "A",
+            "texto": "On the nightstand"
+          },
+          {
+            "opcion_id": "B",
+            "texto": "Under the bed"
+          },
+          {
+            "opcion_id": "C",
+            "texto": "Inside the closet"
+          }
+        ],
+        "opcion_correcta_id": "A",
+        "explicacion": "'On the nightstand' significa 'sobre la mesita de noche', que es donde está colocada la lámpara."
+      },
+      {
+        "id_local": "act_2",
+        "objetos_relacionados": [
+          "obj_3"
+        ],
+        "pregunta": "What color is the pillow on the bed?",
+        "opciones": [
+          {
+            "opcion_id": "A",
+            "texto": "Red"
+          },
+          {
+            "opcion_id": "B",
+            "texto": "Blue"
+          },
+          {
+            "opcion_id": "C",
+            "texto": "Yellow"
+          }
+        ],
+        "opcion_correcta_id": "B",
+        "explicacion": "En inglés, 'blue' significa azul, que coincide con el color del cojín/almohada."
+      }
+    ]
+  },
+  "error_codigo": null,
+  "llamadas": [
+    {
+      "inicio_utc": "2026-12-01T22:06:47.806382+00:00",
+      "configuracion_enviada": {
+        "http_options": {
+          "timeout": 60000
+        },
+        "temperature": 0.2,
+        "response_mime_type": "application/json"
+      },
+      "estado": "recibida",
+      "tokens": {
+        "prompt_token_count": 1916,
+        "candidates_token_count": 625,
+        "total_token_count": 3839,
+        "thoughts_token_count": 1298,
+        "cached_content_token_count": null
+      },
+      "respuesta_texto": "{\"estado\":\"UTILIZABLE\",\"objetos\":[{\"id_local\":\"obj_1\",\"nombre_en\":\"bed\",\"nombre_es\":\"cama\",\"recuadro\":{\"ymin\":338,\"xmin\":274,\"ymax\":990,\"xmax\":991},\"frase_en\":\"The bed is big and comfortable.\",\"frase_es\":\"La cama es grande y cómoda.\"},{\"id_local\":\"obj_2\",\"nombre_en\":\"lamp\",\"nombre_es\":\"lámpara\",\"recuadro\":{\"ymin\":458,\"xmin\":122,\"ymax\":632,\"xmax\":216},\"frase_en\":\"The lamp is on the nightstand.\",\"frase_es\":\"La lámpara está sobre la mesita de noche.\"},{\"id_local\":\"obj_3\",\"nombre_en\":\"pillow\",\"nombre_es\":\"almohada\",\"recuadro\":{\"ymin\":476,\"xmin\":377,\"ymax\":610,\"xmax\":520},\"frase_en\":\"There is a blue pillow on the bed.\",\"frase_es\":\"Hay una almohada azul en la cama.\"},{\"id_local\":\"obj_4\",\"nombre_en\":\"plant\",\"nombre_es\":\"planta\",\"recuadro\":{\"ymin\":0,\"xmin\":293,\"ymax\":288,\"xmax\":449},\"frase_en\":\"The green plant hangs from the shelf.\",\"frase_es\":\"La planta verde cuelga del estante.\"},{\"id_local\":\"obj_5\",\"nombre_en\":\"curtain\",\"nombre_es\":\"cortina\",\"recuadro\":{\"ymin\":0,\"xmin\":141,\"ymax\":597,\"xmax\":315},\"frase_en\":\"The curtain is next to the window.\",\"frase_es\":\"La cortina está al lado de la ventana.\"}],\"actividades\":[{\"id_local\":\"act_1\",\"objetos_relacionados\":[\"obj_2\"],\"pregunta\":\"Where is the lamp located?\",\"opciones\":[{\"opcion_id\":\"A\",\"texto\":\"On the nightstand\"},{\"opcion_id\":\"B\",\"texto\":\"Under the bed\"},{\"opcion_id\":\"C\",\"texto\":\"Inside the closet\"}],\"opcion_correcta_id\":\"A\",\"explicacion\":\"'On the nightstand' significa 'sobre la mesita de noche', que es donde está colocada la lámpara.\"},{\"id_local\":\"act_2\",\"objetos_relacionados\":[\"obj_3\"],\"pregunta\":\"What color is the pillow on the bed?\",\"opciones\":[{\"opcion_id\":\"A\",\"texto\":\"Red\"},{\"opcion_id\":\"B\",\"texto\":\"Blue\"},{\"opcion_id\":\"C\",\"texto\":\"Yellow\"}],\"opcion_correcta_id\":\"B\",\"explicacion\":\"En inglés, 'blue' significa azul, que coincide con el color del cojín/almohada.\"}]}",
+      "modelo_version_reportada": "gemini-3.6-flash",
+      "duracion_segundos": 10.276959899998474
+    }
+  ],
+  "imagen_preparada_sha256": "61822d9a967ccafba62e0e42f11eccf77f9deb318694003c7c0ec724ff2efd4f",
+  "fin_utc": "2026-12-01T22:06:58.083793+00:00"
+}

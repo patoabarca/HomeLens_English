@@ -1,0 +1,161 @@
+{
+  "run_id": "eval30_gemini36_main_5da9b83_real_v2",
+  "image_id": "cvat_evaluacion_sintetica_lucas_v1_14",
+  "sha256": "b45ec2487f3f52a3e6f543fd152e61a1914491e868721ec2a097e49c4b632d3b",
+  "origen": "sintetica",
+  "modo": "real",
+  "conjunto": "evaluacion_final",
+  "config_sha256": "c485c5ced88d6be161e92627a491f82bba22aff01b7efb47d9733225da8b1f9f",
+  "modelo": "gemini-3.6-flash",
+  "prompt_sha256": "d94823281f279fc36402c35e6797182b3694de47e2e4d32750997c4ddff829d7",
+  "schema_version": 1,
+  "schema_sha256": "1b8cf05c163ef4c705754cbb5d40083eeb70ce753761e0ab97333f9e53fdfd41",
+  "intento": 1,
+  "inicio_utc": "2026-12-01T22:05:22.803349+00:00",
+  "estado": "valida",
+  "duracion_segundos": 11.857728799997858,
+  "respuesta": {
+    "estado": "UTILIZABLE",
+    "objetos": [
+      {
+        "id_local": "obj_1",
+        "nombre_en": "dining table",
+        "nombre_es": "mesa de comedor",
+        "recuadro": {
+          "ymin": 502,
+          "xmin": 53,
+          "ymax": 992,
+          "xmax": 618
+        },
+        "frase_en": "The wooden dining table is large.",
+        "frase_es": "La mesa de comedor de madera es grande."
+      },
+      {
+        "id_local": "obj_2",
+        "nombre_en": "lamp",
+        "nombre_es": "lámpara",
+        "recuadro": {
+          "ymin": 0,
+          "xmin": 270,
+          "ymax": 226,
+          "xmax": 450
+        },
+        "frase_en": "The black lamp hangs over the table.",
+        "frase_es": "La lámpara negra cuelga sobre la mesa."
+      },
+      {
+        "id_local": "obj_3",
+        "nombre_en": "chair",
+        "nombre_es": "silla",
+        "recuadro": {
+          "ymin": 550,
+          "xmin": 336,
+          "ymax": 995,
+          "xmax": 594
+        },
+        "frase_en": "This chair is very comfortable.",
+        "frase_es": "Esta silla es muy cómoda."
+      },
+      {
+        "id_local": "obj_4",
+        "nombre_en": "ceiling fan",
+        "nombre_es": "ventilador de techo",
+        "recuadro": {
+          "ymin": 33,
+          "xmin": 518,
+          "ymax": 155,
+          "xmax": 787
+        },
+        "frase_en": "The ceiling fan keeps the room cool.",
+        "frase_es": "El ventilador de techo mantiene la habitación fresca."
+      },
+      {
+        "id_local": "obj_5",
+        "nombre_en": "plant",
+        "nombre_es": "planta",
+        "recuadro": {
+          "ymin": 18,
+          "xmin": 802,
+          "ymax": 482,
+          "xmax": 997
+        },
+        "frase_en": "There is a green plant on the shelf.",
+        "frase_es": "Hay una planta verde en el estante."
+      }
+    ],
+    "actividades": [
+      {
+        "id_local": "act_1",
+        "objetos_relacionados": [
+          "obj_2"
+        ],
+        "pregunta": "What is hanging directly over the dining table to provide light?",
+        "opciones": [
+          {
+            "opcion_id": "A",
+            "texto": "ceiling fan"
+          },
+          {
+            "opcion_id": "B",
+            "texto": "lamp"
+          },
+          {
+            "opcion_id": "C",
+            "texto": "plant"
+          }
+        ],
+        "opcion_correcta_id": "B",
+        "explicacion": "La lámpara (lamp) cuelga sobre la mesa de comedor para dar luz."
+      },
+      {
+        "id_local": "act_2",
+        "objetos_relacionados": [
+          "obj_4"
+        ],
+        "pregunta": "What object is attached to the ceiling to cool the room?",
+        "opciones": [
+          {
+            "opcion_id": "A",
+            "texto": "ceiling fan"
+          },
+          {
+            "opcion_id": "B",
+            "texto": "chair"
+          },
+          {
+            "opcion_id": "C",
+            "texto": "dining table"
+          }
+        ],
+        "opcion_correcta_id": "A",
+        "explicacion": "El ventilador de techo (ceiling fan) sirve para refrescar el ambiente."
+      }
+    ]
+  },
+  "error_codigo": null,
+  "llamadas": [
+    {
+      "inicio_utc": "2026-12-01T22:05:23.467906+00:00",
+      "configuracion_enviada": {
+        "http_options": {
+          "timeout": 60000
+        },
+        "temperature": 0.2,
+        "response_mime_type": "application/json"
+      },
+      "estado": "recibida",
+      "tokens": {
+        "prompt_token_count": 1916,
+        "candidates_token_count": 614,
+        "total_token_count": 3376,
+        "thoughts_token_count": 846,
+        "cached_content_token_count": null
+      },
+      "respuesta_texto": "{\"estado\":\"UTILIZABLE\",\"objetos\":[{\"id_local\":\"obj_1\",\"nombre_en\":\"dining table\",\"nombre_es\":\"mesa de comedor\",\"recuadro\":{\"ymin\":502,\"xmin\":53,\"ymax\":992,\"xmax\":618},\"frase_en\":\"The wooden dining table is large.\",\"frase_es\":\"La mesa de comedor de madera es grande.\"},{\"id_local\":\"obj_2\",\"nombre_en\":\"lamp\",\"nombre_es\":\"lámpara\",\"recuadro\":{\"ymin\":0,\"xmin\":270,\"ymax\":226,\"xmax\":450},\"frase_en\":\"The black lamp hangs over the table.\",\"frase_es\":\"La lámpara negra cuelga sobre la mesa.\"},{\"id_local\":\"obj_3\",\"nombre_en\":\"chair\",\"nombre_es\":\"silla\",\"recuadro\":{\"ymin\":550,\"xmin\":336,\"ymax\":995,\"xmax\":594},\"frase_en\":\"This chair is very comfortable.\",\"frase_es\":\"Esta silla es muy cómoda.\"},{\"id_local\":\"obj_4\",\"nombre_en\":\"ceiling fan\",\"nombre_es\":\"ventilador de techo\",\"recuadro\":{\"ymin\":33,\"xmin\":518,\"ymax\":155,\"xmax\":787},\"frase_en\":\"The ceiling fan keeps the room cool.\",\"frase_es\":\"El ventilador de techo mantiene la habitación fresca.\"},{\"id_local\":\"obj_5\",\"nombre_en\":\"plant\",\"nombre_es\":\"planta\",\"recuadro\":{\"ymin\":18,\"xmin\":802,\"ymax\":482,\"xmax\":997},\"frase_en\":\"There is a green plant on the shelf.\",\"frase_es\":\"Hay una planta verde en el estante.\"}],\"actividades\":[{\"id_local\":\"act_1\",\"objetos_relacionados\":[\"obj_2\"],\"pregunta\":\"What is hanging directly over the dining table to provide light?\",\"opciones\":[{\"opcion_id\":\"A\",\"texto\":\"ceiling fan\"},{\"opcion_id\":\"B\",\"texto\":\"lamp\"},{\"opcion_id\":\"C\",\"texto\":\"plant\"}],\"opcion_correcta_id\":\"B\",\"explicacion\":\"La lámpara (lamp) cuelga sobre la mesa de comedor para dar luz.\"},{\"id_local\":\"act_2\",\"objetos_relacionados\":[\"obj_4\"],\"pregunta\":\"What object is attached to the ceiling to cool the room?\",\"opciones\":[{\"opcion_id\":\"A\",\"texto\":\"ceiling fan\"},{\"opcion_id\":\"B\",\"texto\":\"chair\"},{\"opcion_id\":\"C\",\"texto\":\"dining table\"}],\"opcion_correcta_id\":\"A\",\"explicacion\":\"El ventilador de techo (ceiling fan) sirve para refrescar el ambiente.\"}]}",
+      "modelo_version_reportada": "gemini-3.6-flash",
+      "duracion_segundos": 11.854927500000485
+    }
+  ],
+  "imagen_preparada_sha256": "2ef565d297e2dd3dbd7f23cb31fd3c9a7792b83f1cd938bcabbeeac4043adf96",
+  "fin_utc": "2026-12-01T22:05:35.324096+00:00"
+}

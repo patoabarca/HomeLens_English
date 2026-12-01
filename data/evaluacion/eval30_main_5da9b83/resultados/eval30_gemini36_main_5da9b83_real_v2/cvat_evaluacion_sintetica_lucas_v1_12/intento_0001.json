@@ -1,0 +1,161 @@
+{
+  "run_id": "eval30_gemini36_main_5da9b83_real_v2",
+  "image_id": "cvat_evaluacion_sintetica_lucas_v1_12",
+  "sha256": "6e2171a81877a3a10bf27d3deda4f2e153f139e85f96d21a676cf080b840f21b",
+  "origen": "sintetica",
+  "modo": "real",
+  "conjunto": "evaluacion_final",
+  "config_sha256": "c485c5ced88d6be161e92627a491f82bba22aff01b7efb47d9733225da8b1f9f",
+  "modelo": "gemini-3.6-flash",
+  "prompt_sha256": "d94823281f279fc36402c35e6797182b3694de47e2e4d32750997c4ddff829d7",
+  "schema_version": 1,
+  "schema_sha256": "1b8cf05c163ef4c705754cbb5d40083eeb70ce753761e0ab97333f9e53fdfd41",
+  "intento": 1,
+  "inicio_utc": "2026-12-01T22:04:58.686645+00:00",
+  "estado": "valida",
+  "duracion_segundos": 9.186283199996979,
+  "respuesta": {
+    "estado": "UTILIZABLE",
+    "objetos": [
+      {
+        "id_local": "obj_1",
+        "nombre_en": "table",
+        "nombre_es": "mesa",
+        "recuadro": {
+          "ymin": 554,
+          "xmin": 177,
+          "ymax": 994,
+          "xmax": 820
+        },
+        "frase_en": "The wooden dining table is set for dinner.",
+        "frase_es": "La mesa de comedor de madera está servida para la cena."
+      },
+      {
+        "id_local": "obj_2",
+        "nombre_en": "clock",
+        "nombre_es": "reloj",
+        "recuadro": {
+          "ymin": 208,
+          "xmin": 788,
+          "ymax": 377,
+          "xmax": 921
+        },
+        "frase_en": "A big clock hangs on the wall.",
+        "frase_es": "Un reloj grande cuelga de la pared."
+      },
+      {
+        "id_local": "obj_3",
+        "nombre_en": "chair",
+        "nombre_es": "silla",
+        "recuadro": {
+          "ymin": 587,
+          "xmin": 520,
+          "ymax": 997,
+          "xmax": 818
+        },
+        "frase_en": "The grey chair is very comfortable.",
+        "frase_es": "La silla gris es muy cómoda."
+      },
+      {
+        "id_local": "obj_4",
+        "nombre_en": "air conditioner",
+        "nombre_es": "aire acondicionado",
+        "recuadro": {
+          "ymin": 44,
+          "xmin": 716,
+          "ymax": 181,
+          "xmax": 974
+        },
+        "frase_en": "The air conditioner keeps the room cool.",
+        "frase_es": "El aire acondicionado mantiene la habitación fresca."
+      },
+      {
+        "id_local": "obj_5",
+        "nombre_en": "lamp",
+        "nombre_es": "lámpara",
+        "recuadro": {
+          "ymin": 431,
+          "xmin": 690,
+          "ymax": 532,
+          "xmax": 764
+        },
+        "frase_en": "The golden lamp sits on the cabinet.",
+        "frase_es": "La lámpara dorada está sobre el mueble."
+      }
+    ],
+    "actividades": [
+      {
+        "id_local": "act_1",
+        "objetos_relacionados": [
+          "obj_2"
+        ],
+        "pregunta": "Where is the clock located?",
+        "opciones": [
+          {
+            "opcion_id": "A",
+            "texto": "On the floor"
+          },
+          {
+            "opcion_id": "B",
+            "texto": "On the wall"
+          },
+          {
+            "opcion_id": "C",
+            "texto": "Under the table"
+          }
+        ],
+        "opcion_correcta_id": "B",
+        "explicacion": "En inglés, la preposición 'on' se utiliza para decir que algo está colgado o apoyado 'en' la pared ('on the wall')."
+      },
+      {
+        "id_local": "act_2",
+        "objetos_relacionados": [
+          "obj_4"
+        ],
+        "pregunta": "Which device cools the dining area?",
+        "opciones": [
+          {
+            "opcion_id": "A",
+            "texto": "Air conditioner"
+          },
+          {
+            "opcion_id": "B",
+            "texto": "Clock"
+          },
+          {
+            "opcion_id": "C",
+            "texto": "Lamp"
+          }
+        ],
+        "opcion_correcta_id": "A",
+        "explicacion": "'Air conditioner' significa aire acondicionado, el dispositivo encargado de enfriar el ambiente."
+      }
+    ]
+  },
+  "error_codigo": null,
+  "llamadas": [
+    {
+      "inicio_utc": "2026-12-01T22:04:59.819548+00:00",
+      "configuracion_enviada": {
+        "http_options": {
+          "timeout": 60000
+        },
+        "temperature": 0.2,
+        "response_mime_type": "application/json"
+      },
+      "estado": "recibida",
+      "tokens": {
+        "prompt_token_count": 1916,
+        "candidates_token_count": 626,
+        "total_token_count": 3515,
+        "thoughts_token_count": 973,
+        "cached_content_token_count": null
+      },
+      "respuesta_texto": "{\"estado\":\"UTILIZABLE\",\"objetos\":[{\"id_local\":\"obj_1\",\"nombre_en\":\"table\",\"nombre_es\":\"mesa\",\"recuadro\":{\"ymin\":554,\"xmin\":177,\"ymax\":994,\"xmax\":820},\"frase_en\":\"The wooden dining table is set for dinner.\",\"frase_es\":\"La mesa de comedor de madera está servida para la cena.\"},{\"id_local\":\"obj_2\",\"nombre_en\":\"clock\",\"nombre_es\":\"reloj\",\"recuadro\":{\"ymin\":208,\"xmin\":788,\"ymax\":377,\"xmax\":921},\"frase_en\":\"A big clock hangs on the wall.\",\"frase_es\":\"Un reloj grande cuelga de la pared.\"},{\"id_local\":\"obj_3\",\"nombre_en\":\"chair\",\"nombre_es\":\"silla\",\"recuadro\":{\"ymin\":587,\"xmin\":520,\"ymax\":997,\"xmax\":818},\"frase_en\":\"The grey chair is very comfortable.\",\"frase_es\":\"La silla gris es muy cómoda.\"},{\"id_local\":\"obj_4\",\"nombre_en\":\"air conditioner\",\"nombre_es\":\"aire acondicionado\",\"recuadro\":{\"ymin\":44,\"xmin\":716,\"ymax\":181,\"xmax\":974},\"frase_en\":\"The air conditioner keeps the room cool.\",\"frase_es\":\"El aire acondicionado mantiene la habitación fresca.\"},{\"id_local\":\"obj_5\",\"nombre_en\":\"lamp\",\"nombre_es\":\"lámpara\",\"recuadro\":{\"ymin\":431,\"xmin\":690,\"ymax\":532,\"xmax\":764},\"frase_en\":\"The golden lamp sits on the cabinet.\",\"frase_es\":\"La lámpara dorada está sobre el mueble.\"}],\"actividades\":[{\"id_local\":\"act_1\",\"objetos_relacionados\":[\"obj_2\"],\"pregunta\":\"Where is the clock located?\",\"opciones\":[{\"opcion_id\":\"A\",\"texto\":\"On the floor\"},{\"opcion_id\":\"B\",\"texto\":\"On the wall\"},{\"opcion_id\":\"C\",\"texto\":\"Under the table\"}],\"opcion_correcta_id\":\"B\",\"explicacion\":\"En inglés, la preposición 'on' se utiliza para decir que algo está colgado o apoyado 'en' la pared ('on the wall').\"},{\"id_local\":\"act_2\",\"objetos_relacionados\":[\"obj_4\"],\"pregunta\":\"Which device cools the dining area?\",\"opciones\":[{\"opcion_id\":\"A\",\"texto\":\"Air conditioner\"},{\"opcion_id\":\"B\",\"texto\":\"Clock\"},{\"opcion_id\":\"C\",\"texto\":\"Lamp\"}],\"opcion_correcta_id\":\"A\",\"explicacion\":\"'Air conditioner' significa aire acondicionado, el dispositivo encargado de enfriar el ambiente.\"}]}",
+      "modelo_version_reportada": "gemini-3.6-flash",
+      "duracion_segundos": 9.184749799998826
+    }
+  ],
+  "imagen_preparada_sha256": "96aaa7cc00edc17030f34180dbf108820213605149e590d743ad079255dcfe5a",
+  "fin_utc": "2026-12-01T22:05:09.004939+00:00"
+}

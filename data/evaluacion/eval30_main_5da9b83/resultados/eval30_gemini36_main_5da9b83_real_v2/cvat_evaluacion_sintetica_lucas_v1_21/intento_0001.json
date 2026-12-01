@@ -1,0 +1,161 @@
+{
+  "run_id": "eval30_gemini36_main_5da9b83_real_v2",
+  "image_id": "cvat_evaluacion_sintetica_lucas_v1_21",
+  "sha256": "de3a1c480b15d42c71f55e8cd083a1385725ee553138dbe05f71751cd80db03c",
+  "origen": "sintetica",
+  "modo": "real",
+  "conjunto": "evaluacion_final",
+  "config_sha256": "c485c5ced88d6be161e92627a491f82bba22aff01b7efb47d9733225da8b1f9f",
+  "modelo": "gemini-3.6-flash",
+  "prompt_sha256": "d94823281f279fc36402c35e6797182b3694de47e2e4d32750997c4ddff829d7",
+  "schema_version": 1,
+  "schema_sha256": "1b8cf05c163ef4c705754cbb5d40083eeb70ce753761e0ab97333f9e53fdfd41",
+  "intento": 1,
+  "inicio_utc": "2026-12-01T22:07:12.123884+00:00",
+  "estado": "valida",
+  "duracion_segundos": 11.780907800002751,
+  "respuesta": {
+    "estado": "UTILIZABLE",
+    "objetos": [
+      {
+        "id_local": "obj_1",
+        "nombre_en": "laptop",
+        "nombre_es": "computadora portátil",
+        "recuadro": {
+          "ymin": 383,
+          "xmin": 233,
+          "ymax": 627,
+          "xmax": 477
+        },
+        "frase_en": "The laptop is on the desk.",
+        "frase_es": "La computadora portátil está sobre el escritorio."
+      },
+      {
+        "id_local": "obj_2",
+        "nombre_en": "desk lamp",
+        "nombre_es": "lámpara de escritorio",
+        "recuadro": {
+          "ymin": 242,
+          "xmin": 53,
+          "ymax": 654,
+          "xmax": 256
+        },
+        "frase_en": "The desk lamp provides light for studying.",
+        "frase_es": "La lámpara de escritorio proporciona luz para estudiar."
+      },
+      {
+        "id_local": "obj_3",
+        "nombre_en": "chair",
+        "nombre_es": "silla",
+        "recuadro": {
+          "ymin": 456,
+          "xmin": 501,
+          "ymax": 995,
+          "xmax": 937
+        },
+        "frase_en": "The chair is comfortable to sit on.",
+        "frase_es": "La silla es cómoda para sentarse."
+      },
+      {
+        "id_local": "obj_4",
+        "nombre_en": "notebook",
+        "nombre_es": "cuaderno",
+        "recuadro": {
+          "ymin": 682,
+          "xmin": 79,
+          "ymax": 826,
+          "xmax": 377
+        },
+        "frase_en": "I write notes in my notebook.",
+        "frase_es": "Escribo notas en mi cuaderno."
+      },
+      {
+        "id_local": "obj_5",
+        "nombre_en": "bookshelf",
+        "nombre_es": "estantería",
+        "recuadro": {
+          "ymin": 0,
+          "xmin": 687,
+          "ymax": 835,
+          "xmax": 1000
+        },
+        "frase_en": "There are many books on the bookshelf.",
+        "frase_es": "Hay muchos libros en la estantería."
+      }
+    ],
+    "actividades": [
+      {
+        "id_local": "act_1",
+        "objetos_relacionados": [
+          "obj_4"
+        ],
+        "pregunta": "Which object do you use to write notes on paper?",
+        "opciones": [
+          {
+            "opcion_id": "A",
+            "texto": "Laptop"
+          },
+          {
+            "opcion_id": "B",
+            "texto": "Notebook"
+          },
+          {
+            "opcion_id": "C",
+            "texto": "Chair"
+          }
+        ],
+        "opcion_correcta_id": "B",
+        "explicacion": "'Notebook' significa cuaderno, que es el objeto de papel donde escribes notas a mano."
+      },
+      {
+        "id_local": "act_2",
+        "objetos_relacionados": [
+          "obj_2"
+        ],
+        "pregunta": "What object gives light to the workspace?",
+        "opciones": [
+          {
+            "opcion_id": "A",
+            "texto": "Desk lamp"
+          },
+          {
+            "opcion_id": "B",
+            "texto": "Bookshelf"
+          },
+          {
+            "opcion_id": "C",
+            "texto": "Notebook"
+          }
+        ],
+        "opcion_correcta_id": "A",
+        "explicacion": "'Desk lamp' es la lámpara de escritorio, la cual se utiliza para iluminar el lugar de trabajo."
+      }
+    ]
+  },
+  "error_codigo": null,
+  "llamadas": [
+    {
+      "inicio_utc": "2026-12-01T22:07:13.113694+00:00",
+      "configuracion_enviada": {
+        "http_options": {
+          "timeout": 60000
+        },
+        "temperature": 0.2,
+        "response_mime_type": "application/json"
+      },
+      "estado": "recibida",
+      "tokens": {
+        "prompt_token_count": 1916,
+        "candidates_token_count": 1021,
+        "total_token_count": 3836,
+        "thoughts_token_count": 899,
+        "cached_content_token_count": null
+      },
+      "respuesta_texto": "{\n  \"estado\": \"UTILIZABLE\",\n  \"objetos\": [\n    {\n      \"id_local\": \"obj_1\",\n      \"nombre_en\": \"laptop\",\n      \"nombre_es\": \"computadora portátil\",\n      \"recuadro\": {\n        \"ymin\": 383,\n        \"xmin\": 233,\n        \"ymax\": 627,\n        \"xmax\": 477\n      },\n      \"frase_en\": \"The laptop is on the desk.\",\n      \"frase_es\": \"La computadora portátil está sobre el escritorio.\"\n    },\n    {\n      \"id_local\": \"obj_2\",\n      \"nombre_en\": \"desk lamp\",\n      \"nombre_es\": \"lámpara de escritorio\",\n      \"recuadro\": {\n        \"ymin\": 242,\n        \"xmin\": 53,\n        \"ymax\": 654,\n        \"xmax\": 256\n      },\n      \"frase_en\": \"The desk lamp provides light for studying.\",\n      \"frase_es\": \"La lámpara de escritorio proporciona luz para estudiar.\"\n    },\n    {\n      \"id_local\": \"obj_3\",\n      \"nombre_en\": \"chair\",\n      \"nombre_es\": \"silla\",\n      \"recuadro\": {\n        \"ymin\": 456,\n        \"xmin\": 501,\n        \"ymax\": 995,\n        \"xmax\": 937\n      },\n      \"frase_en\": \"The chair is comfortable to sit on.\",\n      \"frase_es\": \"La silla es cómoda para sentarse.\"\n    },\n    {\n      \"id_local\": \"obj_4\",\n      \"nombre_en\": \"notebook\",\n      \"nombre_es\": \"cuaderno\",\n      \"recuadro\": {\n        \"ymin\": 682,\n        \"xmin\": 79,\n        \"ymax\": 826,\n        \"xmax\": 377\n      },\n      \"frase_en\": \"I write notes in my notebook.\",\n      \"frase_es\": \"Escribo notas en mi cuaderno.\"\n    },\n    {\n      \"id_local\": \"obj_5\",\n      \"nombre_en\": \"bookshelf\",\n      \"nombre_es\": \"estantería\",\n      \"recuadro\": {\n        \"ymin\": 0,\n        \"xmin\": 687,\n        \"ymax\": 835,\n        \"xmax\": 1000\n      },\n      \"frase_en\": \"There are many books on the bookshelf.\",\n      \"frase_es\": \"Hay muchos libros en la estantería.\"\n    }\n  ],\n  \"actividades\": [\n    {\n      \"id_local\": \"act_1\",\n      \"objetos_relacionados\": [\n        \"obj_4\"\n      ],\n      \"pregunta\": \"Which object do you use to write notes on paper?\",\n      \"opciones\": [\n        {\n          \"opcion_id\": \"A\",\n          \"texto\": \"Laptop\"\n        },\n        {\n          \"opcion_id\": \"B\",\n          \"texto\": \"Notebook\"\n        },\n        {\n          \"opcion_id\": \"C\",\n          \"texto\": \"Chair\"\n        }\n      ],\n      \"opcion_correcta_id\": \"B\",\n      \"explicacion\": \"'Notebook' significa cuaderno, que es el objeto de papel donde escribes notas a mano.\"\n    },\n    {\n      \"id_local\": \"act_2\",\n      \"objetos_relacionados\": [\n        \"obj_2\"\n      ],\n      \"pregunta\": \"What object gives light to the workspace?\",\n      \"opciones\": [\n        {\n          \"opcion_id\": \"A\",\n          \"texto\": \"Desk lamp\"\n        },\n        {\n          \"opcion_id\": \"B\",\n          \"texto\": \"Bookshelf\"\n        },\n        {\n          \"opcion_id\": \"C\",\n          \"texto\": \"Notebook\"\n        }\n      ],\n      \"opcion_correcta_id\": \"A\",\n      \"explicacion\": \"'Desk lamp' es la lámpara de escritorio, la cual se utiliza para iluminar el lugar de trabajo.\"\n    }\n  ]\n}",
+      "modelo_version_reportada": "gemini-3.6-flash",
+      "duracion_segundos": 11.778669100000116
+    }
+  ],
+  "imagen_preparada_sha256": "fef6831c0e5f63cab6e364fd84b8d5dec0efb56601912cc17af90cb95ee30af5",
+  "fin_utc": "2026-12-01T22:07:24.893093+00:00"
+}

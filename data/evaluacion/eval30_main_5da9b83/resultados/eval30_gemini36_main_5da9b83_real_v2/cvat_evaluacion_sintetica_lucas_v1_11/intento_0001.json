@@ -1,0 +1,163 @@
+{
+  "run_id": "eval30_gemini36_main_5da9b83_real_v2",
+  "image_id": "cvat_evaluacion_sintetica_lucas_v1_11",
+  "sha256": "f08c431336731666634bd70103a4625fa6a733f3755b4e1a257c5f3649209533",
+  "origen": "sintetica",
+  "modo": "real",
+  "conjunto": "evaluacion_final",
+  "config_sha256": "c485c5ced88d6be161e92627a491f82bba22aff01b7efb47d9733225da8b1f9f",
+  "modelo": "gemini-3.6-flash",
+  "prompt_sha256": "d94823281f279fc36402c35e6797182b3694de47e2e4d32750997c4ddff829d7",
+  "schema_version": 1,
+  "schema_sha256": "1b8cf05c163ef4c705754cbb5d40083eeb70ce753761e0ab97333f9e53fdfd41",
+  "intento": 1,
+  "inicio_utc": "2026-12-01T22:04:45.814125+00:00",
+  "estado": "valida",
+  "duracion_segundos": 11.909121600001527,
+  "respuesta": {
+    "estado": "UTILIZABLE",
+    "objetos": [
+      {
+        "id_local": "obj_1",
+        "nombre_en": "table",
+        "nombre_es": "mesa",
+        "recuadro": {
+          "ymin": 509,
+          "xmin": 248,
+          "ymax": 995,
+          "xmax": 936
+        },
+        "frase_en": "The wooden table is in the middle of the room.",
+        "frase_es": "La mesa de madera está en el medio de la habitación."
+      },
+      {
+        "id_local": "obj_2",
+        "nombre_en": "chair",
+        "nombre_es": "silla",
+        "recuadro": {
+          "ymin": 567,
+          "xmin": 508,
+          "ymax": 998,
+          "xmax": 799
+        },
+        "frase_en": "This is a comfortable chair for eating.",
+        "frase_es": "Esta es una silla cómoda para comer."
+      },
+      {
+        "id_local": "obj_3",
+        "nombre_en": "lamp",
+        "nombre_es": "lámpara",
+        "recuadro": {
+          "ymin": 0,
+          "xmin": 461,
+          "ymax": 226,
+          "xmax": 680
+        },
+        "frase_en": "The lamp hangs above the dining table.",
+        "frase_es": "La lámpara cuelga sobre la mesa del comedor."
+      },
+      {
+        "id_local": "obj_4",
+        "nombre_en": "mirror",
+        "nombre_es": "espejo",
+        "recuadro": {
+          "ymin": 153,
+          "xmin": 735,
+          "ymax": 368,
+          "xmax": 887
+        },
+        "frase_en": "There is a round mirror on the wall.",
+        "frase_es": "Hay un espejo redondo en la pared."
+      },
+      {
+        "id_local": "obj_5",
+        "nombre_en": "curtains",
+        "nombre_es": "cortinas",
+        "recuadro": {
+          "ymin": 0,
+          "xmin": 43,
+          "ymax": 818,
+          "xmax": 504
+        },
+        "frase_en": "The curtains cover the big window.",
+        "frase_es": "Las cortinas cubren la ventana grande."
+      }
+    ],
+    "actividades": [
+      {
+        "id_local": "act_1",
+        "objetos_relacionados": [
+          "obj_1",
+          "obj_2"
+        ],
+        "pregunta": "What do you sit on at the dining table?",
+        "opciones": [
+          {
+            "opcion_id": "A",
+            "texto": "a mirror"
+          },
+          {
+            "opcion_id": "B",
+            "texto": "a chair"
+          },
+          {
+            "opcion_id": "C",
+            "texto": "a curtain"
+          }
+        ],
+        "opcion_correcta_id": "B",
+        "explicacion": "En inglés, 'chair' significa 'silla', que es el mueble donde te sientas para comer."
+      },
+      {
+        "id_local": "act_2",
+        "objetos_relacionados": [
+          "obj_3",
+          "obj_4"
+        ],
+        "pregunta": "Which object is hanging above the dining table to provide light?",
+        "opciones": [
+          {
+            "opcion_id": "A",
+            "texto": "a lamp"
+          },
+          {
+            "opcion_id": "B",
+            "texto": "a table"
+          },
+          {
+            "opcion_id": "C",
+            "texto": "a mirror"
+          }
+        ],
+        "opcion_correcta_id": "A",
+        "explicacion": "'Lamp' significa 'lámpara'. La lámpara negra cuelga sobre la mesa para iluminar el espacio."
+      }
+    ]
+  },
+  "error_codigo": null,
+  "llamadas": [
+    {
+      "inicio_utc": "2026-12-01T22:04:46.757482+00:00",
+      "configuracion_enviada": {
+        "http_options": {
+          "timeout": 60000
+        },
+        "temperature": 0.2,
+        "response_mime_type": "application/json"
+      },
+      "estado": "recibida",
+      "tokens": {
+        "prompt_token_count": 1916,
+        "candidates_token_count": 643,
+        "total_token_count": 3291,
+        "thoughts_token_count": 732,
+        "cached_content_token_count": null
+      },
+      "respuesta_texto": "{\"estado\":\"UTILIZABLE\",\"objetos\":[{\"id_local\":\"obj_1\",\"nombre_en\":\"table\",\"nombre_es\":\"mesa\",\"recuadro\":{\"ymin\":509,\"xmin\":248,\"ymax\":995,\"xmax\":936},\"frase_en\":\"The wooden table is in the middle of the room.\",\"frase_es\":\"La mesa de madera está en el medio de la habitación.\"},{\"id_local\":\"obj_2\",\"nombre_en\":\"chair\",\"nombre_es\":\"silla\",\"recuadro\":{\"ymin\":567,\"xmin\":508,\"ymax\":998,\"xmax\":799},\"frase_en\":\"This is a comfortable chair for eating.\",\"frase_es\":\"Esta es una silla cómoda para comer.\"},{\"id_local\":\"obj_3\",\"nombre_en\":\"lamp\",\"nombre_es\":\"lámpara\",\"recuadro\":{\"ymin\":0,\"xmin\":461,\"ymax\":226,\"xmax\":680},\"frase_en\":\"The lamp hangs above the dining table.\",\"frase_es\":\"La lámpara cuelga sobre la mesa del comedor.\"},{\"id_local\":\"obj_4\",\"nombre_en\":\"mirror\",\"nombre_es\":\"espejo\",\"recuadro\":{\"ymin\":153,\"xmin\":735,\"ymax\":368,\"xmax\":887},\"frase_en\":\"There is a round mirror on the wall.\",\"frase_es\":\"Hay un espejo redondo en la pared.\"},{\"id_local\":\"obj_5\",\"nombre_en\":\"curtains\",\"nombre_es\":\"cortinas\",\"recuadro\":{\"ymin\":0,\"xmin\":43,\"ymax\":818,\"xmax\":504},\"frase_en\":\"The curtains cover the big window.\",\"frase_es\":\"Las cortinas cubren la ventana grande.\"}],\"actividades\":[{\"id_local\":\"act_1\",\"objetos_relacionados\":[\"obj_1\",\"obj_2\"],\"pregunta\":\"What do you sit on at the dining table?\",\"opciones\":[{\"opcion_id\":\"A\",\"texto\":\"a mirror\"},{\"opcion_id\":\"B\",\"texto\":\"a chair\"},{\"opcion_id\":\"C\",\"texto\":\"a curtain\"}],\"opcion_correcta_id\":\"B\",\"explicacion\":\"En inglés, 'chair' significa 'silla', que es el mueble donde te sientas para comer.\"},{\"id_local\":\"act_2\",\"objetos_relacionados\":[\"obj_3\",\"obj_4\"],\"pregunta\":\"Which object is hanging above the dining table to provide light?\",\"opciones\":[{\"opcion_id\":\"A\",\"texto\":\"a lamp\"},{\"opcion_id\":\"B\",\"texto\":\"a table\"},{\"opcion_id\":\"C\",\"texto\":\"a mirror\"}],\"opcion_correcta_id\":\"A\",\"explicacion\":\"'Lamp' significa 'lámpara'. La lámpara negra cuelga sobre la mesa para iluminar el espacio.\"}]}",
+      "modelo_version_reportada": "gemini-3.6-flash",
+      "duracion_segundos": 11.906972400000086
+    }
+  ],
+  "imagen_preparada_sha256": "16eec78f593ad37b2600805bfd6bc8936f7fd7c7c2437947d6cc65fc92d9e9e6",
+  "fin_utc": "2026-12-01T22:04:58.665462+00:00"
+}

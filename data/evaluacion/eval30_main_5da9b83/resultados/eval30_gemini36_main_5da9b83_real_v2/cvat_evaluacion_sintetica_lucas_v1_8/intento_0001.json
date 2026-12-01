@@ -1,0 +1,161 @@
+{
+  "run_id": "eval30_gemini36_main_5da9b83_real_v2",
+  "image_id": "cvat_evaluacion_sintetica_lucas_v1_8",
+  "sha256": "8f9c40d0668f34b7bd29fdd7aa49bd7afabda8a4e8f34c2d6729079dd000b279",
+  "origen": "sintetica",
+  "modo": "real",
+  "conjunto": "evaluacion_final",
+  "config_sha256": "c485c5ced88d6be161e92627a491f82bba22aff01b7efb47d9733225da8b1f9f",
+  "modelo": "gemini-3.6-flash",
+  "prompt_sha256": "d94823281f279fc36402c35e6797182b3694de47e2e4d32750997c4ddff829d7",
+  "schema_version": 1,
+  "schema_sha256": "1b8cf05c163ef4c705754cbb5d40083eeb70ce753761e0ab97333f9e53fdfd41",
+  "intento": 1,
+  "inicio_utc": "2026-12-01T22:04:04.691243+00:00",
+  "estado": "valida",
+  "duracion_segundos": 11.940400200001022,
+  "respuesta": {
+    "estado": "UTILIZABLE",
+    "objetos": [
+      {
+        "id_local": "obj_1",
+        "nombre_en": "refrigerator",
+        "nombre_es": "refrigerador",
+        "recuadro": {
+          "ymin": 69,
+          "xmin": 0,
+          "ymax": 1000,
+          "xmax": 275
+        },
+        "frase_en": "The refrigerator keeps the food cold.",
+        "frase_es": "El refrigerador mantiene la comida fría."
+      },
+      {
+        "id_local": "obj_2",
+        "nombre_en": "kettle",
+        "nombre_es": "tetera",
+        "recuadro": {
+          "ymin": 382,
+          "xmin": 572,
+          "ymax": 482,
+          "xmax": 641
+        },
+        "frase_en": "The kettle is on top of the stove.",
+        "frase_es": "La tetera está encima de la estufa."
+      },
+      {
+        "id_local": "obj_3",
+        "nombre_en": "stove",
+        "nombre_es": "estufa",
+        "recuadro": {
+          "ymin": 433,
+          "xmin": 501,
+          "ymax": 842,
+          "xmax": 704
+        },
+        "frase_en": "We cook meals on the stove.",
+        "frase_es": "Cocinamos la comida en la estufa."
+      },
+      {
+        "id_local": "obj_4",
+        "nombre_en": "chair",
+        "nombre_es": "silla",
+        "recuadro": {
+          "ymin": 655,
+          "xmin": 400,
+          "ymax": 1000,
+          "xmax": 604
+        },
+        "frase_en": "The wooden chair is next to the table.",
+        "frase_es": "La silla de madera está al lado de la mesa."
+      },
+      {
+        "id_local": "obj_5",
+        "nombre_en": "window",
+        "nombre_es": "ventana",
+        "recuadro": {
+          "ymin": 0,
+          "xmin": 746,
+          "ymax": 360,
+          "xmax": 998
+        },
+        "frase_en": "The window lets sunlight into the kitchen.",
+        "frase_es": "La ventana deja entrar la luz del sol a la cocina."
+      }
+    ],
+    "actividades": [
+      {
+        "id_local": "act_1",
+        "objetos_relacionados": [
+          "obj_1"
+        ],
+        "pregunta": "Where do we keep food cold in the kitchen?",
+        "opciones": [
+          {
+            "opcion_id": "A",
+            "texto": "In the kettle"
+          },
+          {
+            "opcion_id": "B",
+            "texto": "In the refrigerator"
+          },
+          {
+            "opcion_id": "C",
+            "texto": "On the chair"
+          }
+        ],
+        "opcion_correcta_id": "B",
+        "explicacion": "'Refrigerator' significa refrigerador o nevera, que es el electrodoméstico utilizado para conservar los alimentos fríos."
+      },
+      {
+        "id_local": "act_2",
+        "objetos_relacionados": [
+          "obj_2"
+        ],
+        "pregunta": "What object is used to boil water for hot drinks?",
+        "opciones": [
+          {
+            "opcion_id": "A",
+            "texto": "The kettle"
+          },
+          {
+            "opcion_id": "B",
+            "texto": "The window"
+          },
+          {
+            "opcion_id": "C",
+            "texto": "The chair"
+          }
+        ],
+        "opcion_correcta_id": "A",
+        "explicacion": "'Kettle' en inglés significa tetera, que sirve para hervir agua rápidamente."
+      }
+    ]
+  },
+  "error_codigo": null,
+  "llamadas": [
+    {
+      "inicio_utc": "2026-12-01T22:04:05.779185+00:00",
+      "configuracion_enviada": {
+        "http_options": {
+          "timeout": 60000
+        },
+        "temperature": 0.2,
+        "response_mime_type": "application/json"
+      },
+      "estado": "recibida",
+      "tokens": {
+        "prompt_token_count": 1954,
+        "candidates_token_count": 632,
+        "total_token_count": 3512,
+        "thoughts_token_count": 926,
+        "cached_content_token_count": null
+      },
+      "respuesta_texto": "{\"estado\":\"UTILIZABLE\",\"objetos\":[{\"id_local\":\"obj_1\",\"nombre_en\":\"refrigerator\",\"nombre_es\":\"refrigerador\",\"recuadro\":{\"ymin\":69,\"xmin\":0,\"ymax\":1000,\"xmax\":275},\"frase_en\":\"The refrigerator keeps the food cold.\",\"frase_es\":\"El refrigerador mantiene la comida fría.\"},{\"id_local\":\"obj_2\",\"nombre_en\":\"kettle\",\"nombre_es\":\"tetera\",\"recuadro\":{\"ymin\":382,\"xmin\":572,\"ymax\":482,\"xmax\":641},\"frase_en\":\"The kettle is on top of the stove.\",\"frase_es\":\"La tetera está encima de la estufa.\"},{\"id_local\":\"obj_3\",\"nombre_en\":\"stove\",\"nombre_es\":\"estufa\",\"recuadro\":{\"ymin\":433,\"xmin\":501,\"ymax\":842,\"xmax\":704},\"frase_en\":\"We cook meals on the stove.\",\"frase_es\":\"Cocinamos la comida en la estufa.\"},{\"id_local\":\"obj_4\",\"nombre_en\":\"chair\",\"nombre_es\":\"silla\",\"recuadro\":{\"ymin\":655,\"xmin\":400,\"ymax\":1000,\"xmax\":604},\"frase_en\":\"The wooden chair is next to the table.\",\"frase_es\":\"La silla de madera está al lado de la mesa.\"},{\"id_local\":\"obj_5\",\"nombre_en\":\"window\",\"nombre_es\":\"ventana\",\"recuadro\":{\"ymin\":0,\"xmin\":746,\"ymax\":360,\"xmax\":998},\"frase_en\":\"The window lets sunlight into the kitchen.\",\"frase_es\":\"La ventana deja entrar la luz del sol a la cocina.\"}],\"actividades\":[{\"id_local\":\"act_1\",\"objetos_relacionados\":[\"obj_1\"],\"pregunta\":\"Where do we keep food cold in the kitchen?\",\"opciones\":[{\"opcion_id\":\"A\",\"texto\":\"In the kettle\"},{\"opcion_id\":\"B\",\"texto\":\"In the refrigerator\"},{\"opcion_id\":\"C\",\"texto\":\"On the chair\"}],\"opcion_correcta_id\":\"B\",\"explicacion\":\"'Refrigerator' significa refrigerador o nevera, que es el electrodoméstico utilizado para conservar los alimentos fríos.\"},{\"id_local\":\"act_2\",\"objetos_relacionados\":[\"obj_2\"],\"pregunta\":\"What object is used to boil water for hot drinks?\",\"opciones\":[{\"opcion_id\":\"A\",\"texto\":\"The kettle\"},{\"opcion_id\":\"B\",\"texto\":\"The window\"},{\"opcion_id\":\"C\",\"texto\":\"The chair\"}],\"opcion_correcta_id\":\"A\",\"explicacion\":\"'Kettle' en inglés significa tetera, que sirve para hervir agua rápidamente.\"}]}",
+      "modelo_version_reportada": "gemini-3.6-flash",
+      "duracion_segundos": 11.938711399998283
+    }
+  ],
+  "imagen_preparada_sha256": "3fc119ad5e6bcf743f3ccd78152b765a5b324f0a7575a320101d25e8cefe994d",
+  "fin_utc": "2026-12-01T22:04:17.718827+00:00"
+}

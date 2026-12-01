@@ -1,0 +1,161 @@
+{
+  "run_id": "eval30_gemini36_main_5da9b83_real_v2",
+  "image_id": "cvat_evaluacion_sintetica_lucas_v1_4",
+  "sha256": "7c094555bcff8ea828f8bd9a0e9c68dec3399ba6e2571a1f073e4384919c496e",
+  "origen": "sintetica",
+  "modo": "real",
+  "conjunto": "evaluacion_final",
+  "config_sha256": "c485c5ced88d6be161e92627a491f82bba22aff01b7efb47d9733225da8b1f9f",
+  "modelo": "gemini-3.6-flash",
+  "prompt_sha256": "d94823281f279fc36402c35e6797182b3694de47e2e4d32750997c4ddff829d7",
+  "schema_version": 1,
+  "schema_sha256": "1b8cf05c163ef4c705754cbb5d40083eeb70ce753761e0ab97333f9e53fdfd41",
+  "intento": 1,
+  "inicio_utc": "2026-12-01T22:03:02.983888+00:00",
+  "estado": "valida",
+  "duracion_segundos": 14.567549399998825,
+  "respuesta": {
+    "estado": "UTILIZABLE",
+    "objetos": [
+      {
+        "id_local": "obj_1",
+        "nombre_en": "mirror",
+        "nombre_es": "espejo",
+        "recuadro": {
+          "ymin": 0,
+          "xmin": 0,
+          "ymax": 547,
+          "xmax": 345
+        },
+        "frase_en": "There is a large mirror on the wall.",
+        "frase_es": "Hay un espejo grande en la pared."
+      },
+      {
+        "id_local": "obj_2",
+        "nombre_en": "towel",
+        "nombre_es": "toalla",
+        "recuadro": {
+          "ymin": 137,
+          "xmin": 128,
+          "ymax": 396,
+          "xmax": 239
+        },
+        "frase_en": "The white towel is hanging next to the mirror.",
+        "frase_es": "La toalla blanca está colgada al lado del espejo."
+      },
+      {
+        "id_local": "obj_3",
+        "nombre_en": "sink",
+        "nombre_es": "lavabo",
+        "recuadro": {
+          "ymin": 667,
+          "xmin": 60,
+          "ymax": 893,
+          "xmax": 423
+        },
+        "frase_en": "I wash my hands in the sink.",
+        "frase_es": "Me lavo las manos en el lavabo."
+      },
+      {
+        "id_local": "obj_4",
+        "nombre_en": "toilet",
+        "nombre_es": "inodoro",
+        "recuadro": {
+          "ymin": 573,
+          "xmin": 445,
+          "ymax": 998,
+          "xmax": 737
+        },
+        "frase_en": "The toilet is clean and white.",
+        "frase_es": "El inodoro está limpio y blanco."
+      },
+      {
+        "id_local": "obj_5",
+        "nombre_en": "plant",
+        "nombre_es": "planta",
+        "recuadro": {
+          "ymin": 472,
+          "xmin": 439,
+          "ymax": 611,
+          "xmax": 517
+        },
+        "frase_en": "There is a small green plant in the bathroom.",
+        "frase_es": "Hay una pequeña planta verde en el baño."
+      }
+    ],
+    "actividades": [
+      {
+        "id_local": "act_1",
+        "objetos_relacionados": [
+          "obj_2"
+        ],
+        "pregunta": "¿Cuál de los siguientes objetos usas para secarte las manos?",
+        "opciones": [
+          {
+            "opcion_id": "A",
+            "texto": "Towel"
+          },
+          {
+            "opcion_id": "B",
+            "texto": "Mirror"
+          },
+          {
+            "opcion_id": "C",
+            "texto": "Toilet"
+          }
+        ],
+        "opcion_correcta_id": "A",
+        "explicacion": "'Towel' significa toalla, que se usa para secarse."
+      },
+      {
+        "id_local": "act_2",
+        "objetos_relacionados": [
+          "obj_3"
+        ],
+        "pregunta": "Where do you wash your hands?",
+        "opciones": [
+          {
+            "opcion_id": "A",
+            "texto": "In the mirror"
+          },
+          {
+            "opcion_id": "B",
+            "texto": "In the sink"
+          },
+          {
+            "opcion_id": "C",
+            "texto": "In the plant"
+          }
+        ],
+        "opcion_correcta_id": "B",
+        "explicacion": "Lavamos nuestras manos en el 'sink' (lavabo)."
+      }
+    ]
+  },
+  "error_codigo": null,
+  "llamadas": [
+    {
+      "inicio_utc": "2026-12-01T22:03:03.873477+00:00",
+      "configuracion_enviada": {
+        "http_options": {
+          "timeout": 60000
+        },
+        "temperature": 0.2,
+        "response_mime_type": "application/json"
+      },
+      "estado": "recibida",
+      "tokens": {
+        "prompt_token_count": 1916,
+        "candidates_token_count": 1005,
+        "total_token_count": 3996,
+        "thoughts_token_count": 1075,
+        "cached_content_token_count": null
+      },
+      "respuesta_texto": "{\n  \"estado\": \"UTILIZABLE\",\n  \"objetos\": [\n    {\n      \"id_local\": \"obj_1\",\n      \"nombre_en\": \"mirror\",\n      \"nombre_es\": \"espejo\",\n      \"recuadro\": {\n        \"ymin\": 0,\n        \"xmin\": 0,\n        \"ymax\": 547,\n        \"xmax\": 345\n      },\n      \"frase_en\": \"There is a large mirror on the wall.\",\n      \"frase_es\": \"Hay un espejo grande en la pared.\"\n    },\n    {\n      \"id_local\": \"obj_2\",\n      \"nombre_en\": \"towel\",\n      \"nombre_es\": \"toalla\",\n      \"recuadro\": {\n        \"ymin\": 137,\n        \"xmin\": 128,\n        \"ymax\": 396,\n        \"xmax\": 239\n      },\n      \"frase_en\": \"The white towel is hanging next to the mirror.\",\n      \"frase_es\": \"La toalla blanca está colgada al lado del espejo.\"\n    },\n    {\n      \"id_local\": \"obj_3\",\n      \"nombre_en\": \"sink\",\n      \"nombre_es\": \"lavabo\",\n      \"recuadro\": {\n        \"ymin\": 667,\n        \"xmin\": 60,\n        \"ymax\": 893,\n        \"xmax\": 423\n      },\n      \"frase_en\": \"I wash my hands in the sink.\",\n      \"frase_es\": \"Me lavo las manos en el lavabo.\"\n    },\n    {\n      \"id_local\": \"obj_4\",\n      \"nombre_en\": \"toilet\",\n      \"nombre_es\": \"inodoro\",\n      \"recuadro\": {\n        \"ymin\": 573,\n        \"xmin\": 445,\n        \"ymax\": 998,\n        \"xmax\": 737\n      },\n      \"frase_en\": \"The toilet is clean and white.\",\n      \"frase_es\": \"El inodoro está limpio y blanco.\"\n    },\n    {\n      \"id_local\": \"obj_5\",\n      \"nombre_en\": \"plant\",\n      \"nombre_es\": \"planta\",\n      \"recuadro\": {\n        \"ymin\": 472,\n        \"xmin\": 439,\n        \"ymax\": 611,\n        \"xmax\": 517\n      },\n      \"frase_en\": \"There is a small green plant in the bathroom.\",\n      \"frase_es\": \"Hay una pequeña planta verde en el baño.\"\n    }\n  ],\n  \"actividades\": [\n    {\n      \"id_local\": \"act_1\",\n      \"objetos_relacionados\": [\"obj_2\"],\n      \"pregunta\": \"¿Cuál de los siguientes objetos usas para secarte las manos?\",\n      \"opciones\": [\n        {\n          \"opcion_id\": \"A\",\n          \"texto\": \"Towel\"\n        },\n        {\n          \"opcion_id\": \"B\",\n          \"texto\": \"Mirror\"\n        },\n        {\n          \"opcion_id\": \"C\",\n          \"texto\": \"Toilet\"\n        }\n      ],\n      \"opcion_correcta_id\": \"A\",\n      \"explicacion\": \"'Towel' significa toalla, que se usa para secarse.\"\n    },\n    {\n      \"id_local\": \"act_2\",\n      \"objetos_relacionados\": [\"obj_3\"],\n      \"pregunta\": \"Where do you wash your hands?\",\n      \"opciones\": [\n        {\n          \"opcion_id\": \"A\",\n          \"texto\": \"In the mirror\"\n        },\n        {\n          \"opcion_id\": \"B\",\n          \"texto\": \"In the sink\"\n        },\n        {\n          \"opcion_id\": \"C\",\n          \"texto\": \"In the plant\"\n        }\n      ],\n      \"opcion_correcta_id\": \"B\",\n      \"explicacion\": \"Lavamos nuestras manos en el 'sink' (lavabo).\"\n    }\n  ]\n}",
+      "modelo_version_reportada": "gemini-3.6-flash",
+      "duracion_segundos": 14.565739100002247
+    }
+  ],
+  "imagen_preparada_sha256": "8210447f5efea44e6fcb18f9f9e37f17e0c682800d909c070ced9a0a538667ec",
+  "fin_utc": "2026-12-01T22:03:18.439762+00:00"
+}

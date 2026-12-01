@@ -1,0 +1,161 @@
+{
+  "run_id": "eval30_gemini36_main_5da9b83_real_v2",
+  "image_id": "cvat_evaluacion_sintetica_lucas_v1_3",
+  "sha256": "c3afaf6dabb1d39b8e1498dfd74ff78704a25474fc2faa75c6dfab701163ba01",
+  "origen": "sintetica",
+  "modo": "real",
+  "conjunto": "evaluacion_final",
+  "config_sha256": "c485c5ced88d6be161e92627a491f82bba22aff01b7efb47d9733225da8b1f9f",
+  "modelo": "gemini-3.6-flash",
+  "prompt_sha256": "d94823281f279fc36402c35e6797182b3694de47e2e4d32750997c4ddff829d7",
+  "schema_version": 1,
+  "schema_sha256": "1b8cf05c163ef4c705754cbb5d40083eeb70ce753761e0ab97333f9e53fdfd41",
+  "intento": 1,
+  "inicio_utc": "2026-12-01T22:02:48.877723+00:00",
+  "estado": "valida",
+  "duracion_segundos": 13.400217400001566,
+  "respuesta": {
+    "estado": "UTILIZABLE",
+    "objetos": [
+      {
+        "id_local": "obj_1",
+        "nombre_en": "mirror",
+        "nombre_es": "espejo",
+        "recuadro": {
+          "ymin": 0,
+          "xmin": 52,
+          "ymax": 449,
+          "xmax": 369
+        },
+        "frase_en": "The mirror is on the wall above the sink.",
+        "frase_es": "El espejo está en la pared sobre el lavabo."
+      },
+      {
+        "id_local": "obj_2",
+        "nombre_en": "sink",
+        "nombre_es": "lavabo",
+        "recuadro": {
+          "ymin": 592,
+          "xmin": 94,
+          "ymax": 721,
+          "xmax": 399
+        },
+        "frase_en": "I wash my hands in the sink.",
+        "frase_es": "Me lavo las manos en el lavabo."
+      },
+      {
+        "id_local": "obj_3",
+        "nombre_en": "toilet",
+        "nombre_es": "inodoro",
+        "recuadro": {
+          "ymin": 539,
+          "xmin": 462,
+          "ymax": 998,
+          "xmax": 742
+        },
+        "frase_en": "The toilet is next to the bidet.",
+        "frase_es": "El inodoro está al lado del bidet."
+      },
+      {
+        "id_local": "obj_4",
+        "nombre_en": "towel",
+        "nombre_es": "toalla",
+        "recuadro": {
+          "ymin": 487,
+          "xmin": 22,
+          "ymax": 1000,
+          "xmax": 125
+        },
+        "frase_en": "There is a purple towel hanging on the left.",
+        "frase_es": "Hay una toalla morada colgada a la izquierda."
+      },
+      {
+        "id_local": "obj_5",
+        "nombre_en": "plant",
+        "nombre_es": "planta",
+        "recuadro": {
+          "ymin": 381,
+          "xmin": 255,
+          "ymax": 574,
+          "xmax": 366
+        },
+        "frase_en": "A small green plant is on the counter.",
+        "frase_es": "Una pequeña planta verde está en la encimera."
+      }
+    ],
+    "actividades": [
+      {
+        "id_local": "act_1",
+        "objetos_relacionados": [
+          "obj_2"
+        ],
+        "pregunta": "¿Qué objeto en el baño usas principalmente para lavarte las manos?",
+        "opciones": [
+          {
+            "opcion_id": "A",
+            "texto": "mirror"
+          },
+          {
+            "opcion_id": "B",
+            "texto": "sink"
+          },
+          {
+            "opcion_id": "C",
+            "texto": "toilet"
+          }
+        ],
+        "opcion_correcta_id": "B",
+        "explicacion": "'Sink' significa lavabo en inglés, el recipiente usado para lavarse las manos."
+      },
+      {
+        "id_local": "act_2",
+        "objetos_relacionados": [
+          "obj_4"
+        ],
+        "pregunta": "¿Cómo se dice 'toalla' en inglés?",
+        "opciones": [
+          {
+            "opcion_id": "A",
+            "texto": "towel"
+          },
+          {
+            "opcion_id": "B",
+            "texto": "plant"
+          },
+          {
+            "opcion_id": "C",
+            "texto": "mirror"
+          }
+        ],
+        "opcion_correcta_id": "A",
+        "explicacion": "'Towel' es la palabra en inglés para decir toalla."
+      }
+    ]
+  },
+  "error_codigo": null,
+  "llamadas": [
+    {
+      "inicio_utc": "2026-12-01T22:02:49.573218+00:00",
+      "configuracion_enviada": {
+        "http_options": {
+          "timeout": 60000
+        },
+        "temperature": 0.2,
+        "response_mime_type": "application/json"
+      },
+      "estado": "recibida",
+      "tokens": {
+        "prompt_token_count": 1916,
+        "candidates_token_count": 626,
+        "total_token_count": 3782,
+        "thoughts_token_count": 1240,
+        "cached_content_token_count": null
+      },
+      "respuesta_texto": "{\"estado\":\"UTILIZABLE\",\"objetos\":[{\"id_local\":\"obj_1\",\"nombre_en\":\"mirror\",\"nombre_es\":\"espejo\",\"recuadro\":{\"ymin\":0,\"xmin\":52,\"ymax\":449,\"xmax\":369},\"frase_en\":\"The mirror is on the wall above the sink.\",\"frase_es\":\"El espejo está en la pared sobre el lavabo.\"},{\"id_local\":\"obj_2\",\"nombre_en\":\"sink\",\"nombre_es\":\"lavabo\",\"recuadro\":{\"ymin\":592,\"xmin\":94,\"ymax\":721,\"xmax\":399},\"frase_en\":\"I wash my hands in the sink.\",\"frase_es\":\"Me lavo las manos en el lavabo.\"},{\"id_local\":\"obj_3\",\"nombre_en\":\"toilet\",\"nombre_es\":\"inodoro\",\"recuadro\":{\"ymin\":539,\"xmin\":462,\"ymax\":998,\"xmax\":742},\"frase_en\":\"The toilet is next to the bidet.\",\"frase_es\":\"El inodoro está al lado del bidet.\"},{\"id_local\":\"obj_4\",\"nombre_en\":\"towel\",\"nombre_es\":\"toalla\",\"recuadro\":{\"ymin\":487,\"xmin\":22,\"ymax\":1000,\"xmax\":125},\"frase_en\":\"There is a purple towel hanging on the left.\",\"frase_es\":\"Hay una toalla morada colgada a la izquierda.\"},{\"id_local\":\"obj_5\",\"nombre_en\":\"plant\",\"nombre_es\":\"planta\",\"recuadro\":{\"ymin\":381,\"xmin\":255,\"ymax\":574,\"xmax\":366},\"frase_en\":\"A small green plant is on the counter.\",\"frase_es\":\"Una pequeña planta verde está en la encimera.\"}],\"actividades\":[{\"id_local\":\"act_1\",\"objetos_relacionados\":[\"obj_2\"],\"pregunta\":\"¿Qué objeto en el baño usas principalmente para lavarte las manos?\",\"opciones\":[{\"opcion_id\":\"A\",\"texto\":\"mirror\"},{\"opcion_id\":\"B\",\"texto\":\"sink\"},{\"opcion_id\":\"C\",\"texto\":\"toilet\"}],\"opcion_correcta_id\":\"B\",\"explicacion\":\"'Sink' significa lavabo en inglés, el recipiente usado para lavarse las manos.\"},{\"id_local\":\"act_2\",\"objetos_relacionados\":[\"obj_4\"],\"pregunta\":\"¿Cómo se dice 'toalla' en inglés?\",\"opciones\":[{\"opcion_id\":\"A\",\"texto\":\"towel\"},{\"opcion_id\":\"B\",\"texto\":\"plant\"},{\"opcion_id\":\"C\",\"texto\":\"mirror\"}],\"opcion_correcta_id\":\"A\",\"explicacion\":\"'Towel' es la palabra en inglés para decir toalla.\"}]}",
+      "modelo_version_reportada": "gemini-3.6-flash",
+      "duracion_segundos": 13.398574400001962
+    }
+  ],
+  "imagen_preparada_sha256": "91efab38e90949b67c77a2bcf3d69a758411ac93bae33f4512001ce13f236c7c",
+  "fin_utc": "2026-12-01T22:03:02.973016+00:00"
+}

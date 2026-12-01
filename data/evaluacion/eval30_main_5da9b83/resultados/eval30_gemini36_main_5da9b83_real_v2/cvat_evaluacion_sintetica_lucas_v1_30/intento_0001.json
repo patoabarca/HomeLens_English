@@ -1,0 +1,162 @@
+{
+  "run_id": "eval30_gemini36_main_5da9b83_real_v2",
+  "image_id": "cvat_evaluacion_sintetica_lucas_v1_30",
+  "sha256": "c4fe97dfaa07bcf1a464896c4b60210976686e3b0dcecb321f009be7a7d8fcf0",
+  "origen": "sintetica",
+  "modo": "real",
+  "conjunto": "evaluacion_final",
+  "config_sha256": "c485c5ced88d6be161e92627a491f82bba22aff01b7efb47d9733225da8b1f9f",
+  "modelo": "gemini-3.6-flash",
+  "prompt_sha256": "d94823281f279fc36402c35e6797182b3694de47e2e4d32750997c4ddff829d7",
+  "schema_version": 1,
+  "schema_sha256": "1b8cf05c163ef4c705754cbb5d40083eeb70ce753761e0ab97333f9e53fdfd41",
+  "intento": 1,
+  "inicio_utc": "2026-12-01T22:09:06.587000+00:00",
+  "estado": "valida",
+  "duracion_segundos": 10.885951299998851,
+  "respuesta": {
+    "estado": "UTILIZABLE",
+    "objetos": [
+      {
+        "id_local": "obj_1",
+        "nombre_en": "sofa",
+        "nombre_es": "sofá",
+        "recuadro": {
+          "ymin": 468,
+          "xmin": 0,
+          "ymax": 994,
+          "xmax": 460
+        },
+        "frase_en": "The beige sofa is very comfortable.",
+        "frase_es": "El sofá beige es muy cómodo."
+      },
+      {
+        "id_local": "obj_2",
+        "nombre_en": "television",
+        "nombre_es": "televisor",
+        "recuadro": {
+          "ymin": 292,
+          "xmin": 606,
+          "ymax": 483,
+          "xmax": 742
+        },
+        "frase_en": "The television is mounted on the wall.",
+        "frase_es": "El televisor está montado en la pared."
+      },
+      {
+        "id_local": "obj_3",
+        "nombre_en": "coffee table",
+        "nombre_es": "mesa de centro",
+        "recuadro": {
+          "ymin": 596,
+          "xmin": 388,
+          "ymax": 861,
+          "xmax": 694
+        },
+        "frase_en": "There is a coffee table in front of the sofa.",
+        "frase_es": "Hay una mesa de centro frente al sofá."
+      },
+      {
+        "id_local": "obj_4",
+        "nombre_en": "lamp",
+        "nombre_es": "lámpara",
+        "recuadro": {
+          "ymin": 277,
+          "xmin": 185,
+          "ymax": 497,
+          "xmax": 309
+        },
+        "frase_en": "The floor lamp gives a warm light.",
+        "frase_es": "La lámpara de pie da una luz cálida."
+      },
+      {
+        "id_local": "obj_5",
+        "nombre_en": "cushion",
+        "nombre_es": "cojín",
+        "recuadro": {
+          "ymin": 586,
+          "xmin": 118,
+          "ymax": 750,
+          "xmax": 296
+        },
+        "frase_en": "There is a yellow cushion on the sofa.",
+        "frase_es": "Hay un cojín amarillo en el sofá."
+      }
+    ],
+    "actividades": [
+      {
+        "id_local": "act_1",
+        "objetos_relacionados": [
+          "obj_2"
+        ],
+        "pregunta": "What object is displaying a scenic image on the wall?",
+        "opciones": [
+          {
+            "opcion_id": "A",
+            "texto": "Television"
+          },
+          {
+            "opcion_id": "B",
+            "texto": "Lamp"
+          },
+          {
+            "opcion_id": "C",
+            "texto": "Sofa"
+          }
+        ],
+        "opcion_correcta_id": "A",
+        "explicacion": "'Television' significa televisor, que es el dispositivo que muestra imágenes en la pared."
+      },
+      {
+        "id_local": "act_2",
+        "objetos_relacionados": [
+          "obj_5",
+          "obj_1"
+        ],
+        "pregunta": "Where is the yellow cushion placed?",
+        "opciones": [
+          {
+            "opcion_id": "A",
+            "texto": "Under the table"
+          },
+          {
+            "opcion_id": "B",
+            "texto": "On the sofa"
+          },
+          {
+            "opcion_id": "C",
+            "texto": "Behind the television"
+          }
+        ],
+        "opcion_correcta_id": "B",
+        "explicacion": "'On the sofa' significa 'en el sofá', donde se ubica el cojín amarillo."
+      }
+    ]
+  },
+  "error_codigo": null,
+  "llamadas": [
+    {
+      "inicio_utc": "2026-12-01T22:09:07.811232+00:00",
+      "configuracion_enviada": {
+        "http_options": {
+          "timeout": 60000
+        },
+        "temperature": 0.2,
+        "response_mime_type": "application/json"
+      },
+      "estado": "recibida",
+      "tokens": {
+        "prompt_token_count": 1916,
+        "candidates_token_count": 633,
+        "total_token_count": 3345,
+        "thoughts_token_count": 796,
+        "cached_content_token_count": null
+      },
+      "respuesta_texto": "{\"estado\":\"UTILIZABLE\",\"objetos\":[{\"id_local\":\"obj_1\",\"nombre_en\":\"sofa\",\"nombre_es\":\"sofá\",\"recuadro\":{\"ymin\":468,\"xmin\":0,\"ymax\":994,\"xmax\":460},\"frase_en\":\"The beige sofa is very comfortable.\",\"frase_es\":\"El sofá beige es muy cómodo.\"},{\"id_local\":\"obj_2\",\"nombre_en\":\"television\",\"nombre_es\":\"televisor\",\"recuadro\":{\"ymin\":292,\"xmin\":606,\"ymax\":483,\"xmax\":742},\"frase_en\":\"The television is mounted on the wall.\",\"frase_es\":\"El televisor está montado en la pared.\"},{\"id_local\":\"obj_3\",\"nombre_en\":\"coffee table\",\"nombre_es\":\"mesa de centro\",\"recuadro\":{\"ymin\":596,\"xmin\":388,\"ymax\":861,\"xmax\":694},\"frase_en\":\"There is a coffee table in front of the sofa.\",\"frase_es\":\"Hay una mesa de centro frente al sofá.\"},{\"id_local\":\"obj_4\",\"nombre_en\":\"lamp\",\"nombre_es\":\"lámpara\",\"recuadro\":{\"ymin\":277,\"xmin\":185,\"ymax\":497,\"xmax\":309},\"frase_en\":\"The floor lamp gives a warm light.\",\"frase_es\":\"La lámpara de pie da una luz cálida.\"},{\"id_local\":\"obj_5\",\"nombre_en\":\"cushion\",\"nombre_es\":\"cojín\",\"recuadro\":{\"ymin\":586,\"xmin\":118,\"ymax\":750,\"xmax\":296},\"frase_en\":\"There is a yellow cushion on the sofa.\",\"frase_es\":\"Hay un cojín amarillo en el sofá.\"}],\"actividades\":[{\"id_local\":\"act_1\",\"objetos_relacionados\":[\"obj_2\"],\"pregunta\":\"What object is displaying a scenic image on the wall?\",\"opciones\":[{\"opcion_id\":\"A\",\"texto\":\"Television\"},{\"opcion_id\":\"B\",\"texto\":\"Lamp\"},{\"opcion_id\":\"C\",\"texto\":\"Sofa\"}],\"opcion_correcta_id\":\"A\",\"explicacion\":\"'Television' significa televisor, que es el dispositivo que muestra imágenes en la pared.\"},{\"id_local\":\"act_2\",\"objetos_relacionados\":[\"obj_5\",\"obj_1\"],\"pregunta\":\"Where is the yellow cushion placed?\",\"opciones\":[{\"opcion_id\":\"A\",\"texto\":\"Under the table\"},{\"opcion_id\":\"B\",\"texto\":\"On the sofa\"},{\"opcion_id\":\"C\",\"texto\":\"Behind the television\"}],\"opcion_correcta_id\":\"B\",\"explicacion\":\"'On the sofa' significa 'en el sofá', donde se ubica el cojín amarillo.\"}]}",
+      "modelo_version_reportada": "gemini-3.6-flash",
+      "duracion_segundos": 10.884432099999685
+    }
+  ],
+  "imagen_preparada_sha256": "db93484db9cf9fba9bc1406b6d8c4a1c1142561a25b873ad0b49231941ae7afb",
+  "fin_utc": "2026-12-01T22:09:18.696411+00:00"
+}

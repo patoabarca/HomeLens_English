@@ -1,0 +1,161 @@
+{
+  "run_id": "eval30_gemini36_main_5da9b83_real_v2",
+  "image_id": "cvat_evaluacion_sintetica_lucas_v1_23",
+  "sha256": "d3403d282452170f8ee19be77a66be83fd020ff96203c1dc75b71bcd5b225e4a",
+  "origen": "sintetica",
+  "modo": "real",
+  "conjunto": "evaluacion_final",
+  "config_sha256": "c485c5ced88d6be161e92627a491f82bba22aff01b7efb47d9733225da8b1f9f",
+  "modelo": "gemini-3.6-flash",
+  "prompt_sha256": "d94823281f279fc36402c35e6797182b3694de47e2e4d32750997c4ddff829d7",
+  "schema_version": 1,
+  "schema_sha256": "1b8cf05c163ef4c705754cbb5d40083eeb70ce753761e0ab97333f9e53fdfd41",
+  "intento": 1,
+  "inicio_utc": "2026-12-01T22:07:39.723019+00:00",
+  "estado": "valida",
+  "duracion_segundos": 11.528332499998214,
+  "respuesta": {
+    "estado": "UTILIZABLE",
+    "objetos": [
+      {
+        "id_local": "obj_1",
+        "nombre_en": "monitor",
+        "nombre_es": "monitor",
+        "recuadro": {
+          "ymin": 370,
+          "xmin": 220,
+          "ymax": 630,
+          "xmax": 410
+        },
+        "frase_en": "The monitor is on the desk.",
+        "frase_es": "El monitor está sobre el escritorio."
+      },
+      {
+        "id_local": "obj_2",
+        "nombre_en": "chair",
+        "nombre_es": "silla",
+        "recuadro": {
+          "ymin": 498,
+          "xmin": 381,
+          "ymax": 1000,
+          "xmax": 646
+        },
+        "frase_en": "I sit on a comfortable chair to work.",
+        "frase_es": "Me siento en una silla cómoda para trabajar."
+      },
+      {
+        "id_local": "obj_3",
+        "nombre_en": "lamp",
+        "nombre_es": "lámpara",
+        "recuadro": {
+          "ymin": 315,
+          "xmin": 0,
+          "ymax": 747,
+          "xmax": 186
+        },
+        "frase_en": "The desk lamp gives warm light.",
+        "frase_es": "La lámpara de escritorio da una luz cálida."
+      },
+      {
+        "id_local": "obj_4",
+        "nombre_en": "plant",
+        "nombre_es": "planta",
+        "recuadro": {
+          "ymin": 0,
+          "xmin": 93,
+          "ymax": 318,
+          "xmax": 290
+        },
+        "frase_en": "There is a green plant on the shelf.",
+        "frase_es": "Hay una planta verde en el estante."
+      },
+      {
+        "id_local": "obj_5",
+        "nombre_en": "cushion",
+        "nombre_es": "cojín",
+        "recuadro": {
+          "ymin": 622,
+          "xmin": 848,
+          "ymax": 796,
+          "xmax": 1000
+        },
+        "frase_en": "The striped cushion is on the sofa.",
+        "frase_es": "El cojín de rayas está en el sofá."
+      }
+    ],
+    "actividades": [
+      {
+        "id_local": "act_1",
+        "objetos_relacionados": [
+          "obj_2"
+        ],
+        "pregunta": "¿Cómo se dice 'silla' en inglés?",
+        "opciones": [
+          {
+            "opcion_id": "A",
+            "texto": "Chair"
+          },
+          {
+            "opcion_id": "B",
+            "texto": "Desk"
+          },
+          {
+            "opcion_id": "C",
+            "texto": "Shelf"
+          }
+        ],
+        "opcion_correcta_id": "A",
+        "explicacion": "'Chair' es la palabra en inglés para silla."
+      },
+      {
+        "id_local": "act_2",
+        "objetos_relacionados": [
+          "obj_3"
+        ],
+        "pregunta": "¿Qué objeto proporciona luz sobre la mesa de trabajo?",
+        "opciones": [
+          {
+            "opcion_id": "A",
+            "texto": "Cushion"
+          },
+          {
+            "opcion_id": "B",
+            "texto": "Lamp"
+          },
+          {
+            "opcion_id": "C",
+            "texto": "Plant"
+          }
+        ],
+        "opcion_correcta_id": "B",
+        "explicacion": "'Lamp' significa lámpara en inglés y sirve para iluminar."
+      }
+    ]
+  },
+  "error_codigo": null,
+  "llamadas": [
+    {
+      "inicio_utc": "2026-12-01T22:07:40.808392+00:00",
+      "configuracion_enviada": {
+        "http_options": {
+          "timeout": 60000
+        },
+        "temperature": 0.2,
+        "response_mime_type": "application/json"
+      },
+      "estado": "recibida",
+      "tokens": {
+        "prompt_token_count": 1916,
+        "candidates_token_count": 605,
+        "total_token_count": 3474,
+        "thoughts_token_count": 953,
+        "cached_content_token_count": null
+      },
+      "respuesta_texto": "{\"estado\":\"UTILIZABLE\",\"objetos\":[{\"id_local\":\"obj_1\",\"nombre_en\":\"monitor\",\"nombre_es\":\"monitor\",\"recuadro\":{\"ymin\":370,\"xmin\":220,\"ymax\":630,\"xmax\":410},\"frase_en\":\"The monitor is on the desk.\",\"frase_es\":\"El monitor está sobre el escritorio.\"},{\"id_local\":\"obj_2\",\"nombre_en\":\"chair\",\"nombre_es\":\"silla\",\"recuadro\":{\"ymin\":498,\"xmin\":381,\"ymax\":1000,\"xmax\":646},\"frase_en\":\"I sit on a comfortable chair to work.\",\"frase_es\":\"Me siento en una silla cómoda para trabajar.\"},{\"id_local\":\"obj_3\",\"nombre_en\":\"lamp\",\"nombre_es\":\"lámpara\",\"recuadro\":{\"ymin\":315,\"xmin\":0,\"ymax\":747,\"xmax\":186},\"frase_en\":\"The desk lamp gives warm light.\",\"frase_es\":\"La lámpara de escritorio da una luz cálida.\"},{\"id_local\":\"obj_4\",\"nombre_en\":\"plant\",\"nombre_es\":\"planta\",\"recuadro\":{\"ymin\":0,\"xmin\":93,\"ymax\":318,\"xmax\":290},\"frase_en\":\"There is a green plant on the shelf.\",\"frase_es\":\"Hay una planta verde en el estante.\"},{\"id_local\":\"obj_5\",\"nombre_en\":\"cushion\",\"nombre_es\":\"cojín\",\"recuadro\":{\"ymin\":622,\"xmin\":848,\"ymax\":796,\"xmax\":1000},\"frase_en\":\"The striped cushion is on the sofa.\",\"frase_es\":\"El cojín de rayas está en el sofá.\"}],\"actividades\":[{\"id_local\":\"act_1\",\"objetos_relacionados\":[\"obj_2\"],\"pregunta\":\"¿Cómo se dice 'silla' en inglés?\",\"opciones\":[{\"opcion_id\":\"A\",\"texto\":\"Chair\"},{\"opcion_id\":\"B\",\"texto\":\"Desk\"},{\"opcion_id\":\"C\",\"texto\":\"Shelf\"}],\"opcion_correcta_id\":\"A\",\"explicacion\":\"'Chair' es la palabra en inglés para silla.\"},{\"id_local\":\"act_2\",\"objetos_relacionados\":[\"obj_3\"],\"pregunta\":\"¿Qué objeto proporciona luz sobre la mesa de trabajo?\",\"opciones\":[{\"opcion_id\":\"A\",\"texto\":\"Cushion\"},{\"opcion_id\":\"B\",\"texto\":\"Lamp\"},{\"opcion_id\":\"C\",\"texto\":\"Plant\"}],\"opcion_correcta_id\":\"B\",\"explicacion\":\"'Lamp' significa lámpara en inglés y sirve para iluminar.\"}]}",
+      "modelo_version_reportada": "gemini-3.6-flash",
+      "duracion_segundos": 11.526421200000186
+    }
+  ],
+  "imagen_preparada_sha256": "3b326ecc0e7226b3a0152509c15ece4a807bc5c99d16e899485bb9398e942bed",
+  "fin_utc": "2026-12-01T22:07:52.335409+00:00"
+}

@@ -1,0 +1,161 @@
+{
+  "run_id": "eval30_gemini36_main_5da9b83_real_v2",
+  "image_id": "cvat_evaluacion_sintetica_lucas_v1_7",
+  "sha256": "b058d47c49d5efd6f5ff16187dd0c6253d38cc8642008f71aca29ac21d4e7f96",
+  "origen": "sintetica",
+  "modo": "real",
+  "conjunto": "evaluacion_final",
+  "config_sha256": "c485c5ced88d6be161e92627a491f82bba22aff01b7efb47d9733225da8b1f9f",
+  "modelo": "gemini-3.6-flash",
+  "prompt_sha256": "d94823281f279fc36402c35e6797182b3694de47e2e4d32750997c4ddff829d7",
+  "schema_version": 1,
+  "schema_sha256": "1b8cf05c163ef4c705754cbb5d40083eeb70ce753761e0ab97333f9e53fdfd41",
+  "intento": 1,
+  "inicio_utc": "2026-12-01T22:03:50.269860+00:00",
+  "estado": "valida",
+  "duracion_segundos": 13.032503200000065,
+  "respuesta": {
+    "estado": "UTILIZABLE",
+    "objetos": [
+      {
+        "id_local": "obj_1",
+        "nombre_en": "refrigerator",
+        "nombre_es": "refrigerador",
+        "recuadro": {
+          "ymin": 142,
+          "xmin": 0,
+          "ymax": 715,
+          "xmax": 281
+        },
+        "frase_en": "The refrigerator keeps the food cold.",
+        "frase_es": "El refrigerador mantiene la comida fría."
+      },
+      {
+        "id_local": "obj_2",
+        "nombre_en": "mug",
+        "nombre_es": "taza",
+        "recuadro": {
+          "ymin": 796,
+          "xmin": 226,
+          "ymax": 953,
+          "xmax": 338
+        },
+        "frase_en": "There is a mug on the wooden table.",
+        "frase_es": "Hay una taza sobre la mesa de madera."
+      },
+      {
+        "id_local": "obj_3",
+        "nombre_en": "kettle",
+        "nombre_es": "tetera",
+        "recuadro": {
+          "ymin": 398,
+          "xmin": 386,
+          "ymax": 484,
+          "xmax": 447
+        },
+        "frase_en": "The kettle is on top of the stove.",
+        "frase_es": "La tetera está sobre la estufa."
+      },
+      {
+        "id_local": "obj_4",
+        "nombre_en": "plant",
+        "nombre_es": "planta",
+        "recuadro": {
+          "ymin": 0,
+          "xmin": 39,
+          "ymax": 617,
+          "xmax": 273
+        },
+        "frase_en": "The green plant is on top of the refrigerator.",
+        "frase_es": "La planta verde está encima del refrigerador."
+      },
+      {
+        "id_local": "obj_5",
+        "nombre_en": "table",
+        "nombre_es": "mesa",
+        "recuadro": {
+          "ymin": 672,
+          "xmin": 0,
+          "ymax": 1000,
+          "xmax": 565
+        },
+        "frase_en": "The wooden table is in the kitchen.",
+        "frase_es": "La mesa de madera está en la cocina."
+      }
+    ],
+    "actividades": [
+      {
+        "id_local": "act_1",
+        "objetos_relacionados": [
+          "obj_2"
+        ],
+        "pregunta": "What is on the wooden table in the foreground?",
+        "opciones": [
+          {
+            "opcion_id": "A",
+            "texto": "A mug"
+          },
+          {
+            "opcion_id": "B",
+            "texto": "A shoe"
+          },
+          {
+            "opcion_id": "C",
+            "texto": "A clock"
+          }
+        ],
+        "opcion_correcta_id": "A",
+        "explicacion": "'Mug' significa taza. En primer plano, sobre la mesa de madera, hay una taza con diseños azules."
+      },
+      {
+        "id_local": "act_2",
+        "objetos_relacionados": [
+          "obj_3"
+        ],
+        "pregunta": "Where is the kettle located?",
+        "opciones": [
+          {
+            "opcion_id": "A",
+            "texto": "Under the chair"
+          },
+          {
+            "opcion_id": "B",
+            "texto": "On the stove"
+          },
+          {
+            "opcion_id": "C",
+            "texto": "Inside the refrigerator"
+          }
+        ],
+        "opcion_correcta_id": "B",
+        "explicacion": "'Kettle' significa tetera y en la imagen está colocada sobre la estufa ('on the stove')."
+      }
+    ]
+  },
+  "error_codigo": null,
+  "llamadas": [
+    {
+      "inicio_utc": "2026-12-01T22:03:51.645614+00:00",
+      "configuracion_enviada": {
+        "http_options": {
+          "timeout": 60000
+        },
+        "temperature": 0.2,
+        "response_mime_type": "application/json"
+      },
+      "estado": "recibida",
+      "tokens": {
+        "prompt_token_count": 1916,
+        "candidates_token_count": 625,
+        "total_token_count": 3813,
+        "thoughts_token_count": 1272,
+        "cached_content_token_count": null
+      },
+      "respuesta_texto": "{\"estado\":\"UTILIZABLE\",\"objetos\":[{\"id_local\":\"obj_1\",\"nombre_en\":\"refrigerator\",\"nombre_es\":\"refrigerador\",\"recuadro\":{\"ymin\":142,\"xmin\":0,\"ymax\":715,\"xmax\":281},\"frase_en\":\"The refrigerator keeps the food cold.\",\"frase_es\":\"El refrigerador mantiene la comida fría.\"},{\"id_local\":\"obj_2\",\"nombre_en\":\"mug\",\"nombre_es\":\"taza\",\"recuadro\":{\"ymin\":796,\"xmin\":226,\"ymax\":953,\"xmax\":338},\"frase_en\":\"There is a mug on the wooden table.\",\"frase_es\":\"Hay una taza sobre la mesa de madera.\"},{\"id_local\":\"obj_3\",\"nombre_en\":\"kettle\",\"nombre_es\":\"tetera\",\"recuadro\":{\"ymin\":398,\"xmin\":386,\"ymax\":484,\"xmax\":447},\"frase_en\":\"The kettle is on top of the stove.\",\"frase_es\":\"La tetera está sobre la estufa.\"},{\"id_local\":\"obj_4\",\"nombre_en\":\"plant\",\"nombre_es\":\"planta\",\"recuadro\":{\"ymin\":0,\"xmin\":39,\"ymax\":617,\"xmax\":273},\"frase_en\":\"The green plant is on top of the refrigerator.\",\"frase_es\":\"La planta verde está encima del refrigerador.\"},{\"id_local\":\"obj_5\",\"nombre_en\":\"table\",\"nombre_es\":\"mesa\",\"recuadro\":{\"ymin\":672,\"xmin\":0,\"ymax\":1000,\"xmax\":565},\"frase_en\":\"The wooden table is in the kitchen.\",\"frase_es\":\"La mesa de madera está en la cocina.\"}],\"actividades\":[{\"id_local\":\"act_1\",\"objetos_relacionados\":[\"obj_2\"],\"pregunta\":\"What is on the wooden table in the foreground?\",\"opciones\":[{\"opcion_id\":\"A\",\"texto\":\"A mug\"},{\"opcion_id\":\"B\",\"texto\":\"A shoe\"},{\"opcion_id\":\"C\",\"texto\":\"A clock\"}],\"opcion_correcta_id\":\"A\",\"explicacion\":\"'Mug' significa taza. En primer plano, sobre la mesa de madera, hay una taza con diseños azules.\"},{\"id_local\":\"act_2\",\"objetos_relacionados\":[\"obj_3\"],\"pregunta\":\"Where is the kettle located?\",\"opciones\":[{\"opcion_id\":\"A\",\"texto\":\"Under the chair\"},{\"opcion_id\":\"B\",\"texto\":\"On the stove\"},{\"opcion_id\":\"C\",\"texto\":\"Inside the refrigerator\"}],\"opcion_correcta_id\":\"B\",\"explicacion\":\"'Kettle' significa tetera y en la imagen está colocada sobre la estufa ('on the stove').\"}]}",
+      "modelo_version_reportada": "gemini-3.6-flash",
+      "duracion_segundos": 13.029863200001273
+    }
+  ],
+  "imagen_preparada_sha256": "e6bf0053a71d031a47561689632489675b2e9c4bee7042b22574a96f7af1b23e",
+  "fin_utc": "2026-12-01T22:04:04.675989+00:00"
+}

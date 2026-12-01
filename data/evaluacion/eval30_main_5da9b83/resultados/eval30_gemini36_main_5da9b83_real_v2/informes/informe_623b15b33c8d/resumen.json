@@ -1,0 +1,108 @@
+{
+  "run_id": "eval30_gemini36_main_5da9b83_real_v2",
+  "modo": "real",
+  "conjunto": "evaluacion_final",
+  "generado_utc": "2026-12-01T22:40:34.207873+00:00",
+  "advertencia": null,
+  "fotografias_dataset": 30,
+  "fotografias_con_intento": 30,
+  "respuestas_validas": 30,
+  "fallidas": 0,
+  "en_curso": 0,
+  "no_ejecutadas": 0,
+  "referencias_en_respuestas_validas": 541,
+  "alcance": "Reconocimiento/IoU: respuestas válidas. Cobertura: todas las referencias CVAT de esas fotos. Máximo 5 predicciones/foto. Lingüística: sólo criterios revisados.",
+  "metricas": {
+    "detecciones": 150,
+    "pendientes_identificacion": 29,
+    "precision_revisadas": {
+      "numerador": 121,
+      "denominador": 121,
+      "valor": 1.0
+    },
+    "fraccion_confirmada_total": {
+      "numerador": 121,
+      "denominador": 150,
+      "valor": 0.8066666666666666
+    },
+    "cobertura_referencias": {
+      "numerador": 121,
+      "denominador": 541,
+      "valor": 0.22365988909426987
+    },
+    "iou": {
+      "promedio": 0.8050894523660873,
+      "emparejados": 121,
+      "suma": 97.41582373629656,
+      "al_menos_050": 111
+    },
+    "deteccion_localizacion_revisadas": {
+      "numerador": 111,
+      "denominador": 121,
+      "valor": 0.9173553719008265
+    },
+    "sin_emparejar": 29,
+    "traduccion": {
+      "numerador": 0,
+      "denominador": 0,
+      "valor": null,
+      "pendientes": 150
+    },
+    "gramatica_en": {
+      "numerador": 0,
+      "denominador": 0,
+      "valor": null,
+      "pendientes": 150
+    },
+    "pertinencia_en": {
+      "numerador": 0,
+      "denominador": 0,
+      "valor": null,
+      "pendientes": 150
+    },
+    "gramatica_es": {
+      "numerador": 0,
+      "denominador": 0,
+      "valor": null,
+      "pendientes": 150
+    },
+    "pertinencia_es": {
+      "numerador": 0,
+      "denominador": 0,
+      "valor": null,
+      "pendientes": 150
+    }
+  },
+  "tiempos_ultimo_intento": {
+    "exitosas": {
+      "cantidad": 30,
+      "promedio": 12.876990639999834,
+      "mediana": 12.201898850000362,
+      "minimo": 9.186283199996979,
+      "maximo": 24.924987399997917
+    },
+    "fallidas": {
+      "cantidad": 0,
+      "promedio": null,
+      "mediana": null,
+      "minimo": null,
+      "maximo": null
+    }
+  },
+  "tiempos_todos_intentos": {
+    "exitosas": {
+      "cantidad": 30,
+      "promedio": 12.876990639999834,
+      "mediana": 12.201898850000362,
+      "minimo": 9.186283199996979,
+      "maximo": 24.924987399997917
+    },
+    "fallidas": {
+      "cantidad": 0,
+      "promedio": null,
+      "mediana": null,
+      "minimo": null,
+      "maximo": null
+    }
+  }
+}

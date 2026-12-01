@@ -1,0 +1,225 @@
+{
+  "fecha_utc": "2026-12-01T21:53:19.236539+00:00",
+  "configuracion": {
+    "modo": "real",
+    "modelo": "gemini-3.6-flash",
+    "prompt_sha256": "d94823281f279fc36402c35e6797182b3694de47e2e4d32750997c4ddff829d7",
+    "schema_version": 1,
+    "schema_sha256": "1b8cf05c163ef4c705754cbb5d40083eeb70ce753761e0ab97333f9e53fdfd41",
+    "generacion": {
+      "response_mime_type": "application/json",
+      "temperatura_enviada": true,
+      "temperature": 0.2,
+      "otros_parametros": "No fijados por HomeLens; defaults del proveedor/SDK",
+      "razonamiento": {
+        "nivel_predeterminado_documentado": "medium",
+        "origen": "predeterminado_proveedor",
+        "configuracion_enviada": false
+      }
+    },
+    "timeout_segundos": 60.0,
+    "max_reintentos": 0,
+    "preparacion": {
+      "max_bytes": 10000000,
+      "max_dimension_px": 1280
+    },
+    "criterios": "a3-v1",
+    "iou_umbral": 0.5,
+    "sinonimos": {
+      "sofa": [
+        "sofa",
+        "couch",
+        "settee"
+      ],
+      "television": [
+        "television",
+        "tv",
+        "television set"
+      ],
+      "refrigerator": [
+        "refrigerator",
+        "fridge"
+      ],
+      "cabinet": [
+        "cabinet",
+        "cupboard"
+      ],
+      "drapes": [
+        "drapes",
+        "curtain",
+        "curtains"
+      ],
+      "rug": [
+        "rug",
+        "carpet"
+      ],
+      "lamp": [
+        "lamp",
+        "light fixture"
+      ],
+      "chair": [
+        "chair",
+        "chairs"
+      ],
+      "picture": [
+        "picture",
+        "painting",
+        "framed picture"
+      ],
+      "plant": [
+        "plant",
+        "potted plant",
+        "houseplant"
+      ],
+      "cushion": [
+        "cushion",
+        "throw pillow"
+      ]
+    },
+    "fuentes_sha256": {
+      "homelens/analisis.py": "392e80438bb128823de6bb24d14e017f4eba98e36c98b89aeef4ba0251eef273",
+      "homelens/config.py": "c1b182888336df64cfbb33cef9abade33b5cd0983dc25c9b22475a3ffc73737d",
+      "homelens/esquemas_ia.py": "eb0498e0652cec62debdbea24131df91583087fbd5d087e9fc1eae397bc11398",
+      "homelens/imagenes.py": "83148fdf8c5e251e22ee7d87979d2f14e0f9e29e3ae7b96850c618905e862efd",
+      "homelens/integraciones/gemini.py": "553536eba77e1b74af2d9c0bb8ea17ba4e285dd4079455f02ef5c23b56452a9f",
+      "homelens/modelos.py": "6e5fa0684a242474bc8f54c87ef2e7ba34d78df3764c86d3f4444fb2f4d88b61",
+      "scripts/evaluacion/dataset_experimento.py": "4f6d05777bdd6ef575f5b25a93ef97979a23ef26143a73d655b3ad9ea7d18726",
+      "scripts/evaluacion/ejecutar_experimento.py": "3fa44da49d3a41a07abf4dc39afbe3f30e9902edf032aee9afda5968a48ef50c",
+      "scripts/evaluacion/evaluacion_common.py": "d9e52ec371403f61b7ddf9a4de4403ee8317a44b9ea1280876f963680b75bbd1",
+      "scripts/evaluacion/informe_metricas.py": "1e05337d9a5fd5c9521b70088941b8baa66507bb2c654d165e9529d2bf9b8428",
+      "scripts/evaluacion/metricas.py": "d1c0e8dcc3ca98d88c87315d076cecc8b48b280eb095878019743b9cddc389e1"
+    },
+    "versiones": {
+      "google-genai": "2.28.0",
+      "pydantic": "2.13.5",
+      "Pillow": "13.0.0"
+    },
+    "fixture_sha256": null
+  },
+  "config_sha256": "c485c5ced88d6be161e92627a491f82bba22aff01b7efb47d9733225da8b1f9f",
+  "manifest_sha256": "d3a413b34c0f4121241e28c292180e62e241b6fe3adf9a3bebb3ddc95712e8d7",
+  "piloto": {
+    "version": 1,
+    "conjunto": "piloto",
+    "root": "data\\evaluacion\\cvat\\pilotos\\piloto_v1",
+    "fotos_root": "data\\evaluacion\\cvat\\fotografias_originales\\piloto_v1",
+    "archivos_a1": {
+      "candidatos.csv": "60c2ae76743f143988464c7271b208e597281b76c02b414a5683c65b26c01ca2",
+      "anotaciones.csv": "599f9338bfbe2d69190dbbd3b52f75bab9aa2600c845e4c0b26e94b63eb8674c",
+      "imagenes_normalizadas.json": "3e33cea994612120ea9eb225ec417cffb54e0fff844631cc6d501f7e13542ee4",
+      "procedencia.json": "0cca9fcee7d9481fd6528447387a1db5cde5b89626668ae8cdc5cf3972f64339",
+      "seleccion.csv": "839c72c9cbb2867653e0b99c5309567e75a33e04e6a7f4c8fcbcd875cced2e5a"
+    },
+    "imagenes": [
+      {
+        "image_id": "cvat_piloto_v1_1",
+        "sha256": "045871c99c52506d1b3912a4dc0922dc4b1db19ac13c8341f0f1d1b8920a5569",
+        "origen": "sintetica",
+        "permisos": "pendiente",
+        "exhaustiva": false,
+        "herramienta_generacion": "ChatGPT (OpenAI)",
+        "observaciones_procedencia": [
+          {
+            "tipo": "marca_visible_requiere_revision",
+            "texto_visible": "World Colors at Home",
+            "estado_revision": "pendiente",
+            "nota": "Se documenta únicamente el texto visible. No se confirma que sea una marca real, su titularidad ni una autorización de uso.",
+            "primera_prueba": "Excluida; se utilizará Cocina"
+          }
+        ]
+      },
+      {
+        "image_id": "cvat_piloto_v1_2",
+        "sha256": "c926b1c45291d11613fc50e54fa004ba594c67b05b778beb7b900524f2c6553d",
+        "origen": "sintetica",
+        "permisos": "confirmados",
+        "exhaustiva": false,
+        "herramienta_generacion": "ChatGPT (OpenAI)",
+        "responsable_generacion": "Equipo de HomeLens English",
+        "fotografias_terceros_como_referencia": false,
+        "autorizacion_uso": {
+          "fuente": "Autorización explícita del equipo en esta conversación",
+          "herramienta_generacion_confirmada": "ChatGPT (OpenAI)",
+          "finalidad": "Evaluación académica de HomeLens English",
+          "envio_a_API_Gemini": true,
+          "conservacion_resultados": true,
+          "alcance_ejecucion": "Una prueba real, únicamente Cocina, con gemini-3.6-flash y cero reintentos"
+        }
+      },
+      {
+        "image_id": "cvat_piloto_v1_3",
+        "sha256": "bb8cd499b0ed356649346fbb0b35b04f6a9e70f422becde583314854aa4b5f42",
+        "origen": "sintetica",
+        "permisos": "pendiente",
+        "exhaustiva": false,
+        "herramienta_generacion": "ChatGPT (OpenAI)"
+      },
+      {
+        "image_id": "cvat_piloto_v1_4",
+        "sha256": "887302d72280ea47ad21fa66f3b6336dbf2347745f1d86e58876740228027738",
+        "origen": "sintetica",
+        "permisos": "pendiente",
+        "exhaustiva": false,
+        "herramienta_generacion": "ChatGPT (OpenAI)"
+      },
+      {
+        "image_id": "cvat_piloto_v1_5",
+        "sha256": "487667789012b9978ee2888e126d755b0dec8498b237cfe458a990e35d888172",
+        "origen": "sintetica",
+        "permisos": "pendiente",
+        "exhaustiva": false,
+        "herramienta_generacion": "ChatGPT (OpenAI)"
+      }
+    ],
+    "finalidad": "Evaluación académica de HomeLens English",
+    "procedencia_generacion": {
+      "aplica_a": "Las cinco imágenes sintéticas del piloto",
+      "herramienta": "ChatGPT (OpenAI)",
+      "confirmado_por": "Declaración del equipo en esta conversación",
+      "responsable_generacion": null,
+      "fecha_generacion": null,
+      "version_modelo": null,
+      "materiales_referencia": null,
+      "nota_datos_desconocidos": "Los valores null representan información no proporcionada; no significan ausencia de materiales de referencia."
+    },
+    "fundamento_uso": {
+      "fuente": "Términos de uso de OpenAI",
+      "url": "https://openai.com/policies/terms-of-use/",
+      "secciones": [
+        "Content — Ownership of content",
+        "Content — Your content",
+        "Content — Similarity of content"
+      ],
+      "vigencia_de_la_fuente_consultada": "2026-01-01",
+      "fecha_consulta_documental": "2026-10-31",
+      "resumen": "Entre el usuario y OpenAI, y en la medida permitida por la ley aplicable, el usuario conserva sus derechos sobre las entradas y es propietario de los resultados. OpenAI le cede los derechos que pudiera tener sobre esos resultados.",
+      "limites": "La cesión no incluye resultados de otros usuarios ni contenido de terceros. El usuario debe contar con los derechos y permisos necesarios para las entradas.",
+      "aplicabilidad_a_la_generacion_concreta": "Pendiente de confirmar responsable/cuenta de generación y condiciones aplicables; la fecha de generación no se conoce.",
+      "estado": "Cocina autorizada expresamente por el equipo; las otras cuatro imágenes continúan pendientes"
+    },
+    "primera_prueba_planificada": {
+      "image_id": "cvat_piloto_v1_2",
+      "nombre": "Cocina",
+      "modelo": "gemini-3.6-flash",
+      "limite_imagenes": 1,
+      "max_reintentos": 0,
+      "estado": "ejecutada_fallida_TLS_sin_reintentos",
+      "autorizacion_API": "Autorización explícita del usuario para una única prueba real de Cocina, sin reintentos",
+      "imagenes_excluidas": [
+        "cvat_piloto_v1_1",
+        "cvat_piloto_v1_3",
+        "cvat_piloto_v1_4",
+        "cvat_piloto_v1_5"
+      ],
+      "nota": "Plan descriptivo; el ejecutor requiere selección explícita por argumentos.",
+      "run_id": "gemini36_piloto_cocina_una_v1",
+      "validacion_permisos": "A2 valida sólo la imagen seleccionada; las demás permanecen excluidas y pendientes",
+      "intentos_realizados": 1,
+      "reintentos_realizados": 0,
+      "resultado": "Sin respuesta HTTP/JSON; error de validación de certificados TLS",
+      "registro_resultados": "data/evaluacion/resultados/gemini36_piloto_cocina_una_v1",
+      "siguiente_ejecucion": "No autorizada; cualquier nuevo intento requiere nueva autorización explícita"
+    }
+  },
+  "nota": "ConfiguraciÃ³n fijada antes de consultar las fotografÃ­as finales; no implica resultados medidos."
+}

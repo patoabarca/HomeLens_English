@@ -1,0 +1,161 @@
+{
+  "run_id": "eval30_gemini36_main_5da9b83_real_v2",
+  "image_id": "cvat_evaluacion_sintetica_lucas_v1_10",
+  "sha256": "3ed5439fa43726162be76a3a44dfc835efded999444f630374d8b85150655ff6",
+  "origen": "sintetica",
+  "modo": "real",
+  "conjunto": "evaluacion_final",
+  "config_sha256": "c485c5ced88d6be161e92627a491f82bba22aff01b7efb47d9733225da8b1f9f",
+  "modelo": "gemini-3.6-flash",
+  "prompt_sha256": "d94823281f279fc36402c35e6797182b3694de47e2e4d32750997c4ddff829d7",
+  "schema_version": 1,
+  "schema_sha256": "1b8cf05c163ef4c705754cbb5d40083eeb70ce753761e0ab97333f9e53fdfd41",
+  "intento": 1,
+  "inicio_utc": "2026-12-01T22:04:31.962272+00:00",
+  "estado": "valida",
+  "duracion_segundos": 12.4633974999997,
+  "respuesta": {
+    "estado": "UTILIZABLE",
+    "objetos": [
+      {
+        "id_local": "obj_1",
+        "nombre_en": "refrigerator",
+        "nombre_es": "refrigerador",
+        "recuadro": {
+          "ymin": 100,
+          "xmin": 0,
+          "ymax": 995,
+          "xmax": 290
+        },
+        "frase_en": "The food is inside the refrigerator.",
+        "frase_es": "La comida está dentro del refrigerador."
+      },
+      {
+        "id_local": "obj_2",
+        "nombre_en": "kettle",
+        "nombre_es": "tetera",
+        "recuadro": {
+          "ymin": 404,
+          "xmin": 396,
+          "ymax": 488,
+          "xmax": 453
+        },
+        "frase_en": "The kettle is on the stove.",
+        "frase_es": "La tetera está sobre la estufa."
+      },
+      {
+        "id_local": "obj_3",
+        "nombre_en": "bananas",
+        "nombre_es": "plátanos",
+        "recuadro": {
+          "ymin": 837,
+          "xmin": 672,
+          "ymax": 953,
+          "xmax": 836
+        },
+        "frase_en": "There are yellow bananas in the bowl.",
+        "frase_es": "Hay plátanos amarillos en el tazón."
+      },
+      {
+        "id_local": "obj_4",
+        "nombre_en": "table",
+        "nombre_es": "mesa",
+        "recuadro": {
+          "ymin": 721,
+          "xmin": 269,
+          "ymax": 1000,
+          "xmax": 1000
+        },
+        "frase_en": "We eat dinner at the wooden table.",
+        "frase_es": "Comemos la cena en la mesa de madera."
+      },
+      {
+        "id_local": "obj_5",
+        "nombre_en": "chair",
+        "nombre_es": "silla",
+        "recuadro": {
+          "ymin": 609,
+          "xmin": 755,
+          "ymax": 836,
+          "xmax": 966
+        },
+        "frase_en": "This chair is made of wood.",
+        "frase_es": "Esta silla está hecha de madera."
+      }
+    ],
+    "actividades": [
+      {
+        "id_local": "act_1",
+        "objetos_relacionados": [
+          "obj_1"
+        ],
+        "pregunta": "¿Qué objeto se utiliza para mantener los alimentos fríos?",
+        "opciones": [
+          {
+            "opcion_id": "A",
+            "texto": "Kettle"
+          },
+          {
+            "opcion_id": "B",
+            "texto": "Refrigerator"
+          },
+          {
+            "opcion_id": "C",
+            "texto": "Chair"
+          }
+        ],
+        "opcion_correcta_id": "B",
+        "explicacion": "'Refrigerator' significa refrigerador o nevera en inglés, donde guardamos los alimentos fríos."
+      },
+      {
+        "id_local": "act_2",
+        "objetos_relacionados": [
+          "obj_3"
+        ],
+        "pregunta": "¿Cómo se dice 'plátanos' en inglés?",
+        "opciones": [
+          {
+            "opcion_id": "A",
+            "texto": "Bananas"
+          },
+          {
+            "opcion_id": "B",
+            "texto": "Apples"
+          },
+          {
+            "opcion_id": "C",
+            "texto": "Oranges"
+          }
+        ],
+        "opcion_correcta_id": "A",
+        "explicacion": "La palabra en inglés para plátanos o bananas es 'bananas'."
+      }
+    ]
+  },
+  "error_codigo": null,
+  "llamadas": [
+    {
+      "inicio_utc": "2026-12-01T22:04:33.327975+00:00",
+      "configuracion_enviada": {
+        "http_options": {
+          "timeout": 60000
+        },
+        "temperature": 0.2,
+        "response_mime_type": "application/json"
+      },
+      "estado": "recibida",
+      "tokens": {
+        "prompt_token_count": 1916,
+        "candidates_token_count": 618,
+        "total_token_count": 3673,
+        "thoughts_token_count": 1139,
+        "cached_content_token_count": null
+      },
+      "respuesta_texto": "{\"estado\":\"UTILIZABLE\",\"objetos\":[{\"id_local\":\"obj_1\",\"nombre_en\":\"refrigerator\",\"nombre_es\":\"refrigerador\",\"recuadro\":{\"ymin\":100,\"xmin\":0,\"ymax\":995,\"xmax\":290},\"frase_en\":\"The food is inside the refrigerator.\",\"frase_es\":\"La comida está dentro del refrigerador.\"},{\"id_local\":\"obj_2\",\"nombre_en\":\"kettle\",\"nombre_es\":\"tetera\",\"recuadro\":{\"ymin\":404,\"xmin\":396,\"ymax\":488,\"xmax\":453},\"frase_en\":\"The kettle is on the stove.\",\"frase_es\":\"La tetera está sobre la estufa.\"},{\"id_local\":\"obj_3\",\"nombre_en\":\"bananas\",\"nombre_es\":\"plátanos\",\"recuadro\":{\"ymin\":837,\"xmin\":672,\"ymax\":953,\"xmax\":836},\"frase_en\":\"There are yellow bananas in the bowl.\",\"frase_es\":\"Hay plátanos amarillos en el tazón.\"},{\"id_local\":\"obj_4\",\"nombre_en\":\"table\",\"nombre_es\":\"mesa\",\"recuadro\":{\"ymin\":721,\"xmin\":269,\"ymax\":1000,\"xmax\":1000},\"frase_en\":\"We eat dinner at the wooden table.\",\"frase_es\":\"Comemos la cena en la mesa de madera.\"},{\"id_local\":\"obj_5\",\"nombre_en\":\"chair\",\"nombre_es\":\"silla\",\"recuadro\":{\"ymin\":609,\"xmin\":755,\"ymax\":836,\"xmax\":966},\"frase_en\":\"This chair is made of wood.\",\"frase_es\":\"Esta silla está hecha de madera.\"}],\"actividades\":[{\"id_local\":\"act_1\",\"objetos_relacionados\":[\"obj_1\"],\"pregunta\":\"¿Qué objeto se utiliza para mantener los alimentos fríos?\",\"opciones\":[{\"opcion_id\":\"A\",\"texto\":\"Kettle\"},{\"opcion_id\":\"B\",\"texto\":\"Refrigerator\"},{\"opcion_id\":\"C\",\"texto\":\"Chair\"}],\"opcion_correcta_id\":\"B\",\"explicacion\":\"'Refrigerator' significa refrigerador o nevera en inglés, donde guardamos los alimentos fríos.\"},{\"id_local\":\"act_2\",\"objetos_relacionados\":[\"obj_3\"],\"pregunta\":\"¿Cómo se dice 'plátanos' en inglés?\",\"opciones\":[{\"opcion_id\":\"A\",\"texto\":\"Bananas\"},{\"opcion_id\":\"B\",\"texto\":\"Apples\"},{\"opcion_id\":\"C\",\"texto\":\"Oranges\"}],\"opcion_correcta_id\":\"A\",\"explicacion\":\"La palabra en inglés para plátanos o bananas es 'bananas'.\"}]}",
+      "modelo_version_reportada": "gemini-3.6-flash",
+      "duracion_segundos": 12.460790400000405
+    }
+  ],
+  "imagen_preparada_sha256": "396cb46e4ea57ef3bd1d89206410793f25930f9fb0e7babb715e658c878dc91b",
+  "fin_utc": "2026-12-01T22:04:45.789893+00:00"
+}

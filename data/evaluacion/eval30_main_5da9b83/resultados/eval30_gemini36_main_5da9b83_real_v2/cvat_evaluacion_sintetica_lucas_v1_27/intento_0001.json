@@ -1,0 +1,161 @@
+{
+  "run_id": "eval30_gemini36_main_5da9b83_real_v2",
+  "image_id": "cvat_evaluacion_sintetica_lucas_v1_27",
+  "sha256": "8bd6919399d41b9367ddf58344c84bc834092b99eda8a72e4abeccc581bbb6eb",
+  "origen": "sintetica",
+  "modo": "real",
+  "conjunto": "evaluacion_final",
+  "config_sha256": "c485c5ced88d6be161e92627a491f82bba22aff01b7efb47d9733225da8b1f9f",
+  "modelo": "gemini-3.6-flash",
+  "prompt_sha256": "d94823281f279fc36402c35e6797182b3694de47e2e4d32750997c4ddff829d7",
+  "schema_version": 1,
+  "schema_sha256": "1b8cf05c163ef4c705754cbb5d40083eeb70ce753761e0ab97333f9e53fdfd41",
+  "intento": 1,
+  "inicio_utc": "2026-12-01T22:08:29.672742+00:00",
+  "estado": "valida",
+  "duracion_segundos": 11.38917020000008,
+  "respuesta": {
+    "estado": "UTILIZABLE",
+    "objetos": [
+      {
+        "id_local": "obj_1",
+        "nombre_en": "sofa",
+        "nombre_es": "sofá",
+        "recuadro": {
+          "ymin": 490,
+          "xmin": 482,
+          "ymax": 995,
+          "xmax": 1000
+        },
+        "frase_en": "The grey sofa is very comfortable.",
+        "frase_es": "El sofá gris es muy cómodo."
+      },
+      {
+        "id_local": "obj_2",
+        "nombre_en": "television",
+        "nombre_es": "televisión",
+        "recuadro": {
+          "ymin": 384,
+          "xmin": 0,
+          "ymax": 771,
+          "xmax": 145
+        },
+        "frase_en": "The television is on the cabinet.",
+        "frase_es": "La televisión está sobre el mueble."
+      },
+      {
+        "id_local": "obj_3",
+        "nombre_en": "coffee table",
+        "nombre_es": "mesa de centro",
+        "recuadro": {
+          "ymin": 674,
+          "xmin": 376,
+          "ymax": 996,
+          "xmax": 627
+        },
+        "frase_en": "There is a plant on the coffee table.",
+        "frase_es": "Hay una planta sobre la mesa de centro."
+      },
+      {
+        "id_local": "obj_4",
+        "nombre_en": "ceiling fan",
+        "nombre_es": "ventilador de techo",
+        "recuadro": {
+          "ymin": 0,
+          "xmin": 411,
+          "ymax": 171,
+          "xmax": 747
+        },
+        "frase_en": "The ceiling fan keeps the room cool.",
+        "frase_es": "El ventilador de techo mantiene la habitación fresca."
+      },
+      {
+        "id_local": "obj_5",
+        "nombre_en": "curtains",
+        "nombre_es": "cortinas",
+        "recuadro": {
+          "ymin": 125,
+          "xmin": 215,
+          "ymax": 708,
+          "xmax": 704
+        },
+        "frase_en": "The curtains cover the large window.",
+        "frase_es": "Las cortinas cubren la ventana grande."
+      }
+    ],
+    "actividades": [
+      {
+        "id_local": "act_1",
+        "objetos_relacionados": [
+          "obj_4"
+        ],
+        "pregunta": "¿Cómo se dice 'ventilador de techo' en inglés?",
+        "opciones": [
+          {
+            "opcion_id": "A",
+            "texto": "Ceiling fan"
+          },
+          {
+            "opcion_id": "B",
+            "texto": "Coffee table"
+          },
+          {
+            "opcion_id": "C",
+            "texto": "Television"
+          }
+        ],
+        "opcion_correcta_id": "A",
+        "explicacion": "'Ceiling fan' es la traducción exacta de ventilador de techo en inglés ('ceiling' = techo, 'fan' = ventilador)."
+      },
+      {
+        "id_local": "act_2",
+        "objetos_relacionados": [
+          "obj_3"
+        ],
+        "pregunta": "¿Dónde está la planta en la imagen? (Where is the plant?)",
+        "opciones": [
+          {
+            "opcion_id": "A",
+            "texto": "Under the sofa"
+          },
+          {
+            "opcion_id": "B",
+            "texto": "On the coffee table"
+          },
+          {
+            "opcion_id": "C",
+            "texto": "Inside the TV"
+          }
+        ],
+        "opcion_correcta_id": "B",
+        "explicacion": "'On the coffee table' significa 'sobre la mesa de centro', donde claramente se observa una maceta con planta."
+      }
+    ]
+  },
+  "error_codigo": null,
+  "llamadas": [
+    {
+      "inicio_utc": "2026-12-01T22:08:30.946361+00:00",
+      "configuracion_enviada": {
+        "http_options": {
+          "timeout": 60000
+        },
+        "temperature": 0.2,
+        "response_mime_type": "application/json"
+      },
+      "estado": "recibida",
+      "tokens": {
+        "prompt_token_count": 1916,
+        "candidates_token_count": 646,
+        "total_token_count": 3474,
+        "thoughts_token_count": 912,
+        "cached_content_token_count": null
+      },
+      "respuesta_texto": "{\"estado\":\"UTILIZABLE\",\"objetos\":[{\"id_local\":\"obj_1\",\"nombre_en\":\"sofa\",\"nombre_es\":\"sofá\",\"recuadro\":{\"ymin\":490,\"xmin\":482,\"ymax\":995,\"xmax\":1000},\"frase_en\":\"The grey sofa is very comfortable.\",\"frase_es\":\"El sofá gris es muy cómodo.\"},{\"id_local\":\"obj_2\",\"nombre_en\":\"television\",\"nombre_es\":\"televisión\",\"recuadro\":{\"ymin\":384,\"xmin\":0,\"ymax\":771,\"xmax\":145},\"frase_en\":\"The television is on the cabinet.\",\"frase_es\":\"La televisión está sobre el mueble.\"},{\"id_local\":\"obj_3\",\"nombre_en\":\"coffee table\",\"nombre_es\":\"mesa de centro\",\"recuadro\":{\"ymin\":674,\"xmin\":376,\"ymax\":996,\"xmax\":627},\"frase_en\":\"There is a plant on the coffee table.\",\"frase_es\":\"Hay una planta sobre la mesa de centro.\"},{\"id_local\":\"obj_4\",\"nombre_en\":\"ceiling fan\",\"nombre_es\":\"ventilador de techo\",\"recuadro\":{\"ymin\":0,\"xmin\":411,\"ymax\":171,\"xmax\":747},\"frase_en\":\"The ceiling fan keeps the room cool.\",\"frase_es\":\"El ventilador de techo mantiene la habitación fresca.\"},{\"id_local\":\"obj_5\",\"nombre_en\":\"curtains\",\"nombre_es\":\"cortinas\",\"recuadro\":{\"ymin\":125,\"xmin\":215,\"ymax\":708,\"xmax\":704},\"frase_en\":\"The curtains cover the large window.\",\"frase_es\":\"Las cortinas cubren la ventana grande.\"}],\"actividades\":[{\"id_local\":\"act_1\",\"objetos_relacionados\":[\"obj_4\"],\"pregunta\":\"¿Cómo se dice 'ventilador de techo' en inglés?\",\"opciones\":[{\"opcion_id\":\"A\",\"texto\":\"Ceiling fan\"},{\"opcion_id\":\"B\",\"texto\":\"Coffee table\"},{\"opcion_id\":\"C\",\"texto\":\"Television\"}],\"opcion_correcta_id\":\"A\",\"explicacion\":\"'Ceiling fan' es la traducción exacta de ventilador de techo en inglés ('ceiling' = techo, 'fan' = ventilador).\"},{\"id_local\":\"act_2\",\"objetos_relacionados\":[\"obj_3\"],\"pregunta\":\"¿Dónde está la planta en la imagen? (Where is the plant?)\",\"opciones\":[{\"opcion_id\":\"A\",\"texto\":\"Under the sofa\"},{\"opcion_id\":\"B\",\"texto\":\"On the coffee table\"},{\"opcion_id\":\"C\",\"texto\":\"Inside the TV\"}],\"opcion_correcta_id\":\"B\",\"explicacion\":\"'On the coffee table' significa 'sobre la mesa de centro', donde claramente se observa una maceta con planta.\"}]}",
+      "modelo_version_reportada": "gemini-3.6-flash",
+      "duracion_segundos": 11.387368499999866
+    }
+  ],
+  "imagen_preparada_sha256": "7c424fe003cc482bf03a4992247753324889c1a2d974e41b76ac32aec2aab443",
+  "fin_utc": "2026-12-01T22:08:42.334344+00:00"
+}

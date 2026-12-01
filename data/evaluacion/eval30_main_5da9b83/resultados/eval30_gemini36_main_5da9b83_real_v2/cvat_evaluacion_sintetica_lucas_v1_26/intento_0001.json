@@ -1,0 +1,161 @@
+{
+  "run_id": "eval30_gemini36_main_5da9b83_real_v2",
+  "image_id": "cvat_evaluacion_sintetica_lucas_v1_26",
+  "sha256": "8da0b2ab8b828a2095449b119ff10c8fb2f6b37d6bbfa1f303d046e794015e49",
+  "origen": "sintetica",
+  "modo": "real",
+  "conjunto": "evaluacion_final",
+  "config_sha256": "c485c5ced88d6be161e92627a491f82bba22aff01b7efb47d9733225da8b1f9f",
+  "modelo": "gemini-3.6-flash",
+  "prompt_sha256": "d94823281f279fc36402c35e6797182b3694de47e2e4d32750997c4ddff829d7",
+  "schema_version": 1,
+  "schema_sha256": "1b8cf05c163ef4c705754cbb5d40083eeb70ce753761e0ab97333f9e53fdfd41",
+  "intento": 1,
+  "inicio_utc": "2026-12-01T22:08:17.891991+00:00",
+  "estado": "valida",
+  "duracion_segundos": 10.706272999999783,
+  "respuesta": {
+    "estado": "UTILIZABLE",
+    "objetos": [
+      {
+        "id_local": "obj_1",
+        "nombre_en": "sofa",
+        "nombre_es": "sofá",
+        "recuadro": {
+          "ymin": 310,
+          "xmin": 0,
+          "ymax": 990,
+          "xmax": 520
+        },
+        "frase_en": "The sofa in the living room is big and comfortable.",
+        "frase_es": "El sofá de la sala es grande y cómodo."
+      },
+      {
+        "id_local": "obj_2",
+        "nombre_en": "coffee table",
+        "nombre_es": "mesa de centro",
+        "recuadro": {
+          "ymin": 525,
+          "xmin": 321,
+          "ymax": 942,
+          "xmax": 768
+        },
+        "frase_en": "There is a magazine on the coffee table.",
+        "frase_es": "Hay una revista sobre la mesa de centro."
+      },
+      {
+        "id_local": "obj_3",
+        "nombre_en": "television",
+        "nombre_es": "televisión",
+        "recuadro": {
+          "ymin": 153,
+          "xmin": 807,
+          "ymax": 420,
+          "xmax": 1000
+        },
+        "frase_en": "The television is on top of the wooden cabinet.",
+        "frase_es": "La televisión está encima del mueble de madera."
+      },
+      {
+        "id_local": "obj_4",
+        "nombre_en": "floor lamp",
+        "nombre_es": "lámpara de pie",
+        "recuadro": {
+          "ymin": 120,
+          "xmin": 386,
+          "ymax": 380,
+          "xmax": 487
+        },
+        "frase_en": "The floor lamp lights up the corner of the room.",
+        "frase_es": "La lámpara de pie ilumina el rincón de la habitación."
+      },
+      {
+        "id_local": "obj_5",
+        "nombre_en": "bookshelf",
+        "nombre_es": "estantería",
+        "recuadro": {
+          "ymin": 0,
+          "xmin": 490,
+          "ymax": 535,
+          "xmax": 668
+        },
+        "frase_en": "The bookshelf is full of books and decorations.",
+        "frase_es": "La estantería está llena de libros y decoraciones."
+      }
+    ],
+    "actividades": [
+      {
+        "id_local": "act_1",
+        "objetos_relacionados": [
+          "obj_2"
+        ],
+        "pregunta": "¿Dónde está colocada la revista?",
+        "opciones": [
+          {
+            "opcion_id": "A",
+            "texto": "On the sofa"
+          },
+          {
+            "opcion_id": "B",
+            "texto": "On the coffee table"
+          },
+          {
+            "opcion_id": "C",
+            "texto": "On the bookshelf"
+          }
+        ],
+        "opcion_correcta_id": "B",
+        "explicacion": "'On the coffee table' significa 'sobre la mesa de centro'."
+      },
+      {
+        "id_local": "act_2",
+        "objetos_relacionados": [
+          "obj_4"
+        ],
+        "pregunta": "¿Qué objeto ilumina el rincón de la sala?",
+        "opciones": [
+          {
+            "opcion_id": "A",
+            "texto": "Floor lamp"
+          },
+          {
+            "opcion_id": "B",
+            "texto": "Bookshelf"
+          },
+          {
+            "opcion_id": "C",
+            "texto": "Television"
+          }
+        ],
+        "opcion_correcta_id": "A",
+        "explicacion": "'Floor lamp' significa 'lámpara de pie'."
+      }
+    ]
+  },
+  "error_codigo": null,
+  "llamadas": [
+    {
+      "inicio_utc": "2026-12-01T22:08:18.928178+00:00",
+      "configuracion_enviada": {
+        "http_options": {
+          "timeout": 60000
+        },
+        "temperature": 0.2,
+        "response_mime_type": "application/json"
+      },
+      "estado": "recibida",
+      "tokens": {
+        "prompt_token_count": 1916,
+        "candidates_token_count": 636,
+        "total_token_count": 3464,
+        "thoughts_token_count": 912,
+        "cached_content_token_count": null
+      },
+      "respuesta_texto": "{\"estado\":\"UTILIZABLE\",\"objetos\":[{\"id_local\":\"obj_1\",\"nombre_en\":\"sofa\",\"nombre_es\":\"sofá\",\"recuadro\":{\"ymin\":310,\"xmin\":0,\"ymax\":990,\"xmax\":520},\"frase_en\":\"The sofa in the living room is big and comfortable.\",\"frase_es\":\"El sofá de la sala es grande y cómodo.\"},{\"id_local\":\"obj_2\",\"nombre_en\":\"coffee table\",\"nombre_es\":\"mesa de centro\",\"recuadro\":{\"ymin\":525,\"xmin\":321,\"ymax\":942,\"xmax\":768},\"frase_en\":\"There is a magazine on the coffee table.\",\"frase_es\":\"Hay una revista sobre la mesa de centro.\"},{\"id_local\":\"obj_3\",\"nombre_en\":\"television\",\"nombre_es\":\"televisión\",\"recuadro\":{\"ymin\":153,\"xmin\":807,\"ymax\":420,\"xmax\":1000},\"frase_en\":\"The television is on top of the wooden cabinet.\",\"frase_es\":\"La televisión está encima del mueble de madera.\"},{\"id_local\":\"obj_4\",\"nombre_en\":\"floor lamp\",\"nombre_es\":\"lámpara de pie\",\"recuadro\":{\"ymin\":120,\"xmin\":386,\"ymax\":380,\"xmax\":487},\"frase_en\":\"The floor lamp lights up the corner of the room.\",\"frase_es\":\"La lámpara de pie ilumina el rincón de la habitación.\"},{\"id_local\":\"obj_5\",\"nombre_en\":\"bookshelf\",\"nombre_es\":\"estantería\",\"recuadro\":{\"ymin\":0,\"xmin\":490,\"ymax\":535,\"xmax\":668},\"frase_en\":\"The bookshelf is full of books and decorations.\",\"frase_es\":\"La estantería está llena de libros y decoraciones.\"}],\"actividades\":[{\"id_local\":\"act_1\",\"objetos_relacionados\":[\"obj_2\"],\"pregunta\":\"¿Dónde está colocada la revista?\",\"opciones\":[{\"opcion_id\":\"A\",\"texto\":\"On the sofa\"},{\"opcion_id\":\"B\",\"texto\":\"On the coffee table\"},{\"opcion_id\":\"C\",\"texto\":\"On the bookshelf\"}],\"opcion_correcta_id\":\"B\",\"explicacion\":\"'On the coffee table' significa 'sobre la mesa de centro'.\"},{\"id_local\":\"act_2\",\"objetos_relacionados\":[\"obj_4\"],\"pregunta\":\"¿Qué objeto ilumina el rincón de la sala?\",\"opciones\":[{\"opcion_id\":\"A\",\"texto\":\"Floor lamp\"},{\"opcion_id\":\"B\",\"texto\":\"Bookshelf\"},{\"opcion_id\":\"C\",\"texto\":\"Television\"}],\"opcion_correcta_id\":\"A\",\"explicacion\":\"'Floor lamp' significa 'lámpara de pie'.\"}]}",
+      "modelo_version_reportada": "gemini-3.6-flash",
+      "duracion_segundos": 10.70358810000107
+    }
+  ],
+  "imagen_preparada_sha256": "c19b8fb0fc41b880d03ef591adb2f9aeee99239352d2b1204c30d0c6f430baf7",
+  "fin_utc": "2026-12-01T22:08:29.633006+00:00"
+}

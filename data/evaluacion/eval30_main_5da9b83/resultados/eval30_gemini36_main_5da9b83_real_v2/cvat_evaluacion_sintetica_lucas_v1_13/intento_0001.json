@@ -1,0 +1,161 @@
+{
+  "run_id": "eval30_gemini36_main_5da9b83_real_v2",
+  "image_id": "cvat_evaluacion_sintetica_lucas_v1_13",
+  "sha256": "8f1f632bfbe3c5ba3fab9df2f6d8276a6af0abb52d4db14038657c112dbc06d2",
+  "origen": "sintetica",
+  "modo": "real",
+  "conjunto": "evaluacion_final",
+  "config_sha256": "c485c5ced88d6be161e92627a491f82bba22aff01b7efb47d9733225da8b1f9f",
+  "modelo": "gemini-3.6-flash",
+  "prompt_sha256": "d94823281f279fc36402c35e6797182b3694de47e2e4d32750997c4ddff829d7",
+  "schema_version": 1,
+  "schema_sha256": "1b8cf05c163ef4c705754cbb5d40083eeb70ce753761e0ab97333f9e53fdfd41",
+  "intento": 1,
+  "inicio_utc": "2026-12-01T22:05:09.041393+00:00",
+  "estado": "valida",
+  "duracion_segundos": 12.555184500000905,
+  "respuesta": {
+    "estado": "UTILIZABLE",
+    "objetos": [
+      {
+        "id_local": "obj_1",
+        "nombre_en": "table",
+        "nombre_es": "mesa",
+        "recuadro": {
+          "ymin": 533,
+          "xmin": 88,
+          "ymax": 988,
+          "xmax": 671
+        },
+        "frase_en": "The wooden table is in the dining room.",
+        "frase_es": "La mesa de madera está en el comedor."
+      },
+      {
+        "id_local": "obj_2",
+        "nombre_en": "lamp",
+        "nombre_es": "lámpara",
+        "recuadro": {
+          "ymin": 301,
+          "xmin": 850,
+          "ymax": 525,
+          "xmax": 998
+        },
+        "frase_en": "The lamp gives soft light in the room.",
+        "frase_es": "La lámpara da una luz suave en la habitación."
+      },
+      {
+        "id_local": "obj_3",
+        "nombre_en": "plant",
+        "nombre_es": "planta",
+        "recuadro": {
+          "ymin": 490,
+          "xmin": 788,
+          "ymax": 917,
+          "xmax": 1000
+        },
+        "frase_en": "There is a green plant on the small table.",
+        "frase_es": "Hay una planta verde sobre la mesa pequeña."
+      },
+      {
+        "id_local": "obj_4",
+        "nombre_en": "television",
+        "nombre_es": "televisión",
+        "recuadro": {
+          "ymin": 360,
+          "xmin": 492,
+          "ymax": 471,
+          "xmax": 604
+        },
+        "frase_en": "The television is near the window.",
+        "frase_es": "La televisión está cerca de la ventana."
+      },
+      {
+        "id_local": "obj_5",
+        "nombre_en": "chandelier",
+        "nombre_es": "candelabro",
+        "recuadro": {
+          "ymin": 0,
+          "xmin": 405,
+          "ymax": 183,
+          "xmax": 605
+        },
+        "frase_en": "The chandelier hangs from the ceiling.",
+        "frase_es": "El candelabro cuelga del techo."
+      }
+    ],
+    "actividades": [
+      {
+        "id_local": "act_1",
+        "objetos_relacionados": [
+          "obj_2"
+        ],
+        "pregunta": "Where is the lamp located?",
+        "opciones": [
+          {
+            "opcion_id": "A",
+            "texto": "On the floor"
+          },
+          {
+            "opcion_id": "B",
+            "texto": "On the cabinet to the right"
+          },
+          {
+            "opcion_id": "C",
+            "texto": "Under the big table"
+          }
+        ],
+        "opcion_correcta_id": "B",
+        "explicacion": "'Lamp' significa lámpara. En la imagen, la lámpara de mesa se encuentra sobre el mueble de la derecha."
+      },
+      {
+        "id_local": "act_2",
+        "objetos_relacionados": [
+          "obj_4"
+        ],
+        "pregunta": "What object is used for watching shows and movies?",
+        "opciones": [
+          {
+            "opcion_id": "A",
+            "texto": "Television"
+          },
+          {
+            "opcion_id": "B",
+            "texto": "Plant"
+          },
+          {
+            "opcion_id": "C",
+            "texto": "Chandelier"
+          }
+        ],
+        "opcion_correcta_id": "A",
+        "explicacion": "'Television' (TV) es la pantalla que usamos para ver canales, películas y programas."
+      }
+    ]
+  },
+  "error_codigo": null,
+  "llamadas": [
+    {
+      "inicio_utc": "2026-12-01T22:05:10.231996+00:00",
+      "configuracion_enviada": {
+        "http_options": {
+          "timeout": 60000
+        },
+        "temperature": 0.2,
+        "response_mime_type": "application/json"
+      },
+      "estado": "recibida",
+      "tokens": {
+        "prompt_token_count": 1916,
+        "candidates_token_count": 631,
+        "total_token_count": 3628,
+        "thoughts_token_count": 1081,
+        "cached_content_token_count": null
+      },
+      "respuesta_texto": "{\"estado\":\"UTILIZABLE\",\"objetos\":[{\"id_local\":\"obj_1\",\"nombre_en\":\"table\",\"nombre_es\":\"mesa\",\"recuadro\":{\"ymin\":533,\"xmin\":88,\"ymax\":988,\"xmax\":671},\"frase_en\":\"The wooden table is in the dining room.\",\"frase_es\":\"La mesa de madera está en el comedor.\"},{\"id_local\":\"obj_2\",\"nombre_en\":\"lamp\",\"nombre_es\":\"lámpara\",\"recuadro\":{\"ymin\":301,\"xmin\":850,\"ymax\":525,\"xmax\":998},\"frase_en\":\"The lamp gives soft light in the room.\",\"frase_es\":\"La lámpara da una luz suave en la habitación.\"},{\"id_local\":\"obj_3\",\"nombre_en\":\"plant\",\"nombre_es\":\"planta\",\"recuadro\":{\"ymin\":490,\"xmin\":788,\"ymax\":917,\"xmax\":1000},\"frase_en\":\"There is a green plant on the small table.\",\"frase_es\":\"Hay una planta verde sobre la mesa pequeña.\"},{\"id_local\":\"obj_4\",\"nombre_en\":\"television\",\"nombre_es\":\"televisión\",\"recuadro\":{\"ymin\":360,\"xmin\":492,\"ymax\":471,\"xmax\":604},\"frase_en\":\"The television is near the window.\",\"frase_es\":\"La televisión está cerca de la ventana.\"},{\"id_local\":\"obj_5\",\"nombre_en\":\"chandelier\",\"nombre_es\":\"candelabro\",\"recuadro\":{\"ymin\":0,\"xmin\":405,\"ymax\":183,\"xmax\":605},\"frase_en\":\"The chandelier hangs from the ceiling.\",\"frase_es\":\"El candelabro cuelga del techo.\"}],\"actividades\":[{\"id_local\":\"act_1\",\"objetos_relacionados\":[\"obj_2\"],\"pregunta\":\"Where is the lamp located?\",\"opciones\":[{\"opcion_id\":\"A\",\"texto\":\"On the floor\"},{\"opcion_id\":\"B\",\"texto\":\"On the cabinet to the right\"},{\"opcion_id\":\"C\",\"texto\":\"Under the big table\"}],\"opcion_correcta_id\":\"B\",\"explicacion\":\"'Lamp' significa lámpara. En la imagen, la lámpara de mesa se encuentra sobre el mueble de la derecha.\"},{\"id_local\":\"act_2\",\"objetos_relacionados\":[\"obj_4\"],\"pregunta\":\"What object is used for watching shows and movies?\",\"opciones\":[{\"opcion_id\":\"A\",\"texto\":\"Television\"},{\"opcion_id\":\"B\",\"texto\":\"Plant\"},{\"opcion_id\":\"C\",\"texto\":\"Chandelier\"}],\"opcion_correcta_id\":\"A\",\"explicacion\":\"'Television' (TV) es la pantalla que usamos para ver canales, películas y programas.\"}]}",
+      "modelo_version_reportada": "gemini-3.6-flash",
+      "duracion_segundos": 12.553438000002643
+    }
+  ],
+  "imagen_preparada_sha256": "5f3646c9d64c2093be15feb6678d29666ccfad6cf742b74dbff5364096e3fc60",
+  "fin_utc": "2026-12-01T22:05:22.785943+00:00"
+}

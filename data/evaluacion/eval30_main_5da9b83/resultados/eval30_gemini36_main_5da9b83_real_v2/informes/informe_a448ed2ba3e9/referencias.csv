@@ -1,0 +1,542 @@
+image_id,referencia_id,categoria,bbox_cvat_yxyx,emparejada
+cvat_evaluacion_sintetica_lucas_v1_1,1,Bathroom Cabinet,"[5, 468, 305, 674]",False
+cvat_evaluacion_sintetica_lucas_v1_1,2,Rug,"[868, 728, 998, 974]",False
+cvat_evaluacion_sintetica_lucas_v1_1,3,Towel,"[75, 187, 361, 268]",True
+cvat_evaluacion_sintetica_lucas_v1_1,4,Bidet,"[628, 604, 891, 792]",False
+cvat_evaluacion_sintetica_lucas_v1_1,5,Toilet,"[517, 446, 998, 743]",True
+cvat_evaluacion_sintetica_lucas_v1_1,6,Soap Dispenser,"[449, 295, 581, 353]",False
+cvat_evaluacion_sintetica_lucas_v1_1,7,Toilet Paper,"[465, 524, 535, 571]",False
+cvat_evaluacion_sintetica_lucas_v1_1,8,Curtain,"[9, 682, 816, 1000]",False
+cvat_evaluacion_sintetica_lucas_v1_1,9,Mirror,"[2, 0, 470, 284]",True
+cvat_evaluacion_sintetica_lucas_v1_1,10,Sink,"[584, 71, 705, 389]",True
+cvat_evaluacion_sintetica_lucas_v1_1,11,Faucet,"[470, 183, 598, 230]",False
+cvat_evaluacion_sintetica_lucas_v1_1,12,Toothbrush,"[453, 45, 535, 89]",False
+cvat_evaluacion_sintetica_lucas_v1_1,13,Bathroom Cabinet,"[695, 0, 998, 450]",False
+cvat_evaluacion_sintetica_lucas_v1_2,14,Towel,"[128, 271, 443, 370]",True
+cvat_evaluacion_sintetica_lucas_v1_2,15,Toothbrush,"[505, 89, 610, 126]",False
+cvat_evaluacion_sintetica_lucas_v1_2,16,Soap Dispenser,"[456, 226, 614, 272]",False
+cvat_evaluacion_sintetica_lucas_v1_2,17,Soap Dish,"[563, 276, 619, 346]",False
+cvat_evaluacion_sintetica_lucas_v1_2,18,Soap Dish,"[321, 885, 368, 941]",False
+cvat_evaluacion_sintetica_lucas_v1_2,19,Bathroom Cabinet,"[1, 363, 317, 564]",False
+cvat_evaluacion_sintetica_lucas_v1_2,20,Shower Head,"[47, 603, 121, 675]",False
+cvat_evaluacion_sintetica_lucas_v1_2,21,Toilet,"[507, 387, 963, 679]",True
+cvat_evaluacion_sintetica_lucas_v1_2,22,Mirror,"[0, 3, 508, 239]",True
+cvat_evaluacion_sintetica_lucas_v1_2,23,Faucet,"[512, 139, 668, 221]",False
+cvat_evaluacion_sintetica_lucas_v1_2,24,Sink,"[588, 24, 853, 437]",True
+cvat_evaluacion_sintetica_lucas_v1_2,25,Rug,"[863, 714, 998, 905]",False
+cvat_evaluacion_sintetica_lucas_v1_2,26,Towel,"[742, 284, 986, 408]",False
+cvat_evaluacion_sintetica_lucas_v1_2,27,Shower Screen,"[0, 559, 817, 807]",False
+cvat_evaluacion_sintetica_lucas_v1_2,28,Toothbrush,"[507, 59, 617, 80]",False
+cvat_evaluacion_sintetica_lucas_v1_3,29,Bidet,"[628, 634, 870, 817]",False
+cvat_evaluacion_sintetica_lucas_v1_3,30,Mirror,"[0, 1, 454, 391]",True
+cvat_evaluacion_sintetica_lucas_v1_3,31,Towel,"[70, 180, 435, 274]",True
+cvat_evaluacion_sintetica_lucas_v1_3,32,Sink,"[598, 99, 716, 397]",True
+cvat_evaluacion_sintetica_lucas_v1_3,33,Faucet,"[544, 189, 632, 235]",False
+cvat_evaluacion_sintetica_lucas_v1_3,34,Toothbrush,"[510, 64, 582, 85]",False
+cvat_evaluacion_sintetica_lucas_v1_3,35,Toothbrush,"[507, 91, 579, 110]",False
+cvat_evaluacion_sintetica_lucas_v1_3,36,Vase,"[488, 300, 582, 347]",False
+cvat_evaluacion_sintetica_lucas_v1_3,37,Bathroom Cabinet,"[674, 66, 1000, 503]",False
+cvat_evaluacion_sintetica_lucas_v1_3,38,Shower Screen,"[2, 687, 819, 1000]",False
+cvat_evaluacion_sintetica_lucas_v1_3,39,Toilet,"[549, 467, 996, 729]",True
+cvat_evaluacion_sintetica_lucas_v1_3,40,Toilet Paper,"[488, 475, 567, 520]",False
+cvat_evaluacion_sintetica_lucas_v1_3,41,Soap Dispenser,"[489, 251, 596, 296]",False
+cvat_evaluacion_sintetica_lucas_v1_3,42,Rug,"[837, 755, 996, 982]",False
+cvat_evaluacion_sintetica_lucas_v1_4,43,Towel,"[133, 124, 400, 239]",True
+cvat_evaluacion_sintetica_lucas_v1_4,44,Mirror,"[2, 4, 519, 343]",True
+cvat_evaluacion_sintetica_lucas_v1_4,45,Faucet,"[593, 175, 725, 241]",False
+cvat_evaluacion_sintetica_lucas_v1_4,46,Shower Screen,"[0, 707, 818, 1000]",False
+cvat_evaluacion_sintetica_lucas_v1_4,47,Toilet,"[570, 446, 991, 730]",True
+cvat_evaluacion_sintetica_lucas_v1_4,48,Bidet,"[672, 608, 819, 775]",False
+cvat_evaluacion_sintetica_lucas_v1_4,49,Bathroom Cabinet,"[0, 357, 319, 684]",False
+cvat_evaluacion_sintetica_lucas_v1_4,50,Towel,"[2, 537, 121, 622]",False
+cvat_evaluacion_sintetica_lucas_v1_4,51,Soap Dispenser,"[525, 245, 693, 289]",False
+cvat_evaluacion_sintetica_lucas_v1_4,52,Soap Dish,"[610, 296, 672, 354]",False
+cvat_evaluacion_sintetica_lucas_v1_4,53,Shower Head,"[114, 742, 202, 810]",False
+cvat_evaluacion_sintetica_lucas_v1_4,54,Sink,"[646, 1, 912, 496]",True
+cvat_evaluacion_sintetica_lucas_v1_4,55,Toothbrush Holder,"[628, 64, 763, 122]",False
+cvat_evaluacion_sintetica_lucas_v1_4,56,Toothbrush,"[549, 99, 636, 118]",False
+cvat_evaluacion_sintetica_lucas_v1_4,57,Plant,"[470, 449, 608, 509]",True
+cvat_evaluacion_sintetica_lucas_v1_5,58,Faucet,"[622, 82, 733, 157]",False
+cvat_evaluacion_sintetica_lucas_v1_5,59,Lamp,"[0, 262, 110, 343]",False
+cvat_evaluacion_sintetica_lucas_v1_5,60,Mirror,"[0, 3, 484, 209]",True
+cvat_evaluacion_sintetica_lucas_v1_5,61,Rug,"[787, 712, 977, 930]",True
+cvat_evaluacion_sintetica_lucas_v1_5,62,Toilet,"[531, 368, 994, 672]",True
+cvat_evaluacion_sintetica_lucas_v1_5,63,Bidet,"[607, 528, 728, 697]",False
+cvat_evaluacion_sintetica_lucas_v1_5,64,Shower Screen,"[3, 574, 765, 803]",False
+cvat_evaluacion_sintetica_lucas_v1_5,65,Towel,"[300, 282, 524, 360]",True
+cvat_evaluacion_sintetica_lucas_v1_5,66,Towel,"[172, 117, 429, 182]",False
+cvat_evaluacion_sintetica_lucas_v1_5,67,Toilet Paper,"[494, 418, 552, 455]",False
+cvat_evaluacion_sintetica_lucas_v1_5,68,Toothbrush,"[503, 141, 587, 182]",False
+cvat_evaluacion_sintetica_lucas_v1_5,69,Toothbrush,"[500, 171, 577, 210]",False
+cvat_evaluacion_sintetica_lucas_v1_5,70,Toothbrush Holder,"[573, 157, 654, 218]",False
+cvat_evaluacion_sintetica_lucas_v1_5,71,Soap Dispenser,"[524, 220, 649, 263]",False
+cvat_evaluacion_sintetica_lucas_v1_5,72,Soap Dish,"[645, 150, 693, 232]",False
+cvat_evaluacion_sintetica_lucas_v1_5,73,Sink,"[677, 18, 896, 345]",True
+cvat_evaluacion_sintetica_lucas_v1_5,74,Plant,"[424, 372, 567, 430]",False
+cvat_evaluacion_sintetica_lucas_v1_6,75,Kitchen Cabinet,"[0, 562, 131, 732]",False
+cvat_evaluacion_sintetica_lucas_v1_6,76,Stove,"[449, 667, 877, 747]",False
+cvat_evaluacion_sintetica_lucas_v1_6,77,Refrigerator,"[114, 792, 768, 1000]",True
+cvat_evaluacion_sintetica_lucas_v1_6,78,Plant,"[9, 795, 119, 954]",False
+cvat_evaluacion_sintetica_lucas_v1_6,79,Dish Rack,"[488, 304, 565, 512]",False
+cvat_evaluacion_sintetica_lucas_v1_6,80,Towel,"[598, 260, 807, 421]",False
+cvat_evaluacion_sintetica_lucas_v1_6,81,Towel,"[539, 692, 747, 745]",False
+cvat_evaluacion_sintetica_lucas_v1_6,82,Rug,"[847, 607, 1000, 900]",False
+cvat_evaluacion_sintetica_lucas_v1_6,83,Sink,"[544, 160, 635, 426]",False
+cvat_evaluacion_sintetica_lucas_v1_6,84,Kitchen Cabinet,"[528, 4, 995, 668]",False
+cvat_evaluacion_sintetica_lucas_v1_6,85,Countertop,"[493, 3, 795, 663]",False
+cvat_evaluacion_sintetica_lucas_v1_6,86,Kitchen Cabinet,"[0, 329, 284, 563]",False
+cvat_evaluacion_sintetica_lucas_v1_6,87,Range Hood,"[135, 567, 203, 729]",False
+cvat_evaluacion_sintetica_lucas_v1_6,88,Plant,"[279, 8, 446, 126]",True
+cvat_evaluacion_sintetica_lucas_v1_6,89,Faucet,"[386, 192, 572, 282]",True
+cvat_evaluacion_sintetica_lucas_v1_6,90,Utensil Holder,"[398, 670, 444, 709]",False
+cvat_evaluacion_sintetica_lucas_v1_6,91,Kettle,"[353, 588, 461, 654]",True
+cvat_evaluacion_sintetica_lucas_v1_6,92,Window,"[0, 1, 426, 313]",False
+cvat_evaluacion_sintetica_lucas_v1_6,93,Cutting Board,"[358, 438, 496, 492]",True
+cvat_evaluacion_sintetica_lucas_v1_6,94,Cup,"[516, 38, 617, 101]",False
+cvat_evaluacion_sintetica_lucas_v1_6,95,Cup,"[521, 105, 600, 172]",False
+cvat_evaluacion_sintetica_lucas_v1_6,96,Plate,"[598, 88, 663, 242]",False
+cvat_evaluacion_sintetica_lucas_v1_7,97,Window,"[125, 800, 456, 1000]",False
+cvat_evaluacion_sintetica_lucas_v1_7,98,Fruit Bowl,"[670, 216, 786, 332]",False
+cvat_evaluacion_sintetica_lucas_v1_7,99,Plant,"[310, 816, 446, 933]",False
+cvat_evaluacion_sintetica_lucas_v1_7,100,Plant,"[3, 45, 160, 258]",True
+cvat_evaluacion_sintetica_lucas_v1_7,101,Refrigerator,"[144, 4, 682, 270]",True
+cvat_evaluacion_sintetica_lucas_v1_7,102,Range Hood,"[200, 355, 270, 551]",False
+cvat_evaluacion_sintetica_lucas_v1_7,103,Kitchen Cabinet,"[25, 539, 367, 741]",False
+cvat_evaluacion_sintetica_lucas_v1_7,104,Kitchen Cabinet,"[7, 360, 216, 538]",False
+cvat_evaluacion_sintetica_lucas_v1_7,105,Kitchen Cabinet,"[563, 567, 1000, 999]",False
+cvat_evaluacion_sintetica_lucas_v1_7,106,Stove,"[482, 374, 816, 560]",False
+cvat_evaluacion_sintetica_lucas_v1_7,107,Kettle,"[391, 385, 496, 442]",True
+cvat_evaluacion_sintetica_lucas_v1_7,108,Utensil Holder,"[437, 526, 498, 560]",False
+cvat_evaluacion_sintetica_lucas_v1_7,109,Cutting Board,"[377, 579, 486, 630]",False
+cvat_evaluacion_sintetica_lucas_v1_7,110,Faucet,"[432, 821, 540, 889]",False
+cvat_evaluacion_sintetica_lucas_v1_7,111,Sink,"[517, 726, 574, 903]",False
+cvat_evaluacion_sintetica_lucas_v1_7,112,Plate,"[540, 903, 602, 1000]",False
+cvat_evaluacion_sintetica_lucas_v1_7,113,Plate,"[419, 716, 496, 768]",False
+cvat_evaluacion_sintetica_lucas_v1_7,114,Dish Rack,"[442, 653, 505, 788]",False
+cvat_evaluacion_sintetica_lucas_v1_7,115,Vase,"[689, 143, 844, 208]",False
+cvat_evaluacion_sintetica_lucas_v1_7,116,Table,"[679, 9, 996, 564]",True
+cvat_evaluacion_sintetica_lucas_v1_7,117,Chair,"[667, 434, 879, 541]",False
+cvat_evaluacion_sintetica_lucas_v1_7,118,Lamp,"[0, 564, 96, 691]",False
+cvat_evaluacion_sintetica_lucas_v1_7,119,Rug,"[840, 517, 996, 746]",False
+cvat_evaluacion_sintetica_lucas_v1_7,120,Cup,"[791, 224, 965, 343]",False
+cvat_evaluacion_sintetica_lucas_v1_7,121,Cup,"[479, 679, 535, 720]",False
+cvat_evaluacion_sintetica_lucas_v1_8,122,Faucet,"[382, 814, 463, 883]",False
+cvat_evaluacion_sintetica_lucas_v1_8,123,Window,"[5, 744, 363, 998]",True
+cvat_evaluacion_sintetica_lucas_v1_8,124,Stove,"[458, 553, 810, 699]",True
+cvat_evaluacion_sintetica_lucas_v1_8,125,Kettle,"[381, 570, 482, 638]",True
+cvat_evaluacion_sintetica_lucas_v1_8,126,Cutting Board,"[396, 243, 514, 304]",False
+cvat_evaluacion_sintetica_lucas_v1_8,127,Chair,"[649, 397, 995, 603]",True
+cvat_evaluacion_sintetica_lucas_v1_8,128,Table,"[746, 517, 1000, 999]",False
+cvat_evaluacion_sintetica_lucas_v1_8,129,Refrigerator,"[72, 0, 996, 269]",True
+cvat_evaluacion_sintetica_lucas_v1_8,130,Plate,"[470, 313, 500, 402]",False
+cvat_evaluacion_sintetica_lucas_v1_8,131,Plant,"[330, 676, 435, 735]",False
+cvat_evaluacion_sintetica_lucas_v1_8,132,Towel,"[475, 781, 586, 860]",False
+cvat_evaluacion_sintetica_lucas_v1_8,133,Countertop,"[463, 244, 612, 603]",False
+cvat_evaluacion_sintetica_lucas_v1_8,134,Countertop,"[411, 638, 546, 1000]",False
+cvat_evaluacion_sintetica_lucas_v1_8,135,Kitchen Cabinet,"[516, 707, 812, 1000]",False
+cvat_evaluacion_sintetica_lucas_v1_8,136,Kitchen Cabinet,"[2, 194, 291, 724]",False
+cvat_evaluacion_sintetica_lucas_v1_8,137,Fruit Bowl,"[775, 835, 995, 1000]",False
+cvat_evaluacion_sintetica_lucas_v1_8,138,Thermos,"[359, 445, 483, 479]",False
+cvat_evaluacion_sintetica_lucas_v1_8,139,Cup,"[467, 422, 532, 464]",False
+cvat_evaluacion_sintetica_lucas_v1_8,140,Cup,"[467, 456, 528, 496]",False
+cvat_evaluacion_sintetica_lucas_v1_8,141,Sink,"[446, 736, 502, 920]",False
+cvat_evaluacion_sintetica_lucas_v1_9,142,Countertop,"[438, 229, 589, 634]",False
+cvat_evaluacion_sintetica_lucas_v1_9,143,Refrigerator,"[67, 3, 1000, 238]",True
+cvat_evaluacion_sintetica_lucas_v1_9,144,Kitchen Cabinet,"[487, 231, 1000, 580]",False
+cvat_evaluacion_sintetica_lucas_v1_9,145,Sink,"[457, 380, 511, 553]",False
+cvat_evaluacion_sintetica_lucas_v1_9,146,Faucet,"[317, 370, 468, 442]",False
+cvat_evaluacion_sintetica_lucas_v1_9,147,Plant,"[189, 269, 355, 328]",False
+cvat_evaluacion_sintetica_lucas_v1_9,148,Plant,"[265, 420, 345, 470]",False
+cvat_evaluacion_sintetica_lucas_v1_9,149,Dish Rack,"[435, 229, 525, 362]",False
+cvat_evaluacion_sintetica_lucas_v1_9,150,Plate,"[672, 837, 751, 954]",False
+cvat_evaluacion_sintetica_lucas_v1_9,151,Chair,"[512, 792, 625, 963]",False
+cvat_evaluacion_sintetica_lucas_v1_9,152,Kettle,"[344, 633, 443, 702]",True
+cvat_evaluacion_sintetica_lucas_v1_9,153,Stove,"[445, 590, 785, 714]",False
+cvat_evaluacion_sintetica_lucas_v1_9,154,Microwave,"[67, 817, 223, 1000]",True
+cvat_evaluacion_sintetica_lucas_v1_9,155,Range Hood,"[136, 560, 212, 722]",False
+cvat_evaluacion_sintetica_lucas_v1_9,156,Thermos,"[330, 756, 460, 810]",False
+cvat_evaluacion_sintetica_lucas_v1_9,157,Kitchen Cabinet,"[1, 570, 155, 730]",False
+cvat_evaluacion_sintetica_lucas_v1_9,158,Chair,"[747, 504, 1000, 970]",True
+cvat_evaluacion_sintetica_lucas_v1_9,159,Chair,"[512, 778, 626, 963]",False
+cvat_evaluacion_sintetica_lucas_v1_9,160,Table,"[610, 643, 961, 1000]",False
+cvat_evaluacion_sintetica_lucas_v1_9,161,Laptop,"[606, 897, 703, 1000]",False
+cvat_evaluacion_sintetica_lucas_v1_9,162,Cup,"[643, 775, 737, 830]",False
+cvat_evaluacion_sintetica_lucas_v1_10,163,Fruit Bowl,"[829, 640, 981, 836]",False
+cvat_evaluacion_sintetica_lucas_v1_10,164,Stove,"[488, 441, 791, 563]",False
+cvat_evaluacion_sintetica_lucas_v1_10,165,Table,"[721, 265, 1000, 1000]",True
+cvat_evaluacion_sintetica_lucas_v1_10,166,Range Hood,"[132, 372, 206, 547]",False
+cvat_evaluacion_sintetica_lucas_v1_10,167,Kettle,"[408, 395, 489, 453]",True
+cvat_evaluacion_sintetica_lucas_v1_10,168,Table,"[111, 2, 1000, 294]",False
+cvat_evaluacion_sintetica_lucas_v1_10,169,Kitchen Cabinet,"[495, 575, 851, 1000]",False
+cvat_evaluacion_sintetica_lucas_v1_10,170,Countertop,"[433, 440, 563, 1000]",False
+cvat_evaluacion_sintetica_lucas_v1_10,171,Faucet,"[390, 817, 498, 858]",False
+cvat_evaluacion_sintetica_lucas_v1_10,172,Dish Rack,"[459, 884, 525, 998]",False
+cvat_evaluacion_sintetica_lucas_v1_10,173,Window,"[42, 723, 406, 1000]",False
+cvat_evaluacion_sintetica_lucas_v1_10,174,Kitchen Cabinet,"[17, 524, 307, 716]",False
+cvat_evaluacion_sintetica_lucas_v1_10,175,Window,"[14, 281, 298, 522]",False
+cvat_evaluacion_sintetica_lucas_v1_10,176,Chair,"[601, 740, 836, 969]",True
+cvat_evaluacion_sintetica_lucas_v1_10,177,Chair,"[678, 281, 986, 496]",False
+cvat_evaluacion_sintetica_lucas_v1_10,178,Electric Kettle,"[382, 608, 481, 674]",False
+cvat_evaluacion_sintetica_lucas_v1_10,179,Towel,"[530, 476, 663, 537]",False
+cvat_evaluacion_sintetica_lucas_v1_10,180,Plant,"[2, 20, 389, 242]",False
+cvat_evaluacion_sintetica_lucas_v1_10,181,Plant,"[333, 755, 430, 826]",False
+cvat_evaluacion_sintetica_lucas_v1_11,182,Lamp,"[354, 35, 637, 146]",False
+cvat_evaluacion_sintetica_lucas_v1_11,183,Lamp,"[3, 457, 237, 685]",True
+cvat_evaluacion_sintetica_lucas_v1_11,184,Plant,"[477, 67, 656, 232]",False
+cvat_evaluacion_sintetica_lucas_v1_11,185,Vase,"[465, 522, 579, 567]",False
+cvat_evaluacion_sintetica_lucas_v1_11,186,Vase,"[361, 896, 439, 937]",False
+cvat_evaluacion_sintetica_lucas_v1_11,187,Chair,"[516, 313, 993, 509]",False
+cvat_evaluacion_sintetica_lucas_v1_11,188,Chair,"[549, 507, 989, 787]",True
+cvat_evaluacion_sintetica_lucas_v1_11,189,Chair,"[442, 728, 574, 860]",False
+cvat_evaluacion_sintetica_lucas_v1_11,190,Chair,"[414, 522, 556, 659]",False
+cvat_evaluacion_sintetica_lucas_v1_11,191,Fruit Bowl,"[519, 575, 598, 679]",False
+cvat_evaluacion_sintetica_lucas_v1_11,192,Cup,"[553, 796, 626, 853]",False
+cvat_evaluacion_sintetica_lucas_v1_11,193,Mirror,"[146, 733, 370, 891]",True
+cvat_evaluacion_sintetica_lucas_v1_11,194,Curtain,"[3, 20, 819, 503]",True
+cvat_evaluacion_sintetica_lucas_v1_11,195,Table,"[502, 249, 700, 937]",True
+cvat_evaluacion_sintetica_lucas_v1_11,196,Rug,"[674, 91, 1000, 1000]",False
+cvat_evaluacion_sintetica_lucas_v1_11,197,Sideboard,"[407, 568, 682, 983]",False
+cvat_evaluacion_sintetica_lucas_v1_11,198,Side Table,"[598, 5, 919, 183]",False
+cvat_evaluacion_sintetica_lucas_v1_12,199,Wall Clock,"[205, 785, 377, 929]",False
+cvat_evaluacion_sintetica_lucas_v1_12,200,Chair,"[649, 150, 998, 514]",False
+cvat_evaluacion_sintetica_lucas_v1_12,201,Chair,"[591, 593, 998, 817]",True
+cvat_evaluacion_sintetica_lucas_v1_12,202,Chair,"[546, 749, 995, 875]",False
+cvat_evaluacion_sintetica_lucas_v1_12,203,Sideboard,"[533, 697, 803, 1000]",False
+cvat_evaluacion_sintetica_lucas_v1_12,204,Air Conditioner,"[32, 713, 186, 976]",True
+cvat_evaluacion_sintetica_lucas_v1_12,205,Lamp,"[419, 691, 537, 764]",True
+cvat_evaluacion_sintetica_lucas_v1_12,206,Lamp,"[2, 504, 242, 688]",False
+cvat_evaluacion_sintetica_lucas_v1_12,207,Picture,"[172, 454, 456, 638]",False
+cvat_evaluacion_sintetica_lucas_v1_12,208,Picture,"[188, 285, 458, 450]",False
+cvat_evaluacion_sintetica_lucas_v1_12,209,Sofa,"[456, 7, 765, 263]",False
+cvat_evaluacion_sintetica_lucas_v1_12,210,Window,"[228, 145, 461, 263]",False
+cvat_evaluacion_sintetica_lucas_v1_12,211,Curtain,"[128, 10, 460, 149]",False
+cvat_evaluacion_sintetica_lucas_v1_12,212,Plate,"[637, 251, 695, 379]",False
+cvat_evaluacion_sintetica_lucas_v1_12,213,Plate,"[623, 538, 688, 679]",False
+cvat_evaluacion_sintetica_lucas_v1_12,214,Plate,"[595, 283, 637, 392]",False
+cvat_evaluacion_sintetica_lucas_v1_12,215,Plate,"[568, 662, 616, 768]",False
+cvat_evaluacion_sintetica_lucas_v1_12,216,Vase,"[540, 514, 616, 559]",False
+cvat_evaluacion_sintetica_lucas_v1_12,217,Vase,"[465, 943, 551, 985]",False
+cvat_evaluacion_sintetica_lucas_v1_12,218,Cushion,"[488, 51, 582, 107]",False
+cvat_evaluacion_sintetica_lucas_v1_13,219,Plant,"[61, 172, 407, 306]",False
+cvat_evaluacion_sintetica_lucas_v1_13,220,Plant,"[489, 818, 942, 999]",True
+cvat_evaluacion_sintetica_lucas_v1_13,221,Lamp,"[54, 381, 188, 619]",False
+cvat_evaluacion_sintetica_lucas_v1_13,222,Lamp,"[291, 849, 542, 1000]",True
+cvat_evaluacion_sintetica_lucas_v1_13,223,Window,"[181, 634, 419, 923]",False
+cvat_evaluacion_sintetica_lucas_v1_13,224,Curtain,"[172, 628, 586, 726]",False
+cvat_evaluacion_sintetica_lucas_v1_13,225,Armchair,"[402, 711, 654, 894]",False
+cvat_evaluacion_sintetica_lucas_v1_13,226,Chair,"[747, 2, 1000, 349]",False
+cvat_evaluacion_sintetica_lucas_v1_13,227,Chair,"[512, 165, 646, 297]",False
+cvat_evaluacion_sintetica_lucas_v1_13,228,Chair,"[484, 331, 586, 430]",False
+cvat_evaluacion_sintetica_lucas_v1_13,229,Chair,"[456, 499, 554, 618]",False
+cvat_evaluacion_sintetica_lucas_v1_13,230,Chair,"[612, 403, 998, 680]",False
+cvat_evaluacion_sintetica_lucas_v1_13,231,Chair,"[516, 523, 986, 728]",False
+cvat_evaluacion_sintetica_lucas_v1_13,232,Table,"[507, 18, 953, 718]",True
+cvat_evaluacion_sintetica_lucas_v1_13,233,Vase,"[477, 417, 630, 484]",False
+cvat_evaluacion_sintetica_lucas_v1_13,234,Television,"[353, 469, 468, 610]",True
+cvat_evaluacion_sintetica_lucas_v1_13,235,Picture,"[202, 351, 361, 420]",False
+cvat_evaluacion_sintetica_lucas_v1_13,236,Picture,"[286, 290, 381, 345]",False
+cvat_evaluacion_sintetica_lucas_v1_13,237,Picture,"[184, 285, 282, 344]",False
+cvat_evaluacion_sintetica_lucas_v1_13,238,Sideboard,"[79, 2, 839, 324]",False
+cvat_evaluacion_sintetica_lucas_v1_14,239,Chair,"[595, 1, 1000, 261]",False
+cvat_evaluacion_sintetica_lucas_v1_14,240,Chair,"[539, 334, 998, 595]",True
+cvat_evaluacion_sintetica_lucas_v1_14,241,Chair,"[500, 557, 919, 682]",False
+cvat_evaluacion_sintetica_lucas_v1_14,242,Window,"[219, 556, 396, 638]",False
+cvat_evaluacion_sintetica_lucas_v1_14,243,Vase,"[465, 311, 570, 368]",False
+cvat_evaluacion_sintetica_lucas_v1_14,244,Curtain,"[86, 2, 356, 142]",False
+cvat_evaluacion_sintetica_lucas_v1_14,245,Curtain,"[168, 370, 295, 522]",False
+cvat_evaluacion_sintetica_lucas_v1_14,246,Picture,"[207, 227, 388, 314]",False
+cvat_evaluacion_sintetica_lucas_v1_14,247,Lamp,"[79, 265, 239, 453]",True
+cvat_evaluacion_sintetica_lucas_v1_14,248,Ceiling Fan,"[84, 513, 163, 792]",True
+cvat_evaluacion_sintetica_lucas_v1_14,249,Stool,"[424, 653, 608, 727]",False
+cvat_evaluacion_sintetica_lucas_v1_14,250,Stool,"[433, 732, 633, 827]",False
+cvat_evaluacion_sintetica_lucas_v1_14,251,Plant,"[84, 822, 424, 990]",True
+cvat_evaluacion_sintetica_lucas_v1_14,252,Chair,"[479, 147, 577, 281]",False
+cvat_evaluacion_sintetica_lucas_v1_14,253,Chair,"[450, 522, 528, 611]",False
+cvat_evaluacion_sintetica_lucas_v1_14,254,Table,"[486, 55, 724, 634]",False
+cvat_evaluacion_sintetica_lucas_v1_15,255,Lamp,"[3, 517, 194, 711]",False
+cvat_evaluacion_sintetica_lucas_v1_15,256,Wood-burning Stove,"[3, 29, 739, 229]",False
+cvat_evaluacion_sintetica_lucas_v1_15,257,Chair,"[440, 580, 584, 644]",False
+cvat_evaluacion_sintetica_lucas_v1_15,258,Picture,"[124, 253, 293, 390]",False
+cvat_evaluacion_sintetica_lucas_v1_15,259,Fish Tank,"[301, 243, 435, 411]",False
+cvat_evaluacion_sintetica_lucas_v1_15,260,Lamp,"[165, 415, 443, 560]",False
+cvat_evaluacion_sintetica_lucas_v1_15,261,Chair,"[640, 253, 1000, 632]",False
+cvat_evaluacion_sintetica_lucas_v1_15,262,Chair,"[496, 295, 619, 427]",False
+cvat_evaluacion_sintetica_lucas_v1_15,263,Chair,"[457, 417, 566, 527]",False
+cvat_evaluacion_sintetica_lucas_v1_15,264,Chair,"[547, 614, 1000, 899]",False
+cvat_evaluacion_sintetica_lucas_v1_15,265,Television,"[235, 872, 428, 1000]",True
+cvat_evaluacion_sintetica_lucas_v1_15,266,Plant,"[582, 0, 1000, 148]",False
+cvat_evaluacion_sintetica_lucas_v1_15,267,Lamp,"[410, 848, 465, 882]",False
+cvat_evaluacion_sintetica_lucas_v1_15,268,Sofa,"[366, 422, 500, 661]",False
+cvat_evaluacion_sintetica_lucas_v1_15,269,Coffee Table,"[436, 643, 510, 735]",False
+cvat_evaluacion_sintetica_lucas_v1_15,270,Air Conditioner,"[86, 911, 159, 1000]",False
+cvat_evaluacion_sintetica_lucas_v1_16,271,Nightstand,"[552, 4, 906, 257]",True
+cvat_evaluacion_sintetica_lucas_v1_16,272,Bed,"[444, 180, 916, 999]",True
+cvat_evaluacion_sintetica_lucas_v1_16,273,Cushion,"[458, 325, 608, 534]",False
+cvat_evaluacion_sintetica_lucas_v1_16,274,Cushion,"[430, 481, 561, 653]",False
+cvat_evaluacion_sintetica_lucas_v1_16,275,Cushion,"[398, 245, 580, 495]",False
+cvat_evaluacion_sintetica_lucas_v1_16,276,Cushion,"[382, 428, 509, 626]",False
+cvat_evaluacion_sintetica_lucas_v1_16,277,Lamp,"[385, 47, 612, 144]",True
+cvat_evaluacion_sintetica_lucas_v1_16,278,Lamp,"[348, 606, 497, 664]",False
+cvat_evaluacion_sintetica_lucas_v1_16,279,Book,"[583, 13, 637, 95]",False
+cvat_evaluacion_sintetica_lucas_v1_16,280,Plant,"[380, 655, 468, 716]",False
+cvat_evaluacion_sintetica_lucas_v1_16,281,Blanket,"[555, 386, 917, 991]",False
+cvat_evaluacion_sintetica_lucas_v1_16,282,Wardrobe,"[59, 725, 647, 1000]",False
+cvat_evaluacion_sintetica_lucas_v1_16,283,Bookshelf,"[54, 496, 150, 652]",False
+cvat_evaluacion_sintetica_lucas_v1_16,284,Plant,"[56, 411, 305, 541]",True
+cvat_evaluacion_sintetica_lucas_v1_16,285,Curtain,"[61, 3, 529, 72]",False
+cvat_evaluacion_sintetica_lucas_v1_16,286,Curtain,"[56, 292, 432, 410]",False
+cvat_evaluacion_sintetica_lucas_v1_16,287,Curtain,"[59, 51, 505, 300]",False
+cvat_evaluacion_sintetica_lucas_v1_16,288,Comforter,"[507, 238, 991, 1000]",False
+cvat_evaluacion_sintetica_lucas_v1_17,289,Nightstand,"[639, 38, 984, 274]",True
+cvat_evaluacion_sintetica_lucas_v1_17,290,Curtain,"[16, 458, 495, 545]",False
+cvat_evaluacion_sintetica_lucas_v1_17,291,Curtain,"[16, 166, 584, 309]",True
+cvat_evaluacion_sintetica_lucas_v1_17,292,Pillow,"[440, 488, 579, 629]",True
+cvat_evaluacion_sintetica_lucas_v1_17,293,Pillow,"[468, 320, 653, 535]",False
+cvat_evaluacion_sintetica_lucas_v1_17,294,Cushion,"[486, 476, 626, 588]",False
+cvat_evaluacion_sintetica_lucas_v1_17,295,Cushion,"[502, 404, 647, 513]",False
+cvat_evaluacion_sintetica_lucas_v1_17,296,Cushion,"[486, 522, 626, 675]",False
+cvat_evaluacion_sintetica_lucas_v1_17,297,Blanket,"[556, 518, 1000, 1000]",False
+cvat_evaluacion_sintetica_lucas_v1_17,298,Wardrobe,"[16, 699, 610, 999]",False
+cvat_evaluacion_sintetica_lucas_v1_17,299,Plant,"[175, 605, 472, 676]",False
+cvat_evaluacion_sintetica_lucas_v1_17,300,Bookshelf,"[288, 547, 372, 663]",False
+cvat_evaluacion_sintetica_lucas_v1_17,301,Bed,"[486, 259, 996, 997]",True
+cvat_evaluacion_sintetica_lucas_v1_17,302,Window,"[46, 264, 437, 468]",False
+cvat_evaluacion_sintetica_lucas_v1_17,303,Lamp,"[530, 128, 686, 233]",True
+cvat_evaluacion_sintetica_lucas_v1_17,304,Plant,"[549, 54, 714, 138]",False
+cvat_evaluacion_sintetica_lucas_v1_17,305,Book,"[668, 164, 739, 249]",False
+cvat_evaluacion_sintetica_lucas_v1_18,306,Cushion,"[412, 645, 540, 758]",False
+cvat_evaluacion_sintetica_lucas_v1_18,307,Cushion,"[460, 584, 554, 684]",False
+cvat_evaluacion_sintetica_lucas_v1_18,308,Pillow,"[325, 192, 984, 843]",False
+cvat_evaluacion_sintetica_lucas_v1_18,309,Nightstand,"[561, 820, 784, 996]",True
+cvat_evaluacion_sintetica_lucas_v1_18,310,Rug,"[744, 805, 970, 999]",False
+cvat_evaluacion_sintetica_lucas_v1_18,311,Lamp,"[353, 885, 526, 993]",True
+cvat_evaluacion_sintetica_lucas_v1_18,312,Plant,"[449, 899, 568, 996]",False
+cvat_evaluacion_sintetica_lucas_v1_18,313,Book,"[512, 849, 544, 903]",False
+cvat_evaluacion_sintetica_lucas_v1_18,314,Air Conditioner,"[5, 588, 114, 816]",False
+cvat_evaluacion_sintetica_lucas_v1_18,315,Curtain,"[82, 283, 574, 353]",False
+cvat_evaluacion_sintetica_lucas_v1_18,316,Curtain,"[77, 333, 551, 510]",False
+cvat_evaluacion_sintetica_lucas_v1_18,317,Mirror,"[117, 96, 691, 197]",False
+cvat_evaluacion_sintetica_lucas_v1_18,318,Curtain,"[46, 472, 474, 567]",False
+cvat_evaluacion_sintetica_lucas_v1_18,319,Chest,"[640, 126, 993, 493]",False
+cvat_evaluacion_sintetica_lucas_v1_18,320,Wardrobe,"[23, 0, 812, 280]",True
+cvat_evaluacion_sintetica_lucas_v1_18,321,Pillow,"[425, 458, 514, 629]",True
+cvat_evaluacion_sintetica_lucas_v1_19,322,Window,"[5, 1, 528, 163]",False
+cvat_evaluacion_sintetica_lucas_v1_19,323,Curtain,"[9, 150, 581, 322]",True
+cvat_evaluacion_sintetica_lucas_v1_19,324,Lamp,"[447, 117, 647, 208]",True
+cvat_evaluacion_sintetica_lucas_v1_19,325,Thermos,"[510, 208, 644, 239]",False
+cvat_evaluacion_sintetica_lucas_v1_19,326,Nightstand,"[575, 103, 949, 329]",False
+cvat_evaluacion_sintetica_lucas_v1_19,327,Pillow,"[442, 326, 593, 503]",True
+cvat_evaluacion_sintetica_lucas_v1_19,328,Pillow,"[425, 482, 547, 613]",False
+cvat_evaluacion_sintetica_lucas_v1_19,329,Cushion,"[468, 376, 614, 539]",False
+cvat_evaluacion_sintetica_lucas_v1_19,330,Cushion,"[447, 526, 561, 634]",False
+cvat_evaluacion_sintetica_lucas_v1_19,331,Cushion,"[493, 500, 595, 629]",False
+cvat_evaluacion_sintetica_lucas_v1_19,332,Cushion,"[577, 534, 998, 975]",False
+cvat_evaluacion_sintetica_lucas_v1_19,333,Lamp,"[377, 625, 503, 683]",False
+cvat_evaluacion_sintetica_lucas_v1_19,334,Bookshelf,"[151, 455, 267, 660]",False
+cvat_evaluacion_sintetica_lucas_v1_19,335,Plant,"[7, 324, 289, 441]",True
+cvat_evaluacion_sintetica_lucas_v1_19,336,Bed,"[333, 267, 998, 987]",True
+cvat_evaluacion_sintetica_lucas_v1_19,337,Wardrobe,"[58, 679, 687, 1000]",False
+cvat_evaluacion_sintetica_lucas_v1_19,338,Curtain,"[61, 149, 556, 320]",False
+cvat_evaluacion_sintetica_lucas_v1_19,339,Comforter,"[514, 282, 1000, 974]",False
+cvat_evaluacion_sintetica_lucas_v1_20,340,Window,"[56, 166, 445, 395]",False
+cvat_evaluacion_sintetica_lucas_v1_20,341,Lamp,"[424, 375, 550, 420]",True
+cvat_evaluacion_sintetica_lucas_v1_20,342,Bunk Bed,"[189, 442, 901, 880]",True
+cvat_evaluacion_sintetica_lucas_v1_20,343,Nightstand,"[536, 338, 757, 480]",False
+cvat_evaluacion_sintetica_lucas_v1_20,344,Cushion,"[445, 537, 545, 604]",False
+cvat_evaluacion_sintetica_lucas_v1_20,345,Cushion,"[456, 480, 536, 543]",False
+cvat_evaluacion_sintetica_lucas_v1_20,346,Cushion,"[443, 601, 536, 664]",False
+cvat_evaluacion_sintetica_lucas_v1_20,347,Pillow,"[193, 492, 259, 629]",True
+cvat_evaluacion_sintetica_lucas_v1_20,348,Rug,"[705, 274, 1000, 916]",True
+cvat_evaluacion_sintetica_lucas_v1_20,349,Wardrobe,"[54, 838, 1000, 1000]",False
+cvat_evaluacion_sintetica_lucas_v1_20,350,Desk,"[672, 0, 1000, 254]",False
+cvat_evaluacion_sintetica_lucas_v1_20,351,Chair,"[631, 138, 831, 232]",False
+cvat_evaluacion_sintetica_lucas_v1_20,352,Curtain,"[59, 0, 714, 107]",False
+cvat_evaluacion_sintetica_lucas_v1_20,353,Curtain,"[54, 112, 810, 197]",False
+cvat_evaluacion_sintetica_lucas_v1_20,354,Curtain,"[59, 392, 545, 455]",False
+cvat_evaluacion_sintetica_lucas_v1_21,355,Office Chair,"[435, 504, 1000, 946]",False
+cvat_evaluacion_sintetica_lucas_v1_21,356,Vase,"[638, 70, 747, 151]",False
+cvat_evaluacion_sintetica_lucas_v1_21,357,Lamp,"[233, 43, 663, 272]",False
+cvat_evaluacion_sintetica_lucas_v1_21,358,Keyboard,"[550, 372, 700, 571]",False
+cvat_evaluacion_sintetica_lucas_v1_21,359,Laptop,"[384, 218, 621, 476]",True
+cvat_evaluacion_sintetica_lucas_v1_21,360,Mouse,"[528, 517, 557, 564]",False
+cvat_evaluacion_sintetica_lucas_v1_21,361,Book,"[468, 491, 510, 601]",False
+cvat_evaluacion_sintetica_lucas_v1_21,362,Picture,"[59, 533, 265, 680]",False
+cvat_evaluacion_sintetica_lucas_v1_21,363,Bookshelf,"[59, 707, 849, 995]",True
+cvat_evaluacion_sintetica_lucas_v1_21,364,Plant,"[59, 696, 475, 771]",False
+cvat_evaluacion_sintetica_lucas_v1_21,365,Plant,"[366, 429, 515, 497]",False
+cvat_evaluacion_sintetica_lucas_v1_21,366,Curtain,"[59, 412, 508, 497]",False
+cvat_evaluacion_sintetica_lucas_v1_21,367,Curtain,"[57, 12, 642, 222]",False
+cvat_evaluacion_sintetica_lucas_v1_21,368,Curtain,"[491, 499, 494, 505]",False
+cvat_evaluacion_sintetica_lucas_v1_21,369,Window,"[54, 151, 410, 418]",False
+cvat_evaluacion_sintetica_lucas_v1_21,370,Desk,"[459, 1, 1000, 667]",False
+cvat_evaluacion_sintetica_lucas_v1_22,371,Window,"[131, 739, 601, 999]",False
+cvat_evaluacion_sintetica_lucas_v1_22,372,Office Chair,"[280, 558, 1000, 921]",False
+cvat_evaluacion_sintetica_lucas_v1_22,373,Keyboard,"[557, 404, 700, 608]",True
+cvat_evaluacion_sintetica_lucas_v1_22,374,Mouse,"[543, 588, 589, 649]",False
+cvat_evaluacion_sintetica_lucas_v1_22,375,Monitor,"[287, 293, 561, 564]",True
+cvat_evaluacion_sintetica_lucas_v1_22,376,Computer Tower,"[298, 610, 533, 768]",False
+cvat_evaluacion_sintetica_lucas_v1_22,377,Plant,"[384, 553, 540, 639]",False
+cvat_evaluacion_sintetica_lucas_v1_22,378,Desk,"[463, 30, 994, 780]",False
+cvat_evaluacion_sintetica_lucas_v1_22,379,Plant,"[59, 51, 536, 243]",False
+cvat_evaluacion_sintetica_lucas_v1_22,380,Lamp,"[343, 143, 677, 330]",True
+cvat_evaluacion_sintetica_lucas_v1_22,381,Book,"[52, 249, 193, 271]",False
+cvat_evaluacion_sintetica_lucas_v1_22,382,Book,"[54, 274, 196, 291]",False
+cvat_evaluacion_sintetica_lucas_v1_22,383,Book,"[57, 291, 198, 310]",False
+cvat_evaluacion_sintetica_lucas_v1_23,384,Bookshelf,"[57, 1, 342, 578]",False
+cvat_evaluacion_sintetica_lucas_v1_23,385,Cushion,"[624, 846, 796, 1000]",True
+cvat_evaluacion_sintetica_lucas_v1_23,386,Cushion,"[528, 814, 747, 1000]",False
+cvat_evaluacion_sintetica_lucas_v1_23,387,Curtain,"[57, 680, 612, 1000]",False
+cvat_evaluacion_sintetica_lucas_v1_23,388,Office Chair,"[494, 391, 996, 667]",False
+cvat_evaluacion_sintetica_lucas_v1_23,389,Book,"[694, 193, 784, 342]",False
+cvat_evaluacion_sintetica_lucas_v1_23,390,Mouse,"[575, 455, 617, 493]",False
+cvat_evaluacion_sintetica_lucas_v1_23,391,Keyboard,"[591, 296, 682, 455]",False
+cvat_evaluacion_sintetica_lucas_v1_23,392,Computer Tower,"[389, 425, 572, 550]",False
+cvat_evaluacion_sintetica_lucas_v1_23,393,Monitor,"[354, 200, 642, 414]",True
+cvat_evaluacion_sintetica_lucas_v1_23,394,Vase,"[610, 71, 756, 150]",False
+cvat_evaluacion_sintetica_lucas_v1_23,395,Lamp,"[310, 0, 789, 188]",True
+cvat_evaluacion_sintetica_lucas_v1_23,396,Bookshelf,"[142, 329, 368, 604]",False
+cvat_evaluacion_sintetica_lucas_v1_23,397,Book,"[184, 342, 277, 400]",False
+cvat_evaluacion_sintetica_lucas_v1_23,398,Plant,"[203, 507, 333, 570]",False
+cvat_evaluacion_sintetica_lucas_v1_23,399,Plant,"[59, 476, 191, 582]",False
+cvat_evaluacion_sintetica_lucas_v1_23,400,Plant,"[61, 101, 308, 309]",True
+cvat_evaluacion_sintetica_lucas_v1_24,401,Cushion,"[579, 1, 728, 109]",False
+cvat_evaluacion_sintetica_lucas_v1_24,402,Window,"[54, 1, 472, 392]",True
+cvat_evaluacion_sintetica_lucas_v1_24,403,Picture,"[86, 416, 317, 496]",False
+cvat_evaluacion_sintetica_lucas_v1_24,404,Computer Tower,"[317, 830, 566, 947]",False
+cvat_evaluacion_sintetica_lucas_v1_24,405,Monitor,"[294, 610, 522, 822]",False
+cvat_evaluacion_sintetica_lucas_v1_24,406,Desk,"[452, 514, 993, 968]",False
+cvat_evaluacion_sintetica_lucas_v1_24,407,Office Chair,"[336, 432, 928, 685]",False
+cvat_evaluacion_sintetica_lucas_v1_24,408,Bed,"[528, 0, 1000, 437]",True
+cvat_evaluacion_sintetica_lucas_v1_24,409,Nightstand,"[615, 154, 831, 303]",False
+cvat_evaluacion_sintetica_lucas_v1_24,410,Plant,"[517, 210, 628, 263]",True
+cvat_evaluacion_sintetica_lucas_v1_24,411,Bookshelf,"[54, 521, 238, 1000]",False
+cvat_evaluacion_sintetica_lucas_v1_24,412,Rug,"[754, 321, 1000, 762]",False
+cvat_evaluacion_sintetica_lucas_v1_24,413,Keyboard,"[473, 596, 545, 725]",False
+cvat_evaluacion_sintetica_lucas_v1_24,414,Mouse,"[510, 726, 550, 760]",False
+cvat_evaluacion_sintetica_lucas_v1_24,415,Lamp,"[557, 164, 642, 207]",False
+cvat_evaluacion_sintetica_lucas_v1_25,416,Computer Tower,"[342, 414, 533, 550]",False
+cvat_evaluacion_sintetica_lucas_v1_25,417,Monitor,"[340, 563, 579, 791]",True
+cvat_evaluacion_sintetica_lucas_v1_25,418,Lamp,"[323, 818, 663, 979]",True
+cvat_evaluacion_sintetica_lucas_v1_25,419,Vase,"[540, 850, 617, 901]",False
+cvat_evaluacion_sintetica_lucas_v1_25,420,Office Chair,"[484, 333, 995, 635]",False
+cvat_evaluacion_sintetica_lucas_v1_25,421,Rug,"[728, 16, 998, 563]",False
+cvat_evaluacion_sintetica_lucas_v1_25,422,Notebook,"[600, 729, 705, 930]",False
+cvat_evaluacion_sintetica_lucas_v1_25,423,Picture,"[1, 853, 331, 1000]",False
+cvat_evaluacion_sintetica_lucas_v1_25,424,Window,"[0, 0, 445, 326]",False
+cvat_evaluacion_sintetica_lucas_v1_25,425,Desk,"[508, 332, 994, 995]",True
+cvat_evaluacion_sintetica_lucas_v1_25,426,Picture,"[43, 683, 328, 814]",False
+cvat_evaluacion_sintetica_lucas_v1_25,427,Picture,"[96, 563, 336, 658]",False
+cvat_evaluacion_sintetica_lucas_v1_25,428,Plant,"[121, 354, 412, 433]",False
+cvat_evaluacion_sintetica_lucas_v1_25,429,Bookshelf,"[180, 378, 312, 568]",False
+cvat_evaluacion_sintetica_lucas_v1_25,430,Bookshelf,"[461, 112, 714, 332]",False
+cvat_evaluacion_sintetica_lucas_v1_25,431,Plant,"[380, 184, 515, 334]",True
+cvat_evaluacion_sintetica_lucas_v1_25,432,Armchair,"[475, 9, 828, 179]",False
+cvat_evaluacion_sintetica_lucas_v1_25,433,Headphones,"[405, 357, 537, 416]",False
+cvat_evaluacion_sintetica_lucas_v1_25,434,Cup,"[502, 439, 567, 505]",False
+cvat_evaluacion_sintetica_lucas_v1_25,435,Keyboard,"[539, 522, 621, 684]",False
+cvat_evaluacion_sintetica_lucas_v1_25,436,Mouse,"[586, 693, 630, 733]",False
+cvat_evaluacion_sintetica_lucas_v1_25,437,Plant,"[386, 503, 540, 564]",False
+cvat_evaluacion_sintetica_lucas_v1_26,438,Lamp,"[116, 380, 388, 496]",False
+cvat_evaluacion_sintetica_lucas_v1_26,439,Plant,"[3, 463, 200, 560]",False
+cvat_evaluacion_sintetica_lucas_v1_26,440,Curtain,"[0, 0, 325, 138]",False
+cvat_evaluacion_sintetica_lucas_v1_26,441,Curtain,"[0, 335, 328, 418]",False
+cvat_evaluacion_sintetica_lucas_v1_26,442,Window,"[0, 120, 319, 343]",False
+cvat_evaluacion_sintetica_lucas_v1_26,443,Cabinet,"[396, 750, 602, 1000]",False
+cvat_evaluacion_sintetica_lucas_v1_26,444,Television,"[163, 816, 417, 1000]",True
+cvat_evaluacion_sintetica_lucas_v1_26,445,Rug,"[565, 89, 996, 1000]",False
+cvat_evaluacion_sintetica_lucas_v1_26,446,Plant,"[437, 550, 567, 659]",False
+cvat_evaluacion_sintetica_lucas_v1_26,447,Coffee Table,"[530, 317, 910, 768]",True
+cvat_evaluacion_sintetica_lucas_v1_26,448,Cup,"[526, 478, 598, 533]",False
+cvat_evaluacion_sintetica_lucas_v1_26,449,Book,"[54, 626, 130, 641]",False
+cvat_evaluacion_sintetica_lucas_v1_26,450,Book,"[317, 543, 389, 558]",False
+cvat_evaluacion_sintetica_lucas_v1_26,451,Cushion,"[337, 300, 467, 437]",False
+cvat_evaluacion_sintetica_lucas_v1_26,452,Cushion,"[393, 216, 507, 370]",False
+cvat_evaluacion_sintetica_lucas_v1_26,453,Sofa,"[325, 4, 751, 526]",True
+cvat_evaluacion_sintetica_lucas_v1_26,454,Book,"[60, 588, 130, 604]",False
+cvat_evaluacion_sintetica_lucas_v1_26,455,Bookshelf,"[9, 491, 537, 671]",True
+cvat_evaluacion_sintetica_lucas_v1_26,456,Blanket,"[481, 1, 861, 212]",False
+cvat_evaluacion_sintetica_lucas_v1_26,457,Plant,"[163, 654, 551, 801]",False
+cvat_evaluacion_sintetica_lucas_v1_26,458,Picture,"[0, 922, 84, 1000]",False
+cvat_evaluacion_sintetica_lucas_v1_27,459,Lamp,"[291, 143, 574, 243]",False
+cvat_evaluacion_sintetica_lucas_v1_27,460,Cabinet,"[603, 0, 958, 218]",False
+cvat_evaluacion_sintetica_lucas_v1_27,461,Curtain,"[132, 222, 710, 307]",False
+cvat_evaluacion_sintetica_lucas_v1_27,462,Curtain,"[140, 307, 665, 612]",True
+cvat_evaluacion_sintetica_lucas_v1_27,463,Curtain,"[165, 618, 593, 692]",False
+cvat_evaluacion_sintetica_lucas_v1_27,464,Sofa,"[491, 483, 981, 1000]",True
+cvat_evaluacion_sintetica_lucas_v1_27,465,Coffee Table,"[674, 372, 993, 630]",True
+cvat_evaluacion_sintetica_lucas_v1_27,466,Television,"[388, 8, 737, 142]",True
+cvat_evaluacion_sintetica_lucas_v1_27,467,Plant,"[23, 29, 367, 153]",False
+cvat_evaluacion_sintetica_lucas_v1_27,468,Plant,"[516, 132, 642, 213]",False
+cvat_evaluacion_sintetica_lucas_v1_27,469,Plant,"[617, 391, 761, 488]",False
+cvat_evaluacion_sintetica_lucas_v1_27,470,Cushion,"[554, 633, 619, 722]",False
+cvat_evaluacion_sintetica_lucas_v1_27,471,Cushion,"[537, 689, 628, 764]",False
+cvat_evaluacion_sintetica_lucas_v1_27,472,Cushion,"[605, 870, 726, 991]",False
+cvat_evaluacion_sintetica_lucas_v1_27,473,Picture,"[195, 818, 474, 1000]",False
+cvat_evaluacion_sintetica_lucas_v1_27,474,Rug,"[746, 287, 995, 801]",False
+cvat_evaluacion_sintetica_lucas_v1_27,475,Ceiling Fan,"[3, 395, 207, 767]",True
+cvat_evaluacion_sintetica_lucas_v1_28,476,Cushion,"[444, 99, 633, 285]",False
+cvat_evaluacion_sintetica_lucas_v1_28,477,Shelf,"[107, 135, 221, 347]",False
+cvat_evaluacion_sintetica_lucas_v1_28,478,Shelf,"[230, 285, 305, 393]",False
+cvat_evaluacion_sintetica_lucas_v1_28,479,Curtain,"[174, 421, 440, 496]",False
+cvat_evaluacion_sintetica_lucas_v1_28,480,Curtain,"[170, 495, 544, 672]",False
+cvat_evaluacion_sintetica_lucas_v1_28,481,Curtain,"[165, 678, 607, 764]",False
+cvat_evaluacion_sintetica_lucas_v1_28,482,Air Conditioner,"[86, 780, 168, 957]",False
+cvat_evaluacion_sintetica_lucas_v1_28,483,Television,"[256, 934, 502, 1000]",True
+cvat_evaluacion_sintetica_lucas_v1_28,484,Cabinet,"[495, 859, 825, 1000]",False
+cvat_evaluacion_sintetica_lucas_v1_28,485,Plant,"[26, 97, 435, 234]",False
+cvat_evaluacion_sintetica_lucas_v1_28,486,Plant,"[389, 854, 663, 901]",False
+cvat_evaluacion_sintetica_lucas_v1_28,487,Plant,"[530, 607, 649, 689]",False
+cvat_evaluacion_sintetica_lucas_v1_28,488,Coffee Table,"[579, 538, 907, 738]",True
+cvat_evaluacion_sintetica_lucas_v1_28,489,Ottoman,"[765, 659, 998, 879]",False
+cvat_evaluacion_sintetica_lucas_v1_28,490,Sofa,"[405, 64, 993, 622]",True
+cvat_evaluacion_sintetica_lucas_v1_28,491,Lamp,"[123, 1, 993, 183]",True
+cvat_evaluacion_sintetica_lucas_v1_28,492,Cushion,"[544, 216, 646, 332]",False
+cvat_evaluacion_sintetica_lucas_v1_28,493,Cushion,"[516, 262, 647, 363]",True
+cvat_evaluacion_sintetica_lucas_v1_28,494,Cushion,"[489, 288, 630, 382]",False
+cvat_evaluacion_sintetica_lucas_v1_28,495,Cushion,"[435, 460, 526, 518]",False
+cvat_evaluacion_sintetica_lucas_v1_28,496,Cushion,"[421, 397, 539, 478]",False
+cvat_evaluacion_sintetica_lucas_v1_28,497,Cushion,"[409, 255, 553, 376]",False
+cvat_evaluacion_sintetica_lucas_v1_28,498,Rug,"[639, 399, 1000, 1000]",False
+cvat_evaluacion_sintetica_lucas_v1_28,499,Lamp,"[0, 557, 54, 659]",False
+cvat_evaluacion_sintetica_lucas_v1_29,500,Curtain,"[23, 7, 374, 66]",False
+cvat_evaluacion_sintetica_lucas_v1_29,501,Curtain,"[37, 59, 533, 382]",False
+cvat_evaluacion_sintetica_lucas_v1_29,502,Curtain,"[72, 376, 502, 459]",False
+cvat_evaluacion_sintetica_lucas_v1_29,503,Sofa,"[354, 0, 991, 329]",True
+cvat_evaluacion_sintetica_lucas_v1_29,504,Cushion,"[532, 5, 665, 188]",False
+cvat_evaluacion_sintetica_lucas_v1_29,505,Cushion,"[461, 21, 582, 134]",False
+cvat_evaluacion_sintetica_lucas_v1_29,506,Cushion,"[461, 105, 614, 210]",False
+cvat_evaluacion_sintetica_lucas_v1_29,507,Cushion,"[381, 24, 463, 92]",False
+cvat_evaluacion_sintetica_lucas_v1_29,508,Blanket,"[423, 170, 560, 359]",False
+cvat_evaluacion_sintetica_lucas_v1_29,509,Armchair,"[625, 630, 993, 1000]",False
+cvat_evaluacion_sintetica_lucas_v1_29,510,Chest,"[521, 778, 681, 970]",False
+cvat_evaluacion_sintetica_lucas_v1_29,511,Rug,"[538, 221, 959, 809]",False
+cvat_evaluacion_sintetica_lucas_v1_29,512,Coffee Table,"[485, 329, 794, 605]",True
+cvat_evaluacion_sintetica_lucas_v1_29,513,Vase,"[472, 428, 535, 468]",False
+cvat_evaluacion_sintetica_lucas_v1_29,514,Cabinet,"[397, 528, 656, 851]",False
+cvat_evaluacion_sintetica_lucas_v1_29,515,Television,"[219, 604, 432, 764]",True
+cvat_evaluacion_sintetica_lucas_v1_29,516,Plant,"[265, 510, 529, 588]",False
+cvat_evaluacion_sintetica_lucas_v1_29,517,Lamp,"[188, 453, 515, 523]",False
+cvat_evaluacion_sintetica_lucas_v1_29,518,Picture,"[99, 793, 272, 1000]",True
+cvat_evaluacion_sintetica_lucas_v1_30,519,Curtain,"[177, 173, 545, 274]",False
+cvat_evaluacion_sintetica_lucas_v1_30,520,Curtain,"[198, 281, 585, 501]",False
+cvat_evaluacion_sintetica_lucas_v1_30,521,Curtain,"[216, 507, 585, 581]",False
+cvat_evaluacion_sintetica_lucas_v1_30,522,Plant,"[366, 146, 504, 236]",False
+cvat_evaluacion_sintetica_lucas_v1_30,523,Plant,"[365, 521, 583, 596]",False
+cvat_evaluacion_sintetica_lucas_v1_30,524,Plant,"[462, 419, 617, 507]",False
+cvat_evaluacion_sintetica_lucas_v1_30,525,Television,"[301, 605, 480, 737]",True
+cvat_evaluacion_sintetica_lucas_v1_30,526,Cabinet,"[465, 567, 682, 810]",False
+cvat_evaluacion_sintetica_lucas_v1_30,527,Cabinet,"[626, 844, 964, 1000]",False
+cvat_evaluacion_sintetica_lucas_v1_30,528,Book,"[632, 479, 659, 561]",False
+cvat_evaluacion_sintetica_lucas_v1_30,529,Picture,"[226, 891, 432, 984]",False
+cvat_evaluacion_sintetica_lucas_v1_30,530,Picture,"[89, 43, 437, 104]",False
+cvat_evaluacion_sintetica_lucas_v1_30,531,Picture,"[21, 2, 447, 44]",False
+cvat_evaluacion_sintetica_lucas_v1_30,532,Lamp,"[259, 180, 412, 306]",True
+cvat_evaluacion_sintetica_lucas_v1_30,533,Rug,"[599, 312, 1000, 862]",False
+cvat_evaluacion_sintetica_lucas_v1_30,534,Blanket,"[734, 4, 1000, 233]",False
+cvat_evaluacion_sintetica_lucas_v1_30,535,Cushion,"[469, 141, 507, 194]",False
+cvat_evaluacion_sintetica_lucas_v1_30,536,Cushion,"[494, 158, 567, 232]",False
+cvat_evaluacion_sintetica_lucas_v1_30,537,Cushion,"[541, 129, 704, 306]",False
+cvat_evaluacion_sintetica_lucas_v1_30,538,Cushion,"[594, 118, 744, 289]",True
+cvat_evaluacion_sintetica_lucas_v1_30,539,Sofa,"[459, 4, 961, 464]",True
+cvat_evaluacion_sintetica_lucas_v1_30,540,Coffee Table,"[585, 374, 853, 696]",True
+cvat_evaluacion_sintetica_lucas_v1_30,541,Mirror,"[104, 855, 553, 1000]",False

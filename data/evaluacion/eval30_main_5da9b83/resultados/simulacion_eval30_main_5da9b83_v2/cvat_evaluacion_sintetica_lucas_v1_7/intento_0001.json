@@ -1,0 +1,80 @@
+{
+  "run_id": "simulacion_eval30_main_5da9b83_v2",
+  "image_id": "cvat_evaluacion_sintetica_lucas_v1_7",
+  "sha256": "b058d47c49d5efd6f5ff16187dd0c6253d38cc8642008f71aca29ac21d4e7f96",
+  "origen": "sintetica",
+  "modo": "simulado",
+  "conjunto": "evaluacion_final",
+  "config_sha256": "87c8a73293db867e520454e690cd833f6f8b4327c1e81e3580067ad06cbc141f",
+  "modelo": "gemini-3.6-flash",
+  "prompt_sha256": "d94823281f279fc36402c35e6797182b3694de47e2e4d32750997c4ddff829d7",
+  "schema_version": 1,
+  "schema_sha256": "1b8cf05c163ef4c705754cbb5d40083eeb70ce753761e0ab97333f9e53fdfd41",
+  "intento": 1,
+  "inicio_utc": "2026-12-01T22:01:52.375861+00:00",
+  "estado": "valida",
+  "duracion_segundos": 0.0012908999997307546,
+  "respuesta": {
+    "estado": "UTILIZABLE",
+    "objetos": [
+      {
+        "id_local": "obj_1",
+        "nombre_en": "chair",
+        "nombre_es": "silla",
+        "recuadro": {
+          "ymin": 100,
+          "xmin": 150,
+          "ymax": 800,
+          "xmax": 850
+        },
+        "frase_en": "This is a chair.",
+        "frase_es": "Esta es una silla."
+      }
+    ],
+    "actividades": [
+      {
+        "id_local": "act_1",
+        "objetos_relacionados": [
+          "obj_1"
+        ],
+        "pregunta": "What is this?",
+        "opciones": [
+          {
+            "opcion_id": "A",
+            "texto": "A chair"
+          },
+          {
+            "opcion_id": "B",
+            "texto": "A book"
+          },
+          {
+            "opcion_id": "C",
+            "texto": "A bottle"
+          }
+        ],
+        "opcion_correcta_id": "A",
+        "explicacion": "Chair significa silla."
+      }
+    ]
+  },
+  "error_codigo": null,
+  "llamadas": [
+    {
+      "inicio_utc": "2026-12-01T22:01:53.075964+00:00",
+      "configuracion_enviada": {
+        "http_options": {
+          "timeout": 60000
+        },
+        "temperature": 0.2,
+        "response_mime_type": "application/json"
+      },
+      "estado": "recibida",
+      "tokens": null,
+      "respuesta_texto": "{\n  \"estado\": \"UTILIZABLE\",\n  \"objetos\": [{\n    \"id_local\": \"obj_1\",\n    \"nombre_en\": \"chair\",\n    \"nombre_es\": \"silla\",\n    \"recuadro\": {\"ymin\": 100, \"xmin\": 150, \"ymax\": 800, \"xmax\": 850},\n    \"frase_en\": \"This is a chair.\",\n    \"frase_es\": \"Esta es una silla.\"\n  }],\n  \"actividades\": [{\n    \"id_local\": \"act_1\",\n    \"objetos_relacionados\": [\"obj_1\"],\n    \"pregunta\": \"What is this?\",\n    \"opciones\": [{\"opcion_id\": \"A\", \"texto\": \"A chair\"}, {\"opcion_id\": \"B\", \"texto\": \"A book\"}, {\"opcion_id\": \"C\", \"texto\": \"A bottle\"}],\n    \"opcion_correcta_id\": \"A\",\n    \"explicacion\": \"Chair significa silla.\"\n  }]\n}\n",
+      "modelo_version_reportada": null,
+      "duracion_segundos": 0.00014820000069448724
+    }
+  ],
+  "imagen_preparada_sha256": "e6bf0053a71d031a47561689632489675b2e9c4bee7042b22574a96f7af1b23e",
+  "fin_utc": "2026-12-01T22:01:53.076269+00:00"
+}

@@ -1,0 +1,161 @@
+{
+  "run_id": "eval30_gemini36_main_5da9b83_real_v2",
+  "image_id": "cvat_evaluacion_sintetica_lucas_v1_20",
+  "sha256": "10e17748c5d7cc138924864daeb42610aa3aef6bfdb2fa8ec4479878b2eae688",
+  "origen": "sintetica",
+  "modo": "real",
+  "conjunto": "evaluacion_final",
+  "config_sha256": "c485c5ced88d6be161e92627a491f82bba22aff01b7efb47d9733225da8b1f9f",
+  "modelo": "gemini-3.6-flash",
+  "prompt_sha256": "d94823281f279fc36402c35e6797182b3694de47e2e4d32750997c4ddff829d7",
+  "schema_version": 1,
+  "schema_sha256": "1b8cf05c163ef4c705754cbb5d40083eeb70ce753761e0ab97333f9e53fdfd41",
+  "intento": 1,
+  "inicio_utc": "2026-12-01T22:06:58.104057+00:00",
+  "estado": "valida",
+  "duracion_segundos": 12.777571599999646,
+  "respuesta": {
+    "estado": "UTILIZABLE",
+    "objetos": [
+      {
+        "id_local": "obj_1",
+        "nombre_en": "bunk bed",
+        "nombre_es": "litera",
+        "recuadro": {
+          "ymin": 211,
+          "xmin": 444,
+          "ymax": 887,
+          "xmax": 883
+        },
+        "frase_en": "The kids sleep on the bunk bed.",
+        "frase_es": "Los niños duermen en la litera."
+      },
+      {
+        "id_local": "obj_2",
+        "nombre_en": "lamp",
+        "nombre_es": "lámpara",
+        "recuadro": {
+          "ymin": 426,
+          "xmin": 370,
+          "ymax": 550,
+          "xmax": 422
+        },
+        "frase_en": "The small lamp is on the nightstand.",
+        "frase_es": "La lámpara pequeña está sobre la mesita de noche."
+      },
+      {
+        "id_local": "obj_3",
+        "nombre_en": "globe",
+        "nombre_es": "globo terráqueo",
+        "recuadro": {
+          "ymin": 504,
+          "xmin": 0,
+          "ymax": 775,
+          "xmax": 110
+        },
+        "frase_en": "There is a blue globe on the desk.",
+        "frase_es": "Hay un globo terráqueo azul sobre el escritorio."
+      },
+      {
+        "id_local": "obj_4",
+        "nombre_en": "rug",
+        "nombre_es": "alfombra",
+        "recuadro": {
+          "ymin": 712,
+          "xmin": 279,
+          "ymax": 996,
+          "xmax": 874
+        },
+        "frase_en": "The soft rug is on the floor.",
+        "frase_es": "La alfombra suave está en el suelo."
+      },
+      {
+        "id_local": "obj_5",
+        "nombre_en": "pillow",
+        "nombre_es": "almohada",
+        "recuadro": {
+          "ymin": 446,
+          "xmin": 535,
+          "ymax": 538,
+          "xmax": 608
+        },
+        "frase_en": "The Spiderman pillow is on the bed.",
+        "frase_es": "La almohada de Spiderman está sobre la cama."
+      }
+    ],
+    "actividades": [
+      {
+        "id_local": "act_1",
+        "objetos_relacionados": [
+          "obj_2"
+        ],
+        "pregunta": "Where is the small lamp located?",
+        "opciones": [
+          {
+            "opcion_id": "A",
+            "texto": "On the desk"
+          },
+          {
+            "opcion_id": "B",
+            "texto": "On the nightstand"
+          },
+          {
+            "opcion_id": "C",
+            "texto": "Under the rug"
+          }
+        ],
+        "opcion_correcta_id": "B",
+        "explicacion": "'Nightstand' significa mesita de noche. La lámpara está ubicada sobre la mesita de noche junto a la cama."
+      },
+      {
+        "id_local": "act_2",
+        "objetos_relacionados": [
+          "obj_3"
+        ],
+        "pregunta": "What spherical object on the table shows maps of the Earth?",
+        "opciones": [
+          {
+            "opcion_id": "A",
+            "texto": "Globe"
+          },
+          {
+            "opcion_id": "B",
+            "texto": "Pillow"
+          },
+          {
+            "opcion_id": "C",
+            "texto": "Rug"
+          }
+        ],
+        "opcion_correcta_id": "A",
+        "explicacion": "'Globe' es la palabra en inglés para globo terráqueo."
+      }
+    ]
+  },
+  "error_codigo": null,
+  "llamadas": [
+    {
+      "inicio_utc": "2026-12-01T22:06:59.318819+00:00",
+      "configuracion_enviada": {
+        "http_options": {
+          "timeout": 60000
+        },
+        "temperature": 0.2,
+        "response_mime_type": "application/json"
+      },
+      "estado": "recibida",
+      "tokens": {
+        "prompt_token_count": 1916,
+        "candidates_token_count": 639,
+        "total_token_count": 3824,
+        "thoughts_token_count": 1269,
+        "cached_content_token_count": null
+      },
+      "respuesta_texto": "{\"estado\":\"UTILIZABLE\",\"objetos\":[{\"id_local\":\"obj_1\",\"nombre_en\":\"bunk bed\",\"nombre_es\":\"litera\",\"recuadro\":{\"ymin\":211,\"xmin\":444,\"ymax\":887,\"xmax\":883},\"frase_en\":\"The kids sleep on the bunk bed.\",\"frase_es\":\"Los niños duermen en la litera.\"},{\"id_local\":\"obj_2\",\"nombre_en\":\"lamp\",\"nombre_es\":\"lámpara\",\"recuadro\":{\"ymin\":426,\"xmin\":370,\"ymax\":550,\"xmax\":422},\"frase_en\":\"The small lamp is on the nightstand.\",\"frase_es\":\"La lámpara pequeña está sobre la mesita de noche.\"},{\"id_local\":\"obj_3\",\"nombre_en\":\"globe\",\"nombre_es\":\"globo terráqueo\",\"recuadro\":{\"ymin\":504,\"xmin\":0,\"ymax\":775,\"xmax\":110},\"frase_en\":\"There is a blue globe on the desk.\",\"frase_es\":\"Hay un globo terráqueo azul sobre el escritorio.\"},{\"id_local\":\"obj_4\",\"nombre_en\":\"rug\",\"nombre_es\":\"alfombra\",\"recuadro\":{\"ymin\":712,\"xmin\":279,\"ymax\":996,\"xmax\":874},\"frase_en\":\"The soft rug is on the floor.\",\"frase_es\":\"La alfombra suave está en el suelo.\"},{\"id_local\":\"obj_5\",\"nombre_en\":\"pillow\",\"nombre_es\":\"almohada\",\"recuadro\":{\"ymin\":446,\"xmin\":535,\"ymax\":538,\"xmax\":608},\"frase_en\":\"The Spiderman pillow is on the bed.\",\"frase_es\":\"La almohada de Spiderman está sobre la cama.\"}],\"actividades\":[{\"id_local\":\"act_1\",\"objetos_relacionados\":[\"obj_2\"],\"pregunta\":\"Where is the small lamp located?\",\"opciones\":[{\"opcion_id\":\"A\",\"texto\":\"On the desk\"},{\"opcion_id\":\"B\",\"texto\":\"On the nightstand\"},{\"opcion_id\":\"C\",\"texto\":\"Under the rug\"}],\"opcion_correcta_id\":\"B\",\"explicacion\":\"'Nightstand' significa mesita de noche. La lámpara está ubicada sobre la mesita de noche junto a la cama.\"},{\"id_local\":\"act_2\",\"objetos_relacionados\":[\"obj_3\"],\"pregunta\":\"What spherical object on the table shows maps of the Earth?\",\"opciones\":[{\"opcion_id\":\"A\",\"texto\":\"Globe\"},{\"opcion_id\":\"B\",\"texto\":\"Pillow\"},{\"opcion_id\":\"C\",\"texto\":\"Rug\"}],\"opcion_correcta_id\":\"A\",\"explicacion\":\"'Globe' es la palabra en inglés para globo terráqueo.\"}]}",
+      "modelo_version_reportada": "gemini-3.6-flash",
+      "duracion_segundos": 12.77428289999807
+    }
+  ],
+  "imagen_preparada_sha256": "bbae4c43fd77b0d01cb9b7a808423af6727a8d6c8652c67aad03e04b447ced99",
+  "fin_utc": "2026-12-01T22:07:12.094102+00:00"
+}

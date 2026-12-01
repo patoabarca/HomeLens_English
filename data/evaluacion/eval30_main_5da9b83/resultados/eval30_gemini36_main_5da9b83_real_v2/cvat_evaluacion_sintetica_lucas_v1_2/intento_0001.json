@@ -1,0 +1,161 @@
+{
+  "run_id": "eval30_gemini36_main_5da9b83_real_v2",
+  "image_id": "cvat_evaluacion_sintetica_lucas_v1_2",
+  "sha256": "eff4e6a6c3f684ecc3c93999cacb188df4871cc2f4ce3c678ca1ed8bca2949e4",
+  "origen": "sintetica",
+  "modo": "real",
+  "conjunto": "evaluacion_final",
+  "config_sha256": "c485c5ced88d6be161e92627a491f82bba22aff01b7efb47d9733225da8b1f9f",
+  "modelo": "gemini-3.6-flash",
+  "prompt_sha256": "d94823281f279fc36402c35e6797182b3694de47e2e4d32750997c4ddff829d7",
+  "schema_version": 1,
+  "schema_sha256": "1b8cf05c163ef4c705754cbb5d40083eeb70ce753761e0ab97333f9e53fdfd41",
+  "intento": 1,
+  "inicio_utc": "2026-12-01T22:02:31.701680+00:00",
+  "estado": "valida",
+  "duracion_segundos": 16.02570460000061,
+  "respuesta": {
+    "estado": "UTILIZABLE",
+    "objetos": [
+      {
+        "id_local": "obj_1",
+        "nombre_en": "towel",
+        "nombre_es": "toalla",
+        "recuadro": {
+          "ymin": 121,
+          "xmin": 279,
+          "ymax": 436,
+          "xmax": 370
+        },
+        "frase_en": "The blue towel is hanging on the wall.",
+        "frase_es": "La toalla azul está colgada en la pared."
+      },
+      {
+        "id_local": "obj_2",
+        "nombre_en": "toilet",
+        "nombre_es": "inodoro",
+        "recuadro": {
+          "ymin": 513,
+          "xmin": 401,
+          "ymax": 955,
+          "xmax": 678
+        },
+        "frase_en": "The toilet is next to the shower.",
+        "frase_es": "El inodoro está al lado de la ducha."
+      },
+      {
+        "id_local": "obj_3",
+        "nombre_en": "mirror",
+        "nombre_es": "espejo",
+        "recuadro": {
+          "ymin": 0,
+          "xmin": 4,
+          "ymax": 508,
+          "xmax": 246
+        },
+        "frase_en": "There is a mirror above the sink.",
+        "frase_es": "Hay un espejo encima del lavabo."
+      },
+      {
+        "id_local": "obj_4",
+        "nombre_en": "plant",
+        "nombre_es": "planta",
+        "recuadro": {
+          "ymin": 0,
+          "xmin": 428,
+          "ymax": 235,
+          "xmax": 529
+        },
+        "frase_en": "A green plant sits on the shelf.",
+        "frase_es": "Una planta verde está en el estante."
+      },
+      {
+        "id_local": "obj_5",
+        "nombre_en": "sink",
+        "nombre_es": "lavabo",
+        "recuadro": {
+          "ymin": 604,
+          "xmin": 28,
+          "ymax": 894,
+          "xmax": 435
+        },
+        "frase_en": "The sink is clean and white.",
+        "frase_es": "El lavabo está limpio y blanco."
+      }
+    ],
+    "actividades": [
+      {
+        "id_local": "act_1",
+        "objetos_relacionados": [
+          "obj_2"
+        ],
+        "pregunta": "¿Cómo se dice \"inodoro\" en inglés?",
+        "opciones": [
+          {
+            "opcion_id": "A",
+            "texto": "Sink"
+          },
+          {
+            "opcion_id": "B",
+            "texto": "Toilet"
+          },
+          {
+            "opcion_id": "C",
+            "texto": "Shower"
+          }
+        ],
+        "opcion_correcta_id": "B",
+        "explicacion": "\"Toilet\" significa inodoro en inglés."
+      },
+      {
+        "id_local": "act_2",
+        "objetos_relacionados": [
+          "obj_1"
+        ],
+        "pregunta": "What color is the towel hanging on the wall ring?",
+        "opciones": [
+          {
+            "opcion_id": "A",
+            "texto": "Blue"
+          },
+          {
+            "opcion_id": "B",
+            "texto": "Red"
+          },
+          {
+            "opcion_id": "C",
+            "texto": "Yellow"
+          }
+        ],
+        "opcion_correcta_id": "A",
+        "explicacion": "La toalla colgada en el aro de la pared es azul (\"blue\")."
+      }
+    ]
+  },
+  "error_codigo": null,
+  "llamadas": [
+    {
+      "inicio_utc": "2026-12-01T22:02:32.844291+00:00",
+      "configuracion_enviada": {
+        "http_options": {
+          "timeout": 60000
+        },
+        "temperature": 0.2,
+        "response_mime_type": "application/json"
+      },
+      "estado": "recibida",
+      "tokens": {
+        "prompt_token_count": 1916,
+        "candidates_token_count": 599,
+        "total_token_count": 3292,
+        "thoughts_token_count": 777,
+        "cached_content_token_count": null
+      },
+      "respuesta_texto": "{\"estado\":\"UTILIZABLE\",\"objetos\":[{\"id_local\":\"obj_1\",\"nombre_en\":\"towel\",\"nombre_es\":\"toalla\",\"recuadro\":{\"ymin\":121,\"xmin\":279,\"ymax\":436,\"xmax\":370},\"frase_en\":\"The blue towel is hanging on the wall.\",\"frase_es\":\"La toalla azul está colgada en la pared.\"},{\"id_local\":\"obj_2\",\"nombre_en\":\"toilet\",\"nombre_es\":\"inodoro\",\"recuadro\":{\"ymin\":513,\"xmin\":401,\"ymax\":955,\"xmax\":678},\"frase_en\":\"The toilet is next to the shower.\",\"frase_es\":\"El inodoro está al lado de la ducha.\"},{\"id_local\":\"obj_3\",\"nombre_en\":\"mirror\",\"nombre_es\":\"espejo\",\"recuadro\":{\"ymin\":0,\"xmin\":4,\"ymax\":508,\"xmax\":246},\"frase_en\":\"There is a mirror above the sink.\",\"frase_es\":\"Hay un espejo encima del lavabo.\"},{\"id_local\":\"obj_4\",\"nombre_en\":\"plant\",\"nombre_es\":\"planta\",\"recuadro\":{\"ymin\":0,\"xmin\":428,\"ymax\":235,\"xmax\":529},\"frase_en\":\"A green plant sits on the shelf.\",\"frase_es\":\"Una planta verde está en el estante.\"},{\"id_local\":\"obj_5\",\"nombre_en\":\"sink\",\"nombre_es\":\"lavabo\",\"recuadro\":{\"ymin\":604,\"xmin\":28,\"ymax\":894,\"xmax\":435},\"frase_en\":\"The sink is clean and white.\",\"frase_es\":\"El lavabo está limpio y blanco.\"}],\"actividades\":[{\"id_local\":\"act_1\",\"objetos_relacionados\":[\"obj_2\"],\"pregunta\":\"¿Cómo se dice \\\"inodoro\\\" en inglés?\",\"opciones\":[{\"opcion_id\":\"A\",\"texto\":\"Sink\"},{\"opcion_id\":\"B\",\"texto\":\"Toilet\"},{\"opcion_id\":\"C\",\"texto\":\"Shower\"}],\"opcion_correcta_id\":\"B\",\"explicacion\":\"\\\"Toilet\\\" significa inodoro en inglés.\"},{\"id_local\":\"act_2\",\"objetos_relacionados\":[\"obj_1\"],\"pregunta\":\"What color is the towel hanging on the wall ring?\",\"opciones\":[{\"opcion_id\":\"A\",\"texto\":\"Blue\"},{\"opcion_id\":\"B\",\"texto\":\"Red\"},{\"opcion_id\":\"C\",\"texto\":\"Yellow\"}],\"opcion_correcta_id\":\"A\",\"explicacion\":\"La toalla colgada en el aro de la pared es azul (\\\"blue\\\").\"}]}",
+      "modelo_version_reportada": "gemini-3.6-flash",
+      "duracion_segundos": 16.02407099999982
+    }
+  ],
+  "imagen_preparada_sha256": "b35ce85785edbef7c68abbe6d10664f4a3b7536ba2754c3bf70c785a92b23557",
+  "fin_utc": "2026-12-01T22:02:48.869097+00:00"
+}

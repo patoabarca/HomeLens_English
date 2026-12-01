@@ -1,0 +1,161 @@
+{
+  "run_id": "eval30_gemini36_main_5da9b83_real_v2",
+  "image_id": "cvat_evaluacion_sintetica_lucas_v1_24",
+  "sha256": "92cb3cbaf32ea07f2a6810de22b441ed25c301ef7474c21cae7dbf442b80481f",
+  "origen": "sintetica",
+  "modo": "real",
+  "conjunto": "evaluacion_final",
+  "config_sha256": "c485c5ced88d6be161e92627a491f82bba22aff01b7efb47d9733225da8b1f9f",
+  "modelo": "gemini-3.6-flash",
+  "prompt_sha256": "d94823281f279fc36402c35e6797182b3694de47e2e4d32750997c4ddff829d7",
+  "schema_version": 1,
+  "schema_sha256": "1b8cf05c163ef4c705754cbb5d40083eeb70ce753761e0ab97333f9e53fdfd41",
+  "intento": 1,
+  "inicio_utc": "2026-12-01T22:07:52.360948+00:00",
+  "estado": "valida",
+  "duracion_segundos": 12.681355100001383,
+  "respuesta": {
+    "estado": "UTILIZABLE",
+    "objetos": [
+      {
+        "id_local": "obj_1",
+        "nombre_en": "chair",
+        "nombre_es": "silla",
+        "recuadro": {
+          "ymin": 335,
+          "xmin": 448,
+          "ymax": 929,
+          "xmax": 686
+        },
+        "frase_en": "The chair is black and red.",
+        "frase_es": "La silla es negra y roja."
+      },
+      {
+        "id_local": "obj_2",
+        "nombre_en": "computer monitor",
+        "nombre_es": "monitor de computadora",
+        "recuadro": {
+          "ymin": 304,
+          "xmin": 614,
+          "ymax": 497,
+          "xmax": 822
+        },
+        "frase_en": "The computer monitor is on the desk.",
+        "frase_es": "El monitor de computadora está sobre el escritorio."
+      },
+      {
+        "id_local": "obj_3",
+        "nombre_en": "plant",
+        "nombre_es": "planta",
+        "recuadro": {
+          "ymin": 513,
+          "xmin": 203,
+          "ymax": 611,
+          "xmax": 270
+        },
+        "frase_en": "There is a small green plant on the bedside table.",
+        "frase_es": "Hay una pequeña planta verde sobre la mesa de noche."
+      },
+      {
+        "id_local": "obj_4",
+        "nombre_en": "bed",
+        "nombre_es": "cama",
+        "recuadro": {
+          "ymin": 520,
+          "xmin": 0,
+          "ymax": 998,
+          "xmax": 480
+        },
+        "frase_en": "The bed has a blue blanket.",
+        "frase_es": "La cama tiene una manta azul."
+      },
+      {
+        "id_local": "obj_5",
+        "nombre_en": "window",
+        "nombre_es": "ventana",
+        "recuadro": {
+          "ymin": 65,
+          "xmin": 0,
+          "ymax": 508,
+          "xmax": 388
+        },
+        "frase_en": "Light comes in through the window.",
+        "frase_es": "La luz entra a través de la ventana."
+      }
+    ],
+    "actividades": [
+      {
+        "id_local": "act_1",
+        "objetos_relacionados": [
+          "obj_2"
+        ],
+        "pregunta": "Where is the computer monitor located?",
+        "opciones": [
+          {
+            "opcion_id": "A",
+            "texto": "Under the bed"
+          },
+          {
+            "opcion_id": "B",
+            "texto": "On the desk"
+          },
+          {
+            "opcion_id": "C",
+            "texto": "Inside the closet"
+          }
+        ],
+        "opcion_correcta_id": "B",
+        "explicacion": "En inglés, 'On the desk' significa 'sobre el escritorio', que es donde se encuentra el monitor."
+      },
+      {
+        "id_local": "act_2",
+        "objetos_relacionados": [
+          "obj_1"
+        ],
+        "pregunta": "What colors are featured on the chair?",
+        "opciones": [
+          {
+            "opcion_id": "A",
+            "texto": "Black and red"
+          },
+          {
+            "opcion_id": "B",
+            "texto": "Yellow and green"
+          },
+          {
+            "opcion_id": "C",
+            "texto": "White and pink"
+          }
+        ],
+        "opcion_correcta_id": "A",
+        "explicacion": "'Black and red' significa 'negro y rojo', los colores principales de la silla."
+      }
+    ]
+  },
+  "error_codigo": null,
+  "llamadas": [
+    {
+      "inicio_utc": "2026-12-01T22:07:53.128416+00:00",
+      "configuracion_enviada": {
+        "http_options": {
+          "timeout": 60000
+        },
+        "temperature": 0.2,
+        "response_mime_type": "application/json"
+      },
+      "estado": "recibida",
+      "tokens": {
+        "prompt_token_count": 1916,
+        "candidates_token_count": 616,
+        "total_token_count": 3814,
+        "thoughts_token_count": 1282,
+        "cached_content_token_count": null
+      },
+      "respuesta_texto": "{\"estado\":\"UTILIZABLE\",\"objetos\":[{\"id_local\":\"obj_1\",\"nombre_en\":\"chair\",\"nombre_es\":\"silla\",\"recuadro\":{\"ymin\":335,\"xmin\":448,\"ymax\":929,\"xmax\":686},\"frase_en\":\"The chair is black and red.\",\"frase_es\":\"La silla es negra y roja.\"},{\"id_local\":\"obj_2\",\"nombre_en\":\"computer monitor\",\"nombre_es\":\"monitor de computadora\",\"recuadro\":{\"ymin\":304,\"xmin\":614,\"ymax\":497,\"xmax\":822},\"frase_en\":\"The computer monitor is on the desk.\",\"frase_es\":\"El monitor de computadora está sobre el escritorio.\"},{\"id_local\":\"obj_3\",\"nombre_en\":\"plant\",\"nombre_es\":\"planta\",\"recuadro\":{\"ymin\":513,\"xmin\":203,\"ymax\":611,\"xmax\":270},\"frase_en\":\"There is a small green plant on the bedside table.\",\"frase_es\":\"Hay una pequeña planta verde sobre la mesa de noche.\"},{\"id_local\":\"obj_4\",\"nombre_en\":\"bed\",\"nombre_es\":\"cama\",\"recuadro\":{\"ymin\":520,\"xmin\":0,\"ymax\":998,\"xmax\":480},\"frase_en\":\"The bed has a blue blanket.\",\"frase_es\":\"La cama tiene una manta azul.\"},{\"id_local\":\"obj_5\",\"nombre_en\":\"window\",\"nombre_es\":\"ventana\",\"recuadro\":{\"ymin\":65,\"xmin\":0,\"ymax\":508,\"xmax\":388},\"frase_en\":\"Light comes in through the window.\",\"frase_es\":\"La luz entra a través de la ventana.\"}],\"actividades\":[{\"id_local\":\"act_1\",\"objetos_relacionados\":[\"obj_2\"],\"pregunta\":\"Where is the computer monitor located?\",\"opciones\":[{\"opcion_id\":\"A\",\"texto\":\"Under the bed\"},{\"opcion_id\":\"B\",\"texto\":\"On the desk\"},{\"opcion_id\":\"C\",\"texto\":\"Inside the closet\"}],\"opcion_correcta_id\":\"B\",\"explicacion\":\"En inglés, 'On the desk' significa 'sobre el escritorio', que es donde se encuentra el monitor.\"},{\"id_local\":\"act_2\",\"objetos_relacionados\":[\"obj_1\"],\"pregunta\":\"What colors are featured on the chair?\",\"opciones\":[{\"opcion_id\":\"A\",\"texto\":\"Black and red\"},{\"opcion_id\":\"B\",\"texto\":\"Yellow and green\"},{\"opcion_id\":\"C\",\"texto\":\"White and pink\"}],\"opcion_correcta_id\":\"A\",\"explicacion\":\"'Black and red' significa 'negro y rojo', los colores principales de la silla.\"}]}",
+      "modelo_version_reportada": "gemini-3.6-flash",
+      "duracion_segundos": 12.679757599998993
+    }
+  ],
+  "imagen_preparada_sha256": "b40713beb28c5cabbed06d410f6d172f9ed86c01fabc693c3f46b3f976333792",
+  "fin_utc": "2026-12-01T22:08:05.809492+00:00"
+}
