@@ -6,11 +6,16 @@ from types import SimpleNamespace
 from unittest.mock import MagicMock
 from uuid import uuid4
 
+import pytest
 from streamlit.testing.v1 import AppTest
 
-from homelens.analisis import verificar_find_it
+from homelens.analisis import _otros_recuadros_find_it, verificar_find_it
 from homelens.integraciones.gemini import AdaptadorGemini
-from homelens.modelos import ContextoUsuario, DesafioFindIt, ImagenPreparada, ResultadoIntento
+from homelens.modelos import (
+    ContextoUsuario, DesafioFindIt, EstadoFindIt, ImagenPreparada, RecuadroNormalizado,
+    ResultadoIntento, VerificacionFindIt,
+)
+from homelens.ui.find_it import _mezclar_opciones
 
 OBJETIVO = {"ymin": 100, "xmin": 100, "ymax": 500, "xmax": 300}
 OTRO = {"ymin": 100, "xmin": 400, "ymax": 500, "xmax": 600}
@@ -60,7 +65,42 @@ def test_se_descartan_recuadros_invalidos_repetidos_o_sobrantes():
         ],
     })
 
-    assert [r.xmin for r in verificacion.otros_recuadros] == [400, 0, 100, 200]
+    assert [r.xmin for r in verificacion.otros_recuadros] == [400, 0, 100]
+
+
+@pytest.mark.parametrize(("objetivo", "sinonimo"), [
+    ("sofa", "couches"), ("TV", "television set"), ("mug", "coffee cups"),
+    ("carpets", "rug"), ("kitchen trash cans", "bin"), ("wardrobe", "closets"),
+    ("fridge", "refrigerator"), ("throw pillow", "cushion"),
+])
+def test_descarta_sinonimos_en_ambos_sentidos(objetivo, sinonimo):
+    objetivo_box = RecuadroNormalizado(**OBJETIVO)
+    otro_box = RecuadroNormalizado(**OTRO)
+    for buscado, alias in [(objetivo, sinonimo), (sinonimo, objetivo)]:
+        candidatos = [SimpleNamespace(nombre_en=n, recuadro=otro_box) for n in (alias, "book")]
+        assert _otros_recuadros_find_it(objetivo_box, buscado, candidatos[:1]) == ()
+        assert _otros_recuadros_find_it(objetivo_box, buscado, candidatos) == (otro_box,)
+
+
+def test_limite_de_tres_distractores():
+    candidatos = [
+        SimpleNamespace(nombre_en=n, recuadro=RecuadroNormalizado(600, i*100, 900, i*100 + 90))
+        for i, n in enumerate(("lamp", "book", "key", "spoon"))
+    ]
+    assert _otros_recuadros_find_it(RecuadroNormalizado(**OBJETIVO), "chair", candidatos) == tuple(
+        c.recuadro for c in candidatos[:3]
+    )
+
+
+@pytest.mark.parametrize(("alto", "ancho", "hay_eleccion"), [
+    (99, 100, False), (100, 100, True), (900, 1000, True), (901, 1000, False),
+])
+def test_eleccion_segun_area_del_objetivo(alto, ancho, hay_eleccion):
+    verificacion = VerificacionFindIt(
+        EstadoFindIt.ENCONTRADO, "ok", RecuadroNormalizado(0, 0, alto, ancho),
+        (RecuadroNormalizado(**OTRO),),
+    )
+    assert bool(_mezclar_opciones(verificacion)) == hay_eleccion
 
 
 def test_sin_otros_recuadros_la_respuesta_sigue_siendo_valida():
@@ -104,7 +144,8 @@ if "find_it_imagen_bytes" not in st.session_state or st.session_state.find_it_im
 def verificar(usuario, imagen, desafio, operacion_id):
     st.session_state.llamadas = st.session_state.get("llamadas", 0) + 1
     return Resultado.exito(VerificacionFindIt(
-        EstadoFindIt.ENCONTRADO, "¡La encontraste!", RecuadroNormalizado(100, 100, 500, 300),
+        EstadoFindIt.ENCONTRADO, "¡La encontraste!", RecuadroNormalizado(*st.session_state.get(
+            "coordenadas_objetivo", (100, 100, 500, 300))),
         (RecuadroNormalizado(100, 400, 500, 600), RecuadroNormalizado(100, 700, 500, 900)),
     ))
 
@@ -151,15 +192,27 @@ def test_elegir_bien_guarda_un_unico_intento_correcto():
     assert app.session_state["llamadas"] == 1
 
 
-def test_elegir_mal_guarda_incorrecto_e_indica_el_recuadro():
+def test_elegir_otro_guarda_correcto_e_indica_el_recuadro():
     app = _verificado()
 
     _elegir(app, correcto=False)
 
     correcto = next(n for n, o in enumerate(app.session_state["find_it_opciones"], start=1) if o["correcto"])
-    assert f"está en el recuadro {correcto}" in app.error[0].value
-    assert [i.resultado for i in _intentos(app)] == [ResultadoIntento.INCORRECTO]
+    assert not app.error and not app.success
+    assert f"Casi, era el recuadro {correcto}, marcado en verde." in app.info[0].value
+    assert [i.resultado for i in _intentos(app)] == [ResultadoIntento.CORRECTO]
     assert all(b.disabled for b in app.button if b.key.startswith("btn_find_it_recuadro_"))
+
+
+def test_recuadro_raro_muestra_y_guarda_el_resultado_directo():
+    app = AppTest.from_string(SCRIPT, default_timeout=30).run()
+    app.session_state["coordenadas_objetivo"] = (0, 0, 50, 50)
+    app.button(key="btn_verificar_find_it").click().run()
+
+    assert not app.exception
+    assert app.session_state["find_it_opciones"] is None
+    assert "¡Encontrado!" in app.success[0].value
+    assert [i.resultado for i in _intentos(app)] == [ResultadoIntento.CORRECTO]
 
 
 def test_volver_a_intentar_descarta_las_opciones():

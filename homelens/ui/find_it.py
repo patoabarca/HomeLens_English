@@ -3,16 +3,14 @@
 Permite seleccionar un desafío de vocabulario, leer la consigna, subir o
 capturar una fotografía, verificarla con Gemini, persistir el IntentoPractica
 resultante de forma idempotente. Cuando en la foto hay además otros objetos, el
-alumno primero señala cuál es el buscado y esa elección es la que se registra
-(conservando INDETERMINABLE como estado propio
-y permitiendo reintentar el guardado sin volver a llamar a Gemini) y consultar
-los intentos anteriores para repasar.
+alumno puede señalar cuál es el buscado. El resultado guardado corresponde
+a la verificación de la foto. Se puede reintentar el guardado sin volver
+a llamar a Gemini y consultar los intentos anteriores para repasar.
 """
 
 from __future__ import annotations
 import html
 import random
-from dataclasses import replace
 from datetime import datetime, timedelta, timezone
 from typing import Callable, Dict, List, Optional
 from uuid import UUID, uuid4
@@ -124,7 +122,12 @@ def _mezclar_opciones(verificacion: VerificacionFindIt) -> Optional[list[dict]]:
         or not verificacion.otros_recuadros
     ):
         return None
-    opciones = [{"recuadro": verificacion.recuadro_encontrado, "correcto": True}]
+    objetivo = verificacion.recuadro_encontrado
+    # Coordenadas de 0 a 1000 en ambos ejes: 1% y 90% del área de la foto.
+    area = (objetivo.xmax - objetivo.xmin) * (objetivo.ymax - objetivo.ymin)
+    if not 10_000 <= area <= 900_000:
+        return None
+    opciones = [{"recuadro": objetivo, "correcto": True}]
     opciones += [{"recuadro": r, "correcto": False} for r in verificacion.otros_recuadros]
     random.shuffle(opciones)
     return opciones
@@ -143,10 +146,9 @@ def _elegir_recuadro_find_it(posicion: int) -> None:
     ):
         return
     st.session_state.find_it_eleccion = posicion
-    intento = construir_intento_find_it(usuario=usuario, desafio=desafio, verificacion=verificacion)
-    if not opciones[posicion]["correcto"]:
-        intento = replace(intento, resultado=ResultadoIntento.INCORRECTO)
-    st.session_state.find_it_ultimo_intento = intento
+    st.session_state.find_it_ultimo_intento = construir_intento_find_it(
+        usuario=usuario, desafio=desafio, verificacion=verificacion,
+    )
     pedir_desplazamiento("resultado_find_it")
 
 
@@ -156,17 +158,14 @@ def _al_tocar_recuadro_find_it() -> None:
         _elegir_recuadro_find_it(int(valor))
 
 
-def _colorear_numeros(opciones: list[dict], eleccion: int) -> None:
-    """Pinta el número correcto en verde y, si se eligió otro, ese en rojo, como en la foto."""
+def _marcar_numero_correcto(opciones: list[dict]) -> None:
+    """Pinta el número correcto en verde, como en la foto."""
     correcta = next(n for n, o in enumerate(opciones) if o["correcto"])
-    colores = {eleccion: "#B91C1C", correcta: "#15803D"}
-    reglas = ""
-    for posicion, color in colores.items():
-        boton = f".stApp .st-key-numeros_find_it .st-key-btn_find_it_recuadro_{posicion} button"
-        reglas += (
-            f"{boton}{{background:{color} !important;border-color:{color} !important;opacity:1 !important}}"
-            f"{boton} p{{color:#FFFFFF !important}}"
-        )
+    boton = f".stApp .st-key-numeros_find_it .st-key-btn_find_it_recuadro_{correcta} button"
+    reglas = (
+        f"{boton}{{background:#15803D !important;border-color:#15803D !important;opacity:1 !important}}"
+        f"{boton} p{{color:#FFFFFF !important}}"
+    )
     st.html(f"<style>{reglas}</style>")
 
 
@@ -181,7 +180,7 @@ def _renderizar_eleccion(imagen: ImagenPreparada, desafio: DesafioFindIt, opcion
         elif opcion["correcto"]:
             estado = "correcto"
         else:
-            estado = "errado" if posicion == eleccion else "apagado"
+            estado = "apagado"
         recuadros.append({
             "id": str(posicion),
             "numero": posicion + 1,
@@ -206,13 +205,12 @@ def _renderizar_eleccion(imagen: ImagenPreparada, desafio: DesafioFindIt, opcion
                 st.button(
                     f"{posicion + 1}",
                     key=f"btn_find_it_recuadro_{posicion}",
-                    type="primary" if posicion == eleccion else "secondary",
                     disabled=eleccion is not None,
                     on_click=_elegir_recuadro_find_it,
                     args=(posicion,),
                 )
         if eleccion is not None:
-            _colorear_numeros(opciones, eleccion)
+            _marcar_numero_correcto(opciones)
         desplazar_si_corresponde("eleccion_find_it")
 
 
@@ -526,10 +524,7 @@ def renderizar_pantalla_find_it(
         if verificacion_actual is not None and not esperando_eleccion:
             if opciones and not opciones[eleccion]["correcto"]:
                 correcto = next(n for n, o in enumerate(opciones, start=1) if o["correcto"])
-                st.error(
-                    f"❌ **Ese no es.** «{_texto_literal_markdown(desafio_seleccionado.nombre_en)}» "
-                    f"está en el recuadro {correcto}, marcado en verde."
-                )
+                st.info(f"Casi, era el recuadro {correcto}, marcado en verde.")
             elif verificacion_actual.estado == EstadoFindIt.ENCONTRADO:
                 st.success(f"🎉 **¡Encontrado!** {_texto_literal_markdown(verificacion_actual.mensaje)}")
             elif verificacion_actual.estado == EstadoFindIt.NO_ENCONTRADO:

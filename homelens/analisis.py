@@ -92,21 +92,43 @@ def _se_superponen(a: RecuadroNormalizado, b: RecuadroNormalizado) -> bool:
     return comun / union > 0.5
 
 
+# Equivalencias de HLE_Evaluacion (scripts/evaluacion/metricas.py), ampliadas para Find It.
+_SINONIMOS_FIND_IT = {
+    "sofa": ("couch", "settee"),
+    "television": ("tv", "television set"),
+    "refrigerator": ("fridge",),
+    "cabinet": ("cupboard",),
+    "drape": ("curtain",),
+    "rug": ("carpet",),
+    "lamp": ("light fixture",),
+    "picture": ("painting", "framed picture"),
+    "plant": ("potted plant", "houseplant"),
+    "cushion": ("throw pillow",),
+    "cup": ("mug",),
+    "bin": ("trash can", "garbage can"),
+    "closet": ("wardrobe",),
+}
+
+
 def _tipo_de_objeto(nombre: str) -> str:
-    """Última palabra en singular: «office chairs» y «chair» son el mismo tipo."""
+    """Normaliza el plural y reconoce sinónimos, incluidos los de varias palabras."""
     palabras = (nombre or "").lower().replace("-", " ").split()
     if not palabras:
         return ""
     palabra = palabras[-1]
     if palabra.endswith(("ches", "shes", "xes", "sses")):
-        return palabra[:-2]
-    if palabra.endswith("s") and not palabra.endswith("ss"):
-        return palabra[:-1]
-    return palabra
+        palabras[-1] = palabra[:-2]
+    elif palabra.endswith("s") and not palabra.endswith("ss"):
+        palabras[-1] = palabra[:-1]
+    etiqueta = " " + " ".join(palabras)
+    for categoria, sinonimos in _SINONIMOS_FIND_IT.items():
+        if any(etiqueta.endswith(" " + termino) for termino in (categoria, *sinonimos)):
+            return categoria
+    return palabras[-1]
 
 
 def _otros_recuadros_find_it(
-    objetivo: RecuadroNormalizado, nombre_objetivo: str, candidatos: Optional[list], maximo: int = 4,
+    objetivo: RecuadroNormalizado, nombre_objetivo: str, candidatos: Optional[list],
 ) -> tuple[RecuadroNormalizado, ...]:
     """Deja un recuadro válido por tipo de objeto, sin repetir el buscado ni superponerse."""
     validos: list[RecuadroNormalizado] = []
@@ -125,7 +147,9 @@ def _otros_recuadros_find_it(
         if not any(_se_superponen(recuadro, otro) for otro in [objetivo, *validos]):
             validos.append(recuadro)
             tipos_usados.add(tipo)
-    return tuple(validos[:maximo])
+            if len(validos) == 3:
+                break
+    return tuple(validos)
 
 
 def obtener_actividades_publicas(actividades: list[Actividad]) -> list[ActividadPublica]:
