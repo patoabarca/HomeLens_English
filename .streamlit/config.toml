@@ -7,6 +7,5 @@ textColor = "#1E1B4B"
 
 [server]
 headless = true
-enableCORS = false
 enableXsrfProtection = true
 maxUploadSize = 10

@@ -29,6 +29,7 @@ COPY app.py .
 COPY pyproject.toml .
 COPY README.md .
 COPY homelens/ ./homelens/
+COPY .streamlit/config.toml .streamlit/config.toml
 
 # Ajustar permisos para el usuario sin privilegios
 RUN chown -R appuser:appuser /app
