@@ -117,14 +117,23 @@ else:
         with col_logo:
             st.markdown(f"<div>{{obtener_logo_svg(tema_actual, ancho=260, alto=54)}}</div>", unsafe_allow_html=True)
         with col_cuenta:
-            col_t, col_p = st.columns([1, 3], vertical_alignment="center")
-            with col_t:
-                st.button("🌙" if tema_actual == "claro" else "☀️", use_container_width=True)
-            with col_p:
-                with st.popover(f"👤 {{usr.nombre}}", use_container_width=True):
-                    st.write(f"**{{usr.nombre}}**")
+            nombre_btn = usr.nombre.split()[0] if usr.nombre else "Mi Cuenta"
+            with st.container(horizontal=True, horizontal_alignment="right"):
+                with st.popover(f"👤 {{nombre_btn}}", width=240):
+                    st.markdown(f"**{{usr.nombre}}**")
                     st.caption(f"📧 {{usr.email}}")
-                    st.caption("🧪 Modo Demostración")
+                    st.caption("🧪 Modo Demostración Local")
+                    st.divider()
+                    st.markdown("**🎨 Tema visual:**")
+                    col_t1, col_t2 = st.columns(2)
+                    with col_t1:
+                        if st.button("☀️ Claro", key="btn_tema_claro_popover", use_container_width=True):
+                            cambiar_tema("claro")
+                            st.rerun()
+                    with col_t2:
+                        if st.button("🌙 Oscuro", key="btn_tema_oscuro_popover", use_container_width=True):
+                            cambiar_tema("oscuro")
+                            st.rerun()
                     st.divider()
                     st.button("🚪 Cerrar sesión", use_container_width=True)
 
