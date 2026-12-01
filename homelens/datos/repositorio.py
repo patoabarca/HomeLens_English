@@ -53,6 +53,13 @@ class RepositorioHomeLens(ABC):
         pass
 
     @abstractmethod
+    def buscar_datos_cuestionarios(
+        self, usuario: ContextoUsuario, actividad_ids: set[UUID], objeto_ids: set[UUID]
+    ) -> Resultado[tuple[dict[UUID, Actividad], dict[UUID, str]]]:
+        """Recupera por lotes actividades y nombres de objetos del usuario."""
+        pass
+
+    @abstractmethod
     def guardar_desafio(
         self, usuario: ContextoUsuario, desafio: DesafioFindIt
     ) -> Resultado[UUID]:

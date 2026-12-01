@@ -37,6 +37,7 @@ from homelens.practicas import (
     validar_y_responder_actividad,
 )
 from homelens.ui.estado import inicializar_estado_sesion, limpiar_datos_cuestionario
+from homelens.ui.texto import _texto_literal_markdown
 
 try:
     _TZ_ARGENTINA = ZoneInfo("America/Argentina/Buenos_Aires")
@@ -139,16 +140,18 @@ def _renderizar_repaso_intentos_cuestionario(
     st.subheader("📚 Repaso de Resultados Anteriores (Cuestionarios)")
     st.caption("Consulta tus respuestas previas ordenadas de la más reciente a la más antigua.")
 
-    res_intentos = repositorio.listar_intentos(usuario)
+    try:
+        res_intentos = repositorio.listar_intentos(usuario)
+    except Exception:
+        st.warning("No se pudieron recuperar tus intentos anteriores. Intenta nuevamente.")
+        return
     if not res_intentos.ok:
-        st.warning(
-            f"⚠️ {res_intentos.error.mensaje_usuario if res_intentos.error else 'No se pudieron recuperar tus intentos anteriores.'}"
-        )
+        st.warning("No se pudieron recuperar tus intentos anteriores. Intenta nuevamente.")
         return
 
     todos_intentos = res_intentos.valor or []
     intentos_cuestionario = [
-        it for it in todos_intentos if it.tipo == TipoIntento.CUESTIONARIO
+        it for it in todos_intentos if it.tipo == TipoIntento.CUESTIONARIO and it.user_id == usuario.user_id
     ]
 
     if not intentos_cuestionario:
@@ -159,17 +162,25 @@ def _renderizar_repaso_intentos_cuestionario(
     mapa_actividades: Dict[UUID, Actividad] = {}
     mapa_objetos: Dict[UUID, str] = {}
 
-    if exploracion_actual is not None:
+    if exploracion_actual is not None and exploracion_actual.user_id == usuario.user_id:
         for obj in exploracion_actual.objetos:
             mapa_objetos[obj.objeto_id] = f"{obj.nombre_en} ({obj.nombre_es})"
         for act in exploracion_actual.actividades:
             mapa_actividades[act.actividad_id] = act
 
-    res_vocab = repositorio.listar_vocabulario(usuario)
-    if res_vocab.ok and res_vocab.valor:
-        for obj in res_vocab.valor:
-            if obj.objeto_id not in mapa_objetos:
-                mapa_objetos[obj.objeto_id] = f"{obj.nombre_en} ({obj.nombre_es})"
+    actividades_pendientes = {it.actividad_id for it in intentos_cuestionario if it.actividad_id} - mapa_actividades.keys()
+    objetos_pendientes = {oid for it in intentos_cuestionario for oid in it.objeto_ids} - mapa_objetos.keys()
+    if actividades_pendientes or objetos_pendientes:
+        try:
+            res_datos = repositorio.buscar_datos_cuestionarios(usuario, actividades_pendientes, objetos_pendientes)
+            if res_datos.ok and res_datos.valor is not None:
+                actividades_guardadas, objetos_guardados = res_datos.valor
+                mapa_actividades.update(actividades_guardadas)
+                mapa_objetos.update(objetos_guardados)
+            else:
+                st.warning("No se pudieron recuperar algunos detalles de los cuestionarios. Intenta nuevamente.")
+        except Exception:
+            st.warning("No se pudieron recuperar algunos detalles de los cuestionarios. Intenta nuevamente.")
 
     with st.container(key="historial_cuestionario"):
         with st.expander(
@@ -186,23 +197,22 @@ def _renderizar_repaso_intentos_cuestionario(
                 nombres_obj = [
                     mapa_objetos[oid] for oid in it.objeto_ids if oid in mapa_objetos
                 ]
-                vocab_str = ", ".join(nombres_obj) if nombres_obj else "Vocabulario practicado"
+                vocab_str = _texto_literal_markdown(", ".join(nombres_obj)) if nombres_obj else "Vocabulario practicado"
 
                 with st.container(border=True, key=f"tarjeta_intento_cuestionario_{n}"):
                     st.markdown(f"{icono} **{etiqueta_res}** · 📅 `{fecha_str}`")
                     if act_conocida is not None:
-                        st.markdown(f"**Pregunta:** {act_conocida.pregunta}")
+                        st.markdown(f"**Pregunta:** {_texto_literal_markdown(act_conocida.pregunta)}")
                         if it.opcion_elegida_id:
                             txt_opc = next(
                                 (o.texto for o in act_conocida.opciones if o.opcion_id == it.opcion_elegida_id),
-                                it.opcion_elegida_id,
+                                None,
                             )
-                            st.caption(f"Opción elegida: {txt_opc} · Objetos: {vocab_str}")
+                            texto_opcion = _texto_literal_markdown(txt_opc) if txt_opc is not None else "Opción no disponible"
+                            st.caption(f"Opción elegida: {texto_opcion} · Objetos: {vocab_str}")
                     else:
-                        detalles = [f"Objetos: {vocab_str}"]
-                        if it.opcion_elegida_id:
-                            detalles.append(f"Opción elegida: {it.opcion_elegida_id}")
-                        st.caption(" · ".join(detalles))
+                        st.markdown("**Pregunta:** No disponible para este intento.")
+                        st.caption(f"Opción elegida: No disponible · Objetos: {vocab_str}")
 
 
 def renderizar_pantalla_cuestionarios(
