@@ -211,6 +211,8 @@ class VerificacionFindIt:
     estado: EstadoFindIt
     mensaje: str
     recuadro_encontrado: Optional[RecuadroNormalizado] = None
+    # Otros objetos de la misma foto, para que el alumno elija cuál es el buscado
+    otros_recuadros: tuple[RecuadroNormalizado, ...] = ()
 
 
 @dataclass(frozen=True)

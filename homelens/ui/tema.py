@@ -542,6 +542,23 @@ def inyectar_estilos(tema: str = "claro") -> None:
         color: {violet_primary} !important;
     }}
 
+    /* Números para elegir el recuadro en Find It: círculos iguales */
+    .stApp .st-key-numeros_find_it button {{
+        width: 3.25rem !important;
+        min-width: 3.25rem !important;
+        height: 3.25rem !important;
+        min-height: 3.25rem !important;
+        padding: 0 !important;
+        border-radius: 50% !important;
+        border: 2px solid {violet_primary} !important;
+        box-shadow: 0 3px 10px rgba(124, 58, 237, 0.22) !important;
+    }}
+    .stApp .st-key-numeros_find_it button p {{
+        font-size: 1.25rem !important;
+        font-weight: 800 !important;
+        line-height: 1 !important;
+    }}
+
     /* Botones primarios y enlaces primarios: texto blanco sobre violeta (WCAG AA) */
     .stApp button[kind="primary"],
     .stApp a[kind="primary"] {{

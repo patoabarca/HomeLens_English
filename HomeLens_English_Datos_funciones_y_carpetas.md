@@ -64,7 +64,7 @@ Una respuesta estructuralmente válida puede contener ambigüedades. La revisió
 
 DesafioFindIt: desafio_id: UUID; user_id: UUID; objeto_origen_id: UUID; nombre_en: str; nombre_es: str; creado_en: datetime. Se toma de vocabulario propio previamente explorado. El desafío busca la categoría del objeto, no el ejemplar físico ni la ubicación de la fotografía anterior.
 
-EstadoFindIt: ENCONTRADO, NO_ENCONTRADO o INDETERMINABLE. VerificacionFindIt contiene estado y mensaje breve. Un fallo de conexión no se transforma en INDETERMINABLE; sigue siendo un error técnico reintentable cuando corresponda.
+EstadoFindIt: ENCONTRADO, NO_ENCONTRADO o INDETERMINABLE. VerificacionFindIt contiene estado, mensaje breve, el recuadro del objeto encontrado y, en `otros_recuadros`, hasta 4 recuadros de otros objetos de la foto para que el estudiante elija (uno por tipo de objeto y ninguno del tipo buscado; se descartan además los inválidos y los que se superponen). Un fallo de conexión no se transforma en INDETERMINABLE; sigue siendo un error técnico reintentable cuando corresponda.
 
 IntentoPractica: intento_id: UUID; user_id: UUID; tipo: CUESTIONARIO o FIND_IT; fecha: datetime; actividad_id: UUID o None; desafio_id: UUID o None; opcion_elegida_id: str o None; resultado: CORRECTO, INCORRECTO o INDETERMINABLE; objeto_ids: list[UUID].
 
@@ -364,7 +364,7 @@ No se incluyen fotos, claves, tokens ni audios en estas tablas. En modo demostra
 | `homelens/progreso.py` | M8: `obtener_progreso`, `consultar_progreso_usuario` y `calcular_progreso`. |
 | `homelens/datos/` | M7: `repositorio.py` (`RepositorioHomeLens`) y `supabase.py` (`RepositorioSupabase`). |
 | `homelens/integraciones/` | `autenticacion.py` (`AdaptadorAutenticacion`), `gemini.py` (`AdaptadorGemini`) y `tts.py` (`AdaptadorTTS`). |
-| `homelens/ui/` | `acceso.py`, `captura.py`, `exploracion.py`, `audio.py`, `cuestionarios.py`, `find_it.py`, `historial.py`, `progreso.py`, `consumo.py` y `estado.py`. |
+| `homelens/ui/` | `acceso.py`, `captura.py`, `exploracion.py`, `audio.py`, `cuestionarios.py`, `find_it.py`, `historial.py`, `progreso.py`, `consumo.py`, `tablero.py` y `estado.py`. |
 | `sql/` | Scripts SQL versionados para Supabase (`migracion_tarea_7_historial.sql`, `migracion_tarea_10_intentos_practica.sql`, `migracion_tarea_consumo_ia.sql`, `procedimiento_registro_creadores.sql`, `verificar_seguridad_rls.sql`). |
 | `tests/` | Suite de pruebas automatizadas del software en `main` con simulaciones de servicios externos y `AppTest` (257 pruebas aprobadas en la corrida local verificada sobre `origin/main` en el commit `d4aa17a`, PR #13). |
 | `docs/` | Documentación técnica (`docs/TAREA8_AUDIO_BAJO_DEMANDA.md` en `main`; `docs/evaluacion/A1..A4` en la rama `origin/HLE_Evaluacion`). |

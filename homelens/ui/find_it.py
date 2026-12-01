@@ -2,13 +2,17 @@
 
 Permite seleccionar un desafío de vocabulario, leer la consigna, subir o
 capturar una fotografía, verificarla con Gemini, persistir el IntentoPractica
-resultante de forma idempotente (conservando INDETERMINABLE como estado propio
+resultante de forma idempotente. Cuando en la foto hay además otros objetos, el
+alumno primero señala cuál es el buscado y esa elección es la que se registra
+(conservando INDETERMINABLE como estado propio
 y permitiendo reintentar el guardado sin volver a llamar a Gemini) y consultar
 los intentos anteriores para repasar.
 """
 
 from __future__ import annotations
 import html
+import random
+from dataclasses import replace
 from datetime import datetime, timedelta, timezone
 from typing import Callable, Dict, List, Optional
 from uuid import UUID, uuid4
@@ -42,6 +46,7 @@ from homelens.ui.estado import (
     inicializar_estado_sesion,
     limpiar_resultado_find_it,
 )
+from homelens.ui.tablero import mostrar_tablero
 from homelens.ui.texto import _texto_literal_markdown
 
 try:
@@ -106,6 +111,109 @@ def _reiniciar_intento_find_it() -> None:
     limpiar_resultado_find_it()
     st.session_state.find_it_uploader_version = st.session_state.get("find_it_uploader_version", 0) + 1
     st.session_state.find_it_camera_version = st.session_state.get("find_it_camera_version", 0) + 1
+
+
+_TABLERO = "tablero_find_it"
+
+
+def _mezclar_opciones(verificacion: VerificacionFindIt) -> Optional[list[dict]]:
+    """Recuadros entre los que elegir, en orden aleatorio. None si no hay nada que elegir."""
+    if (
+        verificacion.estado != EstadoFindIt.ENCONTRADO
+        or verificacion.recuadro_encontrado is None
+        or not verificacion.otros_recuadros
+    ):
+        return None
+    opciones = [{"recuadro": verificacion.recuadro_encontrado, "correcto": True}]
+    opciones += [{"recuadro": r, "correcto": False} for r in verificacion.otros_recuadros]
+    random.shuffle(opciones)
+    return opciones
+
+
+def _elegir_recuadro_find_it(posicion: int) -> None:
+    """Registra el primer recuadro elegido; el intento se guarda al volver a dibujar."""
+    opciones = st.session_state.get("find_it_opciones")
+    desafio = st.session_state.get("find_it_ultimo_desafio")
+    verificacion = st.session_state.get("find_it_verificacion")
+    usuario = st.session_state.get("usuario")
+    if (
+        not opciones or desafio is None or verificacion is None or usuario is None
+        or st.session_state.get("find_it_eleccion") is not None
+        or not 0 <= posicion < len(opciones)
+    ):
+        return
+    st.session_state.find_it_eleccion = posicion
+    intento = construir_intento_find_it(usuario=usuario, desafio=desafio, verificacion=verificacion)
+    if not opciones[posicion]["correcto"]:
+        intento = replace(intento, resultado=ResultadoIntento.INCORRECTO)
+    st.session_state.find_it_ultimo_intento = intento
+    pedir_desplazamiento("resultado_find_it")
+
+
+def _al_tocar_recuadro_find_it() -> None:
+    valor = getattr(st.session_state.get(_TABLERO), "elegido", None)
+    if valor is not None:
+        _elegir_recuadro_find_it(int(valor))
+
+
+def _colorear_numeros(opciones: list[dict], eleccion: int) -> None:
+    """Pinta el número correcto en verde y, si se eligió otro, ese en rojo, como en la foto."""
+    correcta = next(n for n, o in enumerate(opciones) if o["correcto"])
+    colores = {eleccion: "#B91C1C", correcta: "#15803D"}
+    reglas = ""
+    for posicion, color in colores.items():
+        boton = f".stApp .st-key-numeros_find_it .st-key-btn_find_it_recuadro_{posicion} button"
+        reglas += (
+            f"{boton}{{background:{color} !important;border-color:{color} !important;opacity:1 !important}}"
+            f"{boton} p{{color:#FFFFFF !important}}"
+        )
+    st.html(f"<style>{reglas}</style>")
+
+
+def _renderizar_eleccion(imagen: ImagenPreparada, desafio: DesafioFindIt, opciones: list[dict]) -> None:
+    """Foto con recuadros sin nombre para señalar cuál es el objeto buscado."""
+    eleccion = st.session_state.get("find_it_eleccion")
+    recuadros = []
+    for posicion, opcion in enumerate(opciones):
+        r = opcion["recuadro"]  # coordenadas de 0 a 1000
+        if eleccion is None:
+            estado = "libre"
+        elif opcion["correcto"]:
+            estado = "correcto"
+        else:
+            estado = "errado" if posicion == eleccion else "apagado"
+        recuadros.append({
+            "id": str(posicion),
+            "numero": posicion + 1,
+            "izquierda": r.xmin / 10,
+            "arriba": r.ymin / 10,
+            "ancho": (r.xmax - r.xmin) / 10,
+            "alto": (r.ymax - r.ymin) / 10,
+            "estado": estado,
+            # El nombre viaja al navegador solo después de elegir
+            "nombre": desafio.nombre_en if eleccion is not None and opcion["correcto"] else "",
+        })
+
+    with st.container(key="eleccion_find_it"):
+        if eleccion is None:
+            st.markdown(
+                f"👆 **¿Cuál es «{_texto_literal_markdown(desafio.nombre_en)}»?** "
+                "Tocá su recuadro en la foto o usá su número."
+            )
+        mostrar_tablero(imagen, recuadros, key=_TABLERO, al_elegir=_al_tocar_recuadro_find_it)
+        with st.container(horizontal=True, horizontal_alignment="center", gap="small", key="numeros_find_it"):
+            for posicion in range(len(opciones)):
+                st.button(
+                    f"{posicion + 1}",
+                    key=f"btn_find_it_recuadro_{posicion}",
+                    type="primary" if posicion == eleccion else "secondary",
+                    disabled=eleccion is not None,
+                    on_click=_elegir_recuadro_find_it,
+                    args=(posicion,),
+                )
+        if eleccion is not None:
+            _colorear_numeros(opciones, eleccion)
+        desplazar_si_corresponde("eleccion_find_it")
 
 
 def _renderizar_repaso_intentos_find_it(
@@ -238,6 +346,7 @@ def renderizar_pantalla_find_it(
                 </div>
                 <div style='font-size: 0.95em; margin-top: 6px; opacity: 0.9;'>
                     Busca este objeto a tu alrededor, toma o sube una fotografía clara y presiona <strong>Verificar Desafío</strong>.
+                    Si aparece junto a otras cosas, vas a tener que señalar cuál es.
                 </div>
             </div>
             """,
@@ -297,7 +406,10 @@ def renderizar_pantalla_find_it(
     imagen_prep: Optional[ImagenPreparada] = st.session_state.get("find_it_imagen_preparada")
 
     # 4. Vista previa y botón de verificación
-    if imagen_prep is not None:
+    opciones: Optional[list[dict]] = st.session_state.get("find_it_opciones")
+    if imagen_prep is not None and opciones:
+        _renderizar_eleccion(imagen_prep, desafio_seleccionado, opciones)
+    elif imagen_prep is not None:
         visor_foto = st.empty()
 
         verificador = verificar_fn or verificar_find_it
@@ -335,12 +447,21 @@ def renderizar_pantalla_find_it(
                 if res_verif.ok and res_verif.valor is not None:
                     st.session_state.find_it_verificacion = res_verif.valor
                     st.session_state.find_it_ultimo_desafio = desafio_seleccionado
+                    st.session_state.find_it_error = None
+                    opciones = _mezclar_opciones(res_verif.valor)
+                    if opciones:
+                        # El intento se registra recién cuando el alumno elige
+                        st.session_state.find_it_opciones = opciones
+                        st.session_state.find_it_eleccion = None
+                        st.session_state.find_it_ultimo_intento = None
+                        st.session_state.find_it_intento_guardado = False
+                        pedir_desplazamiento("eleccion_find_it")
+                        st.rerun()
                     st.session_state.find_it_ultimo_intento = construir_intento_find_it(
                         usuario=usuario,
                         desafio=desafio_seleccionado,
                         verificacion=res_verif.valor,
                     )
-                    st.session_state.find_it_error = None
                     # Guardar inmediatamente al recibir el resultado porque la sesión conserva solo el último
                     guardar_intento_actual_find_it(usuario, repo)
                 else:
@@ -384,14 +505,32 @@ def renderizar_pantalla_find_it(
     # 5. Presentación del resultado de los 3 estados, estado de guardado y botón Volver a intentar
     verificacion_actual = st.session_state.get("find_it_verificacion")
     error_actual = st.session_state.get("find_it_error")
+    opciones = st.session_state.get("find_it_opciones")
+    eleccion = st.session_state.get("find_it_eleccion")
+
+    # La elección se guarda acá, una sola vez, mientras no haya fallado
+    if (
+        eleccion is not None
+        and not st.session_state.get("find_it_intento_guardado", False)
+        and not st.session_state.get("find_it_error_guardado")
+    ):
+        with st.spinner("Guardando el intento..."):
+            guardar_intento_actual_find_it(usuario, repo)
     error_guardado = st.session_state.get("find_it_error_guardado")
 
     with st.container(key="resultado_find_it"):
         if error_actual:
             st.error(f"❌ {_texto_literal_markdown(error_actual)}")
 
-        if verificacion_actual is not None:
-            if verificacion_actual.estado == EstadoFindIt.ENCONTRADO:
+        esperando_eleccion = bool(opciones) and eleccion is None
+        if verificacion_actual is not None and not esperando_eleccion:
+            if opciones and not opciones[eleccion]["correcto"]:
+                correcto = next(n for n, o in enumerate(opciones, start=1) if o["correcto"])
+                st.error(
+                    f"❌ **Ese no es.** «{_texto_literal_markdown(desafio_seleccionado.nombre_en)}» "
+                    f"está en el recuadro {correcto}, marcado en verde."
+                )
+            elif verificacion_actual.estado == EstadoFindIt.ENCONTRADO:
                 st.success(f"🎉 **¡Encontrado!** {_texto_literal_markdown(verificacion_actual.mensaje)}")
             elif verificacion_actual.estado == EstadoFindIt.NO_ENCONTRADO:
                 st.warning(f"🔎 **No encontrado:** {_texto_literal_markdown(verificacion_actual.mensaje)}")

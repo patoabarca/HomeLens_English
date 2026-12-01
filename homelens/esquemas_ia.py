@@ -55,8 +55,15 @@ class RespuestaExploracionIA(BaseModel):
     actividades: List[ActividadIA]
 
 
+class OtroObjetoIA(BaseModel):
+    """Objeto distinto del buscado; su nombre solo sirve para descartar repetidos."""
+    nombre_en: str
+    recuadro: RecuadroIA
+
+
 class RespuestaFindItIA(BaseModel):
     """Estructura de verificación para el desafío Find It."""
     estado: Literal["ENCONTRADO", "NO_ENCONTRADO", "INDETERMINABLE"]
     mensaje: str
     recuadro_encontrado: Optional[RecuadroIA] = None
+    otros_objetos: Optional[List[OtroObjetoIA]] = None

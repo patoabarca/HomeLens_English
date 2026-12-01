@@ -19,7 +19,7 @@ Estado correspondiente a la implementación de esta rama.
 | Pronunciación de palabras y frases a pedido | Integrado |
 | Cuestionarios con corrección local y explicación | Integrado |
 | Guardado y recuperación del contenido educativo | Integrado |
-| Desafíos Find It | Integrado: selección del desafío, foto y verificación |
+| Desafíos Find It | Integrado: selección del desafío, foto, verificación y elección del objeto entre los recuadros |
 | Mi Progreso | Integrado: resumen de vocabulario e intentos |
 | Tutor de vocabulario | Integrado: práctica guiada, pistas y reintentos |
 | Panel de consumo de IA | Integrado para creadores autorizados; requiere configuración y migraciones |
