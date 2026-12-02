@@ -28,7 +28,6 @@ from homelens.modelos import (
     Opcion,
     RecuadroNormalizado,
     EstadoAnalisis,
-    DesafioFindIt,
     IntentoPractica,
     TipoIntento,
     ResultadoIntento,
@@ -723,22 +722,6 @@ class RepositorioSupabase(RepositorioHomeLens):
             opcion_elegida_id=opcion_elegida_id,
             resultado=resultado,
             objeto_ids=objeto_ids,
-        )
-
-    def guardar_desafio(
-        self, usuario: ContextoUsuario, desafio: DesafioFindIt
-    ) -> Resultado[UUID]:
-        return Resultado.fallo(
-            codigo=CODIGO_PERSISTENCIA_FALLIDA,
-            mensaje_usuario="La persistencia de desafíos Find It corresponde a una etapa posterior.",
-        )
-
-    def obtener_desafio(
-        self, usuario: ContextoUsuario, desafio_id: UUID
-    ) -> Resultado[DesafioFindIt]:
-        return Resultado.fallo(
-            codigo=CODIGO_PERSISTENCIA_FALLIDA,
-            mensaje_usuario="La obtención de desafíos Find It corresponde a una etapa posterior.",
         )
 
     def guardar_intento(
