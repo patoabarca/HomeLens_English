@@ -24,7 +24,3 @@ def reservar_operacion(user_id, actividad: str, limite: int) -> bool:
             tiempos = _llamadas[clave] = deque()
         tiempos.append(ahora)
         return True
-
-
-def reservar_exploracion(user_id, limite: int) -> bool:
-    return reservar_operacion(user_id, "exploraciones", limite)

@@ -13,7 +13,6 @@ from homelens.modelos import (
     ResumenExploracion,
     ObjetoEducativo,
     Actividad,
-    DesafioFindIt,
     IntentoPractica,
     Confirmacion,
     RegistroConsumoIA,
@@ -57,20 +56,6 @@ class RepositorioHomeLens(ABC):
         self, usuario: ContextoUsuario, actividad_ids: set[UUID], objeto_ids: set[UUID]
     ) -> Resultado[tuple[dict[UUID, Actividad], dict[UUID, str]]]:
         """Recupera por lotes actividades y nombres de objetos del usuario."""
-        pass
-
-    @abstractmethod
-    def guardar_desafio(
-        self, usuario: ContextoUsuario, desafio: DesafioFindIt
-    ) -> Resultado[UUID]:
-        """Guarda un desafío Find It generado para el usuario."""
-        pass
-
-    @abstractmethod
-    def obtener_desafio(
-        self, usuario: ContextoUsuario, desafio_id: UUID
-    ) -> Resultado[DesafioFindIt]:
-        """Obtiene un desafío verificando pertenencia."""
         pass
 
     @abstractmethod

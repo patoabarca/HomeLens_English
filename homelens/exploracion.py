@@ -243,10 +243,6 @@ def dibujar_recuadros(
         return imagen.contenido
 
 
-# Alias semántico documentado en especificaciones
-generar_imagen_anotada = dibujar_recuadros
-
-
 def construir_tarjetas(
     exploracion: Exploracion,
     ancho_visible: Optional[int] = None,

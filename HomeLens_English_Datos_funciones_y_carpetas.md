@@ -62,7 +62,7 @@ Una respuesta estructuralmente válida puede contener ambigüedades. La revisió
 
 ### 2.5 Desafíos e intentos
 
-DesafioFindIt: desafio_id: UUID; user_id: UUID; objeto_origen_id: UUID; nombre_en: str; nombre_es: str; creado_en: datetime. Se toma de vocabulario propio previamente explorado. El desafío busca la categoría del objeto, no el ejemplar físico ni la ubicación de la fotografía anterior.
+DesafioFindIt: desafio_id: UUID; user_id: UUID; objeto_origen_id: UUID; nombre_en: str; nombre_es: str; creado_en: datetime. Se toma de vocabulario propio previamente explorado. El desafío busca la categoría del objeto, no el ejemplar físico ni la ubicación de la fotografía anterior. No se guarda en una tabla propia: `obtener_desafios_find_it_disponibles` lo arma al vuelo con un `desafio_id` determinista (derivado del usuario y del objeto), y solo se persiste el intento en `public.intentos_practica`.
 
 EstadoFindIt: ENCONTRADO, NO_ENCONTRADO o INDETERMINABLE. VerificacionFindIt contiene estado, mensaje breve, el recuadro del objeto encontrado y, en `otros_recuadros`, como máximo 3 recuadros de otros objetos de la foto para que el estudiante elija (uno por tipo de objeto y ninguno del tipo buscado, considerando sinónimos como *couch* y *sofa* o *fridge* y *refrigerator*; se descartan además los inválidos y los que se superponen). La elección del estudiante no modifica el resultado del intento, que sale de la verificación. Un fallo de conexión no se transforma en INDETERMINABLE; sigue siendo un error técnico reintentable cuando corresponda.
 
@@ -204,7 +204,7 @@ construir_tarjetas(exploracion: Exploracion, ancho_visible: int | None = None, a
 mostrar_exploracion(exploracion: Exploracion, imagen: ImagenPreparada | None = None) -> None
 ```
 
-Las funciones de `homelens/exploracion.py` son puras (incluyendo el alias `generar_imagen_anotada = dibujar_recuadros`); `mostrar_exploracion` pertenece a la vista (`homelens/ui/exploracion.py`) y coordina en pantalla la selección de objetos («Ver todos» / «Enfocar»), los controles de pronunciación (`mostrar_controles_audio` de `homelens/ui/audio.py`), el botón de guardado en el historial y el acceso al cuestionario interactivo.
+Las funciones de `homelens/exploracion.py` son puras; `mostrar_exploracion` pertenece a la vista (`homelens/ui/exploracion.py`) y coordina en pantalla la selección de objetos («Ver todos» / «Enfocar»), los controles de pronunciación (`mostrar_controles_audio` de `homelens/ui/audio.py`), el botón de guardado en el historial y el acceso al cuestionario interactivo.
 
 La vista de historial muestra tarjetas de texto sin exigir fotografía (`imagen=None`). No intenta dibujar recuadros sobre una imagen que ya fue liberada.
 
@@ -284,14 +284,6 @@ listar_exploraciones(usuario: ContextoUsuario, limite: int = 50) -> Resultado[li
 
 ```python
 listar_vocabulario(usuario: ContextoUsuario) -> Resultado[list[ObjetoEducativo]]
-```
-
-```python
-guardar_desafio(usuario: ContextoUsuario, desafio: DesafioFindIt) -> Resultado[UUID]
-```
-
-```python
-obtener_desafio(usuario: ContextoUsuario, desafio_id: UUID) -> Resultado[DesafioFindIt]
 ```
 
 ```python
