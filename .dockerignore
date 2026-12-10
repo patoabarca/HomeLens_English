@@ -36,7 +36,7 @@ htmlcov/
 
 # Archivos de pruebas y documentación no requerida en tiempo de ejecución
 tests/
-HomeLens_English_*.md
+docs/
 
 # Editores e IDEs
 .vscode/

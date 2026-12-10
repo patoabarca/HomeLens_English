@@ -4,6 +4,8 @@
 
 Este capítulo reúne los requisitos funcionales, las condiciones de calidad y las restricciones técnicas, manteniendo la relación con HU01 a HU12. El apartado 3.4 registra el estado de las decisiones y el 3.5 resume su trazabilidad.
 
+> **Resumen.** Lista de requisitos funcionales (RF), no funcionales (RNF: usabilidad, seguridad, privacidad, rendimiento, mantenibilidad…) y restricciones técnicas (RT), con el registro de decisiones y la relación de cada requisito con las historias HU01–HU12 (apartado 3.5). Para ver cómo se cumplen los requisitos de seguridad en el código, consultar [Seguridad en capas](seguridad.md). Volver al [índice de la documentación](README.md).
+
 ## 3.1 Requerimientos funcionales
 
 Describen qué debe hacer la aplicación.
@@ -255,7 +257,7 @@ Para evitar confusiones entre lo que exige un requisito, lo que configura `main`
 3. **Observaciones de alcance entre requisitos e implementación actual en `main`:**
    - **`RF05` / `HU03` (Validación de interior doméstico):** `homelens/analisis.py` y `homelens/prompts/exploracion.txt` validan primero que la fotografía muestre un interior doméstico; si es un exterior u otro entorno fuera del hogar, devuelven el estado `FUERA_DE_ALCANCE` con listas vacías de objetos y actividades.
    - **`RF14` / `HU09` (Catálogo base en Find It):** mientras `RF14` indica generar desafíos a partir del vocabulario previamente explorado por el usuario, `homelens/practicas.py` y `homelens/ui/find_it.py` combinan el vocabulario explorado del usuario con 6 objetos domésticos predeterminados (`Coffee Mug`, `Book`, `Chair`, `Lamp`, `Keys`, `Spoon`) para permitir jugar incluso sin exploraciones guardadas, y persisten directamente los intentos en `public.intentos_practica` sin utilizar una tabla `desafios_find_it` separada. Se señala esta diferencia para confirmación formal del equipo.
-   - **`RF08` / `RT05` (Activación de Google Cloud TTS):** el módulo M5 (`homelens/audio.py`, `homelens/integraciones/tts.py`, `homelens/ui/audio.py`) implementa la generación bajo demanda, las tres velocidades de frase y la caché por sesión, pero mantiene las llamadas reales bloqueadas por defecto hasta habilitar `GOOGLE_TTS_ENABLED=true` y credenciales ADC en el entorno (`docs/TAREA8_AUDIO_BAJO_DEMANDA.md`).
+   - **`RF08` / `RT05` (Activación de Google Cloud TTS):** el módulo M5 (`homelens/audio.py`, `homelens/integraciones/tts.py`, `homelens/ui/audio.py`) implementa la generación bajo demanda, las tres velocidades de frase y la caché por sesión, pero mantiene las llamadas reales bloqueadas por defecto hasta habilitar `GOOGLE_TTS_ENABLED=true` y credenciales ADC en el entorno (`docs/anexos/TAREA8_AUDIO_BAJO_DEMANDA.md`).
 
 ## 3.5 Relación entre historias y requisitos funcionales
 

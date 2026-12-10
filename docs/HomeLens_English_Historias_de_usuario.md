@@ -4,6 +4,26 @@
 
 Cada historia describe una necesidad del usuario y sus criterios de aceptación. Esta versión conserva las doce historias originales e incorpora los ajustes de acceso, formatos y privacidad. Las elecciones tecnológicas se detallan en la propuesta integral y en el documento de requisitos y restricciones. No se asignan tareas ni responsabilidades.
 
+> **Resumen.** Doce historias de usuario, HU01 a HU12, con sus criterios de aceptación: ingresar, cargar una foto, explorar objetos, ver ejemplos, escuchar, practicar, recuperar y repasar vocabulario, Find It, progreso y manejo de errores. Al final hay notas que comparan las historias con lo implementado en `main`. Volver al [índice de la documentación](README.md).
+
+El diagrama ubica cada historia en el recorrido de la app. HU12 (entender los errores y volver a intentar) atraviesa todos los pasos.
+
+```mermaid
+flowchart LR
+    HU01["HU01<br/>Ingresar"] --> HU02["HU02<br/>Tomar o cargar<br/>una foto"]
+    HU02 --> HU03["HU03<br/>Explorar objetos"]
+    HU03 --> HU04["HU04<br/>Ver ejemplos de uso"]
+    HU03 --> HU05["HU05<br/>Escuchar palabras<br/>y frases"]
+    HU03 --> HU06["HU06<br/>Practicar con<br/>preguntas"]
+    HU03 -->|Guardar| HU07["HU07<br/>Consultar vocabulario<br/>en otra sesión"]
+    HU07 --> HU08["HU08<br/>Repasar vocabulario"]
+    HU07 --> HU09["HU09<br/>Iniciar Find It"]
+    HU09 --> HU10["HU10<br/>Comprobar el<br/>objeto encontrado"]
+    HU06 --> HU11["HU11<br/>Consultar mi progreso"]
+    HU10 --> HU11
+    HU12["HU12 Entender los errores y volver a intentar<br/>(en todos los pasos)"]
+```
+
 ## HU01 Acceder a mi espacio personal
 
 Como persona que aprende inglés, quiero ingresar a un espacio personal para conservar mi vocabulario y continuar mis prácticas en distintas sesiones.

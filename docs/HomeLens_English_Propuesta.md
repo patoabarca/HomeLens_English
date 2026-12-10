@@ -5,6 +5,12 @@
 Propuesta funcional y técnica
 
 
+> **Resumen.** Primer documento del proyecto: qué queremos construir (una app web para aprender vocabulario en inglés con fotos del hogar), los tres modos de uso, el reconocimiento y el contenido en una sola llamada a Gemini, la pronunciación a pedido, Find It, el diseño para celulares, la organización técnica, la privacidad y cómo se iba a evaluar. Es la propuesta original, conservada sin cambios; el resultado implementado se ve en el diagrama de flujo de abajo y en el [README principal](../README.md#funciones-y-estado). Volver al [índice de la documentación](README.md).
+
+Así quedó implementado el recorrido que propone este capítulo (clic para ampliar):
+
+[![Flujo del sistema de HomeLens English](../Material%20adicional/Flujo_del_sistema_HomeLens.png)](../Material%20adicional/Flujo_del_sistema_HomeLens.png)
+
 ## Capítulo 1 Propuesta funcional y técnica
 
 ## 1.1 Qué queremos construir

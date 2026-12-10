@@ -8,6 +8,56 @@ Los módulos agrupan el código por responsabilidad. Pueden funcionar dentro de 
 
 El detalle de estructuras y funciones está en [Diseño de datos, funciones y carpetas](HomeLens_English_Datos_funciones_y_carpetas.md). Las necesidades y condiciones de aceptación se encuentran en [Historias de usuario](HomeLens_English_Historias_de_usuario.md) y [Requisitos y restricciones](HomeLens_English_Requisitos_y_restricciones.md).
 
+> **Resumen.** El código se divide en nueve módulos, M0 a M8, cada uno con una responsabilidad: configuración (M0), acceso (M1), imagen (M2), análisis con Gemini (M3), tarjetas (M4), audio (M5), prácticas, Find It y tutor (M6), historial (M7) y progreso (M8). La tabla de abajo dice en qué archivos está cada uno; el resto del documento es la especificación original de diseño, conservada sin cambios. Volver al [índice de la documentación](README.md).
+
+## Mapa de módulos y archivos
+
+Tabla de consulta rápida, verificada contra el código de `main`. Las rutas son relativas a la raíz del repositorio.
+
+| Módulo | Lógica | Interfaz (`homelens/ui/`) | Servicios externos y datos | Pruebas principales |
+| --- | --- | --- | --- | --- |
+| M0 Configuración y entorno | `config.py`, `telemetria.py`, `costos.py`, `limites.py`, `errores.py` | `consumo.py` (panel de creadores) | `Dockerfile`, `compose.yaml`, `.env.example`, `sql/migracion_tarea_consumo_ia.sql`, `sql/migracion_consumo_tts.sql` | `test_config.py`, `test_costos.py`, `test_consumo_ia.py`, `test_limites_servicios_ia.py` |
+| M1 Acceso y sesiones | `acceso.py` | `acceso.py`, `navegador.py` | `integraciones/autenticacion.py` (Supabase Auth) | `test_acceso.py`, `test_ui_acceso.py`, `test_aislamiento_sesiones.py` |
+| M2 Captura y preparación | `imagenes.py` | `captura.py` | — | `test_imagenes.py`, `test_ui_confirmacion_imagen.py` |
+| M3 Análisis con Gemini | `analisis.py`, `esquemas_ia.py`, `prompts/` | `captura.py` (botón de análisis) | `integraciones/gemini.py` | `test_analisis.py`, `test_seleccion_objetos_exploracion.py` |
+| M4 Exploración y tarjetas | `exploracion.py` | `exploracion.py` | — | `test_exploracion.py`, `test_ui_texto_objetos.py` |
+| M5 Audio | `audio.py` | `audio.py` | `integraciones/tts.py` (Google Cloud TTS) | `test_audio.py`, `test_ui_audio.py`, `test_consumo_tts.py` |
+| M6 Prácticas, Find It y tutor | `practicas.py`, `agente_tutor/` | `cuestionarios.py`, `find_it.py`, `tablero.py`, `tutor.py`, `practicar.py` | `integraciones/gemini.py` (Find It y tutor) | `test_cuestionarios.py`, `test_find_it*.py`, `test_agente_tutor.py` |
+| M7 Persistencia e historial | `datos/repositorio.py`, `datos/supabase.py` | `historial.py` | `sql/migracion_tarea_7_historial.sql`, `sql/migracion_tarea_10_intentos_practica.sql` | `test_repositorio_supabase.py`, `test_historial_*.py`, `test_intentos_practica.py` |
+| M8 Progreso | `progreso.py` | `progreso.py` | — | `test_progreso.py`, `test_ui_progreso.py` |
+| Transversal | `modelos.py` (entidades compartidas) | `app.py` (entrada y navegación), `estado.py`, `inicio.py`, `portada.py`, `fondo_portada.py`, `tema.py`, `texto.py`, `globos.py`, `desplazamiento.py` | — | `test_estado_ui.py`, `test_ui_navegacion.py`, `test_ui_rediseno.py` |
+
+El detalle del agente tutor está en [Agente tutor](agente_tutor.md) y el de los prompts en [`homelens/prompts/LEEME.md`](../homelens/prompts/LEEME.md).
+
+### Cómo se conectan
+
+El diagrama resume la tabla «Conexiones principales» de más abajo. Las flechas indican qué módulo usa a cuál.
+
+```mermaid
+flowchart LR
+    M0["M0 Configuración,<br/>límites y telemetría"]
+    M1["M1 Acceso"]
+    M2["M2 Imagen"]
+    M3["M3 Análisis<br/>con Gemini"]
+    M4["M4 Exploración<br/>y tarjetas"]
+    M5["M5 Audio"]
+    M6["M6 Prácticas,<br/>Find It y tutor"]
+    M7[("M7 Historial")]
+    M8["M8 Progreso"]
+
+    M1 -->|identidad comprobada| M2
+    M2 -->|imagen preparada| M3
+    M3 -->|exploración validada| M4
+    M3 -->|preguntas con solución| M6
+    M4 -->|palabra o frase| M5
+    M4 -->|guardar| M7
+    M6 -->|objeto e imagen nueva<br/>para Find It| M3
+    M6 -->|intentos| M7
+    M7 -->|vocabulario e intentos| M8
+    M0 -. configuración y cupos .-> M3
+    M0 -. configuración y cupos .-> M5
+```
+
 ## M0 Configuración y entorno
 
 **Objetivo:** permitir que la aplicación se ejecute con una configuración consistente en las computadoras del equipo.

@@ -1,5 +1,7 @@
 # Tarea 8 — Audio bajo demanda (M5)
 
+> **Anexo: bitácora de proceso.** Este documento registra cómo se implementó el audio bajo demanda (módulo M5) durante la Tarea 8: comandos de Git, decisiones, pruebas y la validación con Google Cloud TTS del 11 de noviembre de 2026. Se conserva como registro histórico y no como guía de uso: algunos detalles (ramas, commits, versiones) corresponden a ese momento. Para entender o modificar el audio, ver el módulo M5 en el [mapa de módulos y archivos](../HomeLens_English_Modulos.md#mapa-de-módulos-y-archivos) y la configuración de TTS en [Instalación, ejecución y pruebas](../instalacion_y_ejecucion.md). Antes estaba en `docs/TAREA8_AUDIO_BAJO_DEMANDA.md`. Volver al [índice de la documentación](../README.md).
+
 ## Estado y alcance
 
 Implementación en `HLE_Victoria`, basada en `origin/main` `a4d3fb9` mediante el
@@ -277,5 +279,5 @@ Con sesión real autenticada con Google vía Supabase Auth (no Modo Demo):
 
 ### Compatibilidad de pruebas UI (`Streamlit 1.66.1`)
 
-- Se ajustó exclusivamente [`tests/test_ui_audio.py`](../tests/test_ui_audio.py) (commit `14c356c`) para reemplazar el acceso incompatible `app.session_state.filtered_state` por la interfaz soportada en `Streamlit 1.66.1` (`app.session_state.get(...)` y verificación de pertenencia `in ...session_state`), manteniendo intactas las aserciones y sin modificar el código de producción.
+- Se ajustó exclusivamente [`tests/test_ui_audio.py`](../../tests/test_ui_audio.py) (commit `14c356c`) para reemplazar el acceso incompatible `app.session_state.filtered_state` por la interfaz soportada en `Streamlit 1.66.1` (`app.session_state.get(...)` y verificación de pertenencia `in ...session_state`), manteniendo intactas las aserciones y sin modificar el código de producción.
 - Toda la suite automatizada (`169` pruebas con clientes simulados, sin llamadas reales a Google Cloud TTS ni a Gemini) aprueba después de los cambios finales.
