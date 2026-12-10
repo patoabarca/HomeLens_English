@@ -4,6 +4,15 @@ Aplicación educativa para practicar inglés a partir de fotografías del hogar.
 
 Proyecto de Patricia Abarca, Lucas Centurión y Victoria Magliano.
 
+## Material adicional
+
+- [Presentación HTML](Material%20adicional/Presentacion%20HomeLens_English.html).
+- [Presentación en PDF](Material%20adicional/HomeLens%20English%20Presentacion%20evaluación%20con%2030%20imágenes.pdf).
+- [Informe final de la Diplomatura](Material%20adicional/Informe_final_Diplomatura_IA_Abarca_Centurion_Magliano.pdf).
+- [Video técnico final](Material%20adicional/HomeLens%20English%20video%20tecnico%20Final.mp4).
+- [Video corto](Material%20adicional/HomenLens_English%20Video%20Corto.mp4).
+- [Diagrama de flujo del sistema](Material%20adicional/Flujo_del_sistema_HomeLens.png).
+
 Utilizamos Gemini como modelo multimodal preentrenado. No entrenamos una red neuronal propia. Las imágenes anotadas se destinan a evaluar el sistema.
 
 ## Funciones y estado
