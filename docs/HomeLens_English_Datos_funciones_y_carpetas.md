@@ -8,6 +8,8 @@ Este documento concreta las estructuras compartidas, las funciones públicas y l
 
 Python y Streamlit se mantienen como base propuesta. El acceso con Google mediante Supabase Auth, PostgreSQL en Supabase y Google Cloud Text-to-Speech requieren validación técnica. Gemini será la integración prevista para exploración y Find it. Docker se incorpora al entorno de ejecución. No se distribuyen responsabilidades entre integrantes.
 
+> **Resumen.** Este documento baja el diseño de módulos al código: qué estructuras comparten los módulos, qué funciones públicas ofrece cada uno, cómo se guardan los datos en Supabase y cómo seguir una foto por el código. Las secciones 1 a 3 son la especificación original del 3 de octubre; las secciones 4 a 6 describen lo que está implementado en `main`. Para ubicarse rápido, ver la [secuencia de un análisis](#secuencia-de-un-análisis), el [diagrama de las tablas](#tablas-de-supabase) y el [mapa de módulos y archivos](HomeLens_English_Modulos.md#mapa-de-módulos-y-archivos). Volver al [índice de la documentación](README.md).
+
 ## 1 Acuerdos generales del diseño
 
 Cada módulo tendrá funciones públicas con entradas y salidas explícitas. La interfaz utilizará esas funciones, sin consultar directamente Gemini ni la base de datos. Los modelos compartidos no importarán Streamlit, clientes externos ni repositorios.
@@ -337,6 +339,72 @@ En la implementación integrada en `main`, las tablas de PostgreSQL en Supabase 
 
 No se incluyen fotos, claves, tokens ni audios en estas tablas. En modo demostración local (`usuario.es_demo=True`), `RepositorioSupabase` utiliza diccionarios aislados en `st.session_state` (`_exploraciones_demo` e `_intentos_demo`) bajo el mismo contrato `RepositorioHomeLens`.
 
+### Tablas de Supabase
+
+Diagrama entidad-relación de las tablas que crean los scripts de `sql/`. Todas cuelgan de `auth.users`, la tabla de usuarios que administra Supabase Auth, y se borran en cascada si se elimina el usuario. Los objetos y las actividades no tienen tabla propia: se guardan como arreglos `JSONB` dentro de cada exploración. Por eso `actividad_id` y `desafio_id` de un intento no son claves foráneas.
+
+```mermaid
+erDiagram
+    AUTH_USERS ||--o{ EXPLORACIONES : "guarda"
+    AUTH_USERS ||--o{ INTENTOS_PRACTICA : "registra"
+    AUTH_USERS ||--o| CREADORES_AUTORIZADOS : "puede ser"
+    AUTH_USERS ||--o{ CONSUMO_GEMINI : "genera"
+    AUTH_USERS ||--o{ CONSUMO_TTS : "genera"
+
+    AUTH_USERS {
+        uuid id PK "administrada por Supabase Auth"
+    }
+    EXPLORACIONES {
+        uuid id PK
+        uuid user_id FK
+        text estado "UTILIZABLE, SIN_OBJETOS_CLAROS, REPETIR_CAPTURA"
+        timestamptz creada_en
+        int schema_version
+        jsonb objetos "arreglo de objetos educativos"
+        jsonb actividades "arreglo de preguntas"
+    }
+    INTENTOS_PRACTICA {
+        uuid id PK
+        uuid user_id FK
+        text tipo "CUESTIONARIO o FIND_IT"
+        timestamptz fecha
+        uuid actividad_id "si es CUESTIONARIO"
+        uuid desafio_id "si es FIND_IT"
+        text opcion_elegida_id
+        text resultado "CORRECTO, INCORRECTO, INDETERMINABLE"
+        jsonb objeto_ids
+    }
+    CREADORES_AUTORIZADOS {
+        uuid user_id PK, FK
+        text nombre_etiqueta
+        timestamptz creado_en
+    }
+    CONSUMO_GEMINI {
+        uuid id PK
+        uuid operacion_id UK
+        uuid user_id FK
+        timestamptz fecha
+        text modelo
+        text estado "EXITO, ERROR, BLOQUEADO"
+        int duracion_ms
+        int total_tokens
+        numeric costo_estimado
+        jsonb metadatos
+    }
+    CONSUMO_TTS {
+        uuid operacion_id PK
+        uuid user_id FK
+        timestamptz fecha
+        text voz
+        text idioma
+        int caracteres
+        text estado "EXITO o ERROR"
+        int duracion_ms
+    }
+```
+
+En `CONSUMO_GEMINI` se muestran las columnas principales; la lista completa está en la tabla de arriba. Las políticas RLS dejan a cada usuario leer e insertar solo sus exploraciones e intentos. Las tablas de consumo solo las leen y escriben quienes figuran en `creadores_autorizados`. Ninguna tabla otorga permisos de `UPDATE` ni `DELETE` a los usuarios. Ver [Seguridad en capas](seguridad.md).
+
 ## 5 Carpetas y archivos verificados en el repositorio
 
 | Ruta relativa | Responsabilidad |
@@ -359,11 +427,60 @@ No se incluyen fotos, claves, tokens ni audios en estas tablas. En modo demostra
 | `homelens/ui/` | `acceso.py`, `captura.py`, `exploracion.py`, `audio.py`, `cuestionarios.py`, `find_it.py`, `historial.py`, `progreso.py`, `consumo.py`, `tablero.py`, `estado.py`, `tutor.py`, `practicar.py`, `inicio.py`, `navegador.py`, `portada.py`, `fondo_portada.py`, `tema.py`, `texto.py`, `globos.py` y `desplazamiento.py`. |
 | `sql/` | Scripts SQL versionados para Supabase (`migracion_tarea_7_historial.sql`, `migracion_tarea_10_intentos_practica.sql`, `migracion_tarea_consumo_ia.sql`, `migracion_consumo_tts.sql`, `procedimiento_registro_creadores.sql`, `verificar_seguridad_rls.sql`). |
 | `tests/` | Suite de pruebas automatizadas del software en `main` con simulaciones de servicios externos y `AppTest` (257 pruebas aprobadas en la corrida local verificada sobre `origin/main` en el commit `d4aa17a`, PR #13). |
-| `docs/` | Documentación técnica (`docs/TAREA8_AUDIO_BAJO_DEMANDA.md` en `main`; `docs/evaluacion/A1..A4` en la rama `origin/HLE_Evaluacion`). |
+| `docs/` | Documentación técnica (`docs/anexos/TAREA8_AUDIO_BAJO_DEMANDA.md` en `main`; `docs/evaluacion/A1..A4` en la rama `origin/HLE_Evaluacion`). |
 | `scripts/evaluacion/` y `data/evaluacion/` | Flujo A1–A3 y dataset sintético anotado en CVAT (disponibles en la rama `origin/HLE_Evaluacion`). |
 | `Dockerfile`, `compose.yaml`, `.dockerignore`, `.gitignore`, `.env.example`, `pyproject.toml`, `requirements.txt`, `README.md` | Configuración de contenedor, dependencias y guía de instalación y uso. |
 
 ## 6 Recorridos y seguimiento en el código
+
+### Secuencia de un análisis
+
+El diagrama resume el recorrido 6.1: quién llama a quién desde que se elige la foto hasta el cuestionario. Las validaciones están en Python; Gemini solo propone la respuesta.
+
+```mermaid
+sequenceDiagram
+    actor U as Usuario
+    participant UI as ui/captura.py y ui/exploracion.py
+    participant IMG as imagenes.py (M2)
+    participant AN as analisis.py (M3)
+    participant GA as integraciones/gemini.py
+    participant G as Gemini
+    participant EX as exploracion.py (M4)
+    participant PR as practicas.py (M6)
+    participant DB as datos/supabase.py (M7)
+
+    U->>UI: sube o toma la foto
+    UI->>IMG: preparar_imagen(bytes)
+    IMG-->>UI: ImagenPreparada (o error IMAGEN_INVALIDA)
+    U->>UI: «Analizar foto»
+    UI->>AN: analizar_exploracion(usuario, imagen)
+    AN->>AN: verifica la sesión y lee prompts/exploracion.txt
+    AN->>GA: analizar_imagen_exploracion(...)
+    GA->>GA: reserva cupo (limites.py)
+    GA->>G: imagen + instrucciones + esquema JSON
+    G-->>GA: texto JSON
+    GA->>GA: valida con Pydantic (RespuestaExploracionIA)<br/>y registra consumo
+    GA-->>AN: respuesta validada (o RESPUESTA_INVALIDA)
+    AN->>AN: reglas del dominio: estado, 1 a 5 objetos,<br/>recuadros 0–1000, 3 opciones, referencias
+    AN-->>UI: Exploracion inmutable (o error)
+    alt estado UTILIZABLE
+        UI->>EX: dibujar_recuadros(imagen, objetos)
+        EX-->>UI: foto con recuadros #1..#5
+        UI-->>U: tarjetas EN · US / ES con frase y audio
+        opt pulsa «Guardar»
+            UI->>DB: guardar_exploracion(usuario, exploracion)
+        end
+        U->>UI: «Comenzar cuestionario»
+        UI->>PR: obtener_actividad_publica(actividad)
+        PR-->>UI: pregunta sin la solución
+        U->>UI: elige una opción
+        UI->>PR: validar_y_responder_actividad(...)
+        PR-->>UI: resultado y explicación (corrección local, sin Gemini)
+        UI->>DB: guardar_intento(...) al terminar
+    else SIN_OBJETOS_CLAROS, REPETIR_CAPTURA o FUERA_DE_ALCANCE
+        UI-->>U: pide otra foto, no ofrece guardar
+    end
+```
 
 ### 6.1 Cómo seguir una fotografía desde la carga hasta los objetos, el vocabulario y el cuestionario
 
